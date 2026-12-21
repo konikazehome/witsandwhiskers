@@ -1,13 +1,12 @@
 (function () {
   var pieces = Array.prototype.slice.call(document.querySelectorAll("[data-piece]"));
   var trayButtons = Array.prototype.slice.call(document.querySelectorAll("[data-piece-target]"));
-  var teamButtons = Array.prototype.slice.call(document.querySelectorAll("[data-team-pick]"));
   var glassesOn = false;
   var team = "dog";
 
   function teamFromUrl() {
     var value = new URLSearchParams(location.search).get("team");
-    return value === "cat" ? "cat" : "dog";
+    return value === "cat" ? "cat" : value === "dog" ? "dog" : null;
   }
 
   function syncUrl() {
@@ -53,15 +52,12 @@
     document.body.setAttribute("data-team", team);
     document.body.classList.toggle("team-dog", team === "dog");
     document.body.classList.toggle("team-cat", team === "cat");
-    teamButtons.forEach(function (button) {
-      button.setAttribute("aria-pressed", button.getAttribute("data-team-pick") === team ? "true" : "false");
+    var badgeHtml = team === "cat"
+      ? '<span class="lens lens-cat" aria-hidden="true"></span> Team Cat · Cyan Vision'
+      : '<span class="lens lens-dog" aria-hidden="true"></span> Team Dog · Red Vision';
+    document.querySelectorAll("[data-team-pill], [data-team-badge]").forEach(function (el) {
+      el.innerHTML = badgeHtml;
     });
-    var pill = document.querySelector("[data-team-pill]");
-    if (pill) {
-      pill.innerHTML = team === "cat"
-        ? '<span class="lens lens-cat" aria-hidden="true"></span> Team Cat · Cyan Vision'
-        : '<span class="lens lens-dog" aria-hidden="true"></span> Team Dog · Red Vision';
-    }
     var theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute("content", team === "cat" ? "#07161a" : "#1a0d0c");
     if (updateUrl) syncUrl();
@@ -116,9 +112,32 @@
     }
   });
 
-  teamButtons.forEach(function (button) {
+  var setupModal = document.querySelector("[data-team-setup]");
+  function showSetup(show) {
+    var root = document.documentElement;
+    root.classList.toggle("team-setup", show);
+    root.classList.toggle("team-locked", !show);
+    [".site-header", "[data-lens-bar]", "#main"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.inert = show;
+    });
+    if (show && setupModal) {
+      var first = setupModal.querySelector("[data-lock-team]");
+      if (first) first.focus({ preventScroll: true });
+    }
+  }
+
+  function lockTeam(next) {
+    if (next !== "dog" && next !== "cat") return;
+    setTeam(next, true);
+    document.documentElement.setAttribute("data-locked-team", next);
+    showSetup(false);
+    setGlasses(false);
+  }
+
+  document.querySelectorAll("[data-lock-team]").forEach(function (button) {
     button.addEventListener("click", function () {
-      setTeam(button.getAttribute("data-team-pick"), true);
+      lockTeam(button.getAttribute("data-lock-team"));
     });
   });
 
@@ -200,10 +219,18 @@
   try { envelopeOpen = sessionStorage.getItem("ww-box-envelope") === "open"; } catch (err) {}
   setEnvelope(envelopeOpen);
 
-  setTeam(teamFromUrl(), true);
+  var urlTeam = teamFromUrl();
+  if (urlTeam) {
+    lockTeam(urlTeam);
+  } else {
+    setTeam("dog", false);
+    showSetup(true);
+  }
   setGlasses(false);
 
   window.addEventListener("popstate", function () {
-    setTeam(teamFromUrl(), false);
+    var t = teamFromUrl();
+    if (t) lockTeam(t);
+    else showSetup(true);
   });
 })();

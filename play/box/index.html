@@ -15,6 +15,18 @@
   <link rel="stylesheet" href="../../assets/css/site.css">
   <link rel="stylesheet" href="../../assets/css/play.css">
   <link rel="stylesheet" href="../../assets/css/box.css">
+  <script>
+    (function () {
+      var t = new URLSearchParams(location.search).get("team");
+      var root = document.documentElement;
+      if (t === "dog" || t === "cat") {
+        root.classList.add("team-locked");
+        root.setAttribute("data-locked-team", t);
+      } else {
+        root.classList.add("team-setup");
+      }
+    })();
+  </script>
 </head>
 <body class="team-dog glasses-off box-page" data-team="dog">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,10 +53,7 @@
 
   <div class="lens-bar box-bar" data-lens-bar>
     <div class="lens-bar-inner box-bar-inner">
-      <div class="team-switch" role="group" aria-label="Team">
-        <button type="button" data-team-pick="dog" aria-pressed="true">Team Dog</button>
-        <button type="button" data-team-pick="cat" aria-pressed="false">Team Cat</button>
-      </div>
+      <span class="team-lock-badge" data-team-badge><span class="lens lens-dog" aria-hidden="true"></span> Team Dog · Red Vision</span>
       <span class="glasses-icon" data-glasses-icon aria-hidden="true"></span>
       <span class="glasses-state" data-glasses-state>Glasses: OFF</span>
       <button class="glasses-toggle" type="button" data-glasses-toggle aria-pressed="false">Dog Glasses OFF</button>
@@ -1156,7 +1165,21 @@
       <a class="btn btn-ghost" href="../table/">Table Hub</a>
       <a class="btn btn-ghost" href="../../">Home</a>
     </div>
+    <p class="wrong-computer"><a href="../">Wrong computer? Return to team setup</a></p>
   </main>
+
+  <div class="team-setup-modal" data-team-setup role="dialog" aria-modal="true" aria-labelledby="team-setup-title">
+    <div class="team-setup-card">
+      <img class="team-setup-emblem" src="../../assets/img/emblem-128.jpg?v=leader" width="72" height="72" alt="">
+      <p class="tray-kicker">Case 1 · Box &amp; Cards</p>
+      <h2 id="team-setup-title">Choose your team for this computer</h2>
+      <p>This computer stays locked to the team you pick, so each team reads only its own hidden ink.</p>
+      <div class="team-setup-choices">
+        <button type="button" class="btn btn-dog" data-lock-team="dog">Team Dog · Red Vision</button>
+        <button type="button" class="btn btn-cat" data-lock-team="cat">Team Cat · Cyan Vision</button>
+      </div>
+    </div>
+  </div>
 
   <script src="../../assets/js/site.js"></script>
   <script src="../../assets/js/box.js"></script>

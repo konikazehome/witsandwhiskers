@@ -4,6 +4,23 @@
   width: min(1180px, calc(100% - 1.4rem));
 }
 
+.team-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 232, 208, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+body.team-dog .team-lock-badge { border-color: rgba(196, 69, 60, 0.7); }
+body.team-cat .team-lock-badge { border-color: rgba(46, 184, 201, 0.7); }
+
 .team-switch {
   display: inline-flex;
   padding: 0.18rem;
@@ -353,4 +370,83 @@ body.team-cat .vision-dog {
   .box-bar .glasses-toggle {
     min-width: 0;
   }
+}
+
+/* Locked team: setup screen shown only when /play/box/ opens without ?team= */
+.team-setup-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  place-items: center;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(198, 161, 91, 0.12), transparent 60%),
+    rgba(8, 18, 15, 0.96);
+}
+
+html.team-setup .team-setup-modal { display: grid; }
+html.team-setup body.box-page { overflow: hidden; }
+html.team-setup .lens-bar,
+html.team-setup .box-shell { visibility: hidden; }
+
+.team-setup-card {
+  width: min(520px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.8rem 1.4rem 1.6rem;
+  text-align: center;
+  color: #f4e8d0;
+  border-radius: 16px;
+  border: 1px solid #c6a15b;
+  background: linear-gradient(180deg, #1d3b34, #12261f);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), inset 0 0 0 6px #163028, inset 0 0 0 8px #c6a15b;
+}
+
+.team-setup-emblem {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px #c6a15b;
+}
+
+.team-setup-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--cream);
+}
+
+.team-setup-card p { margin: 0; }
+
+.team-setup-choices {
+  display: grid;
+  gap: 0.7rem;
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.team-setup-choices .btn {
+  width: 100%;
+  min-height: 52px;
+  justify-content: center;
+}
+
+.wrong-computer {
+  margin: 1.4rem 0 0;
+  text-align: right;
+  font-size: 0.8rem;
+}
+
+.wrong-computer a {
+  color: rgba(244, 232, 208, 0.5);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wrong-computer a:hover,
+.wrong-computer a:focus-visible {
+  color: rgba(244, 232, 208, 0.85);
 }
