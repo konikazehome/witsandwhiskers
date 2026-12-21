@@ -2,181 +2,671 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Table Hub · Case 1 — Wits &amp; Whiskers</title>
-  <meta name="description" content="Shared table hub for Case 1: The Silent Night. Soundscape, Veranda Cam, and player-paced checkpoints.">
-  <meta name="theme-color" content="#0b221e">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Case 1 · The Silent Night — Wits &amp; Whiskers</title>
+  <meta name="description" content="The shared table screen for Case 1: The Silent Night.">
+  <meta name="theme-color" content="#040608">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="icon" href="../../favicon.ico?v=leader" sizes="any">
   <link rel="icon" href="../../favicon.png?v=leader" type="image/png">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=leader">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/site.css">
-  <link rel="stylesheet" href="../../assets/css/table.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040608;
+      --ink: #e9e1cf;
+      --ink-soft: #b9b09d;
+      --ink-dim: #7d776a;
+      --amber: #d9a85c;
+      --amber-soft: rgba(217, 168, 92, 0.55);
+      --amber-faint: rgba(217, 168, 92, 0.18);
+      --moon: #c9d3dc;
+      --line: rgba(233, 225, 207, 0.12);
+      --serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+      --body: "Cormorant Garamond", Georgia, serif;
+      --mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--body);
+      font-size: 21px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    button:focus-visible, input:focus-visible + span { outline: 1px solid var(--amber-soft); outline-offset: 4px; }
+
+    /* faint moonlight vignette */
+    .night-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 38%, rgba(150, 170, 190, 0.055), transparent 70%),
+        radial-gradient(ellipse 90% 70% at 50% 110%, rgba(217, 168, 92, 0.035), transparent 70%);
+      transition: opacity 1.5s ease;
+    }
+
+    /* ---------- Splash ---------- */
+    .splash {
+      position: fixed; inset: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: center;
+      background: #000;
+      transition: opacity 1.1s ease, visibility 1.1s;
+    }
+    .splash.is-leaving { opacity: 0; visibility: hidden; }
+    .splash-inner { text-align: center; padding: 24px; animation: rise 1.6s ease both; }
+    .crest {
+      width: 132px; height: 132px; border-radius: 50%;
+      object-fit: cover;
+      filter: brightness(0.82) saturate(0.8);
+      box-shadow: 0 0 0 1px rgba(217, 168, 92, 0.35), 0 0 60px rgba(217, 168, 92, 0.12);
+    }
+    .eyebrow {
+      margin: 30px 0 10px;
+      font-family: var(--serif); font-weight: 500;
+      font-size: 13px; letter-spacing: 0.42em; text-transform: uppercase;
+      color: var(--amber-soft);
+    }
+    .splash h1 {
+      margin: 0;
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(34px, 5.2vw, 58px); letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .begin {
+      margin-top: 54px;
+      padding: 14px 54px;
+      font-family: var(--serif); font-size: 17px; letter-spacing: 0.38em; text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber-soft);
+      border-radius: 999px;
+      transition: background 0.4s, box-shadow 0.4s, color 0.4s;
+      animation: breathe 3.6s ease-in-out infinite;
+    }
+    .begin:hover, .begin:active { background: rgba(217, 168, 92, 0.1); box-shadow: 0 0 40px rgba(217, 168, 92, 0.18); color: #f1c98a; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 rgba(217, 168, 92, 0); } 50% { box-shadow: 0 0 34px rgba(217, 168, 92, 0.16); } }
+    @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Hub ---------- */
+    .hub {
+      position: relative; z-index: 1;
+      min-height: 100vh; min-height: 100dvh;
+      height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 34px 40px 56px;
+      opacity: 0; transition: opacity 1.2s ease 0.3s;
+    }
+    .hub.is-visible { opacity: 1; }
+    .hub-title { text-align: center; margin-bottom: 26px; }
+    .hub-title .eyebrow { margin: 0 0 6px; }
+    .hub-title h2 {
+      margin: 0; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(24px, 3vw, 34px); letter-spacing: 0.05em; color: var(--ink);
+    }
+    .hub-rule { width: 64px; height: 1px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, var(--amber-soft), transparent); }
+
+    .stages { width: 100%; max-width: 1180px; flex: 1 1 auto; min-height: 0; display: flex; gap: 26px; align-items: stretch; justify-content: center; }
+    .stage-col { flex: 1 1 0; max-width: 720px; display: flex; flex-direction: column; }
+
+    .trail { display: flex; justify-content: center; gap: 34px; margin-bottom: 22px; min-height: 26px; }
+    .trail button {
+      font-family: var(--serif); font-size: 14px; letter-spacing: 0.3em;
+      color: var(--ink-dim); padding: 4px 6px; position: relative;
+      transition: color 0.4s;
+    }
+    .trail button[aria-current="true"] { color: var(--amber); }
+    .trail button[aria-current="true"]::after {
+      content: ""; position: absolute; left: 20%; right: 20%; bottom: -4px; height: 1px; background: var(--amber-soft);
+    }
+    .trail button:only-child { visibility: hidden; }
+
+    .stage {
+      flex: 1;
+      padding: 34px 44px 36px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.004));
+      animation: fadein 0.9s ease both;
+    }
+    .stage-num {
+      margin: 0 0 4px; font-family: var(--serif); font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--amber-soft);
+    }
+    .stage h3 { margin: 0 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: 0.03em; }
+    .stage .lead { margin: 0 0 16px; font-size: 23px; font-style: italic; color: var(--ink-soft); }
+    .stage ol, .stage ul { margin: 0 0 8px; padding-left: 1.3em; color: var(--ink); }
+    .stage li { margin: 7px 0; font-size: 22px; }
+    .stage li::marker { color: var(--amber-soft); }
+
+    .stage-actions { display: flex; justify-content: center; margin-top: 30px; }
+    .advance {
+      padding: 12px 38px;
+      font-family: var(--serif); font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber-soft); border-radius: 999px;
+      transition: background 0.35s, box-shadow 0.35s, opacity 0.35s;
+    }
+    .advance:hover, .advance:active { background: rgba(217, 168, 92, 0.1); box-shadow: 0 0 30px rgba(217, 168, 92, 0.14); }
+    .advance[disabled] { opacity: 0.35; cursor: default; box-shadow: none; background: none; }
+
+    /* accusation */
+    .accuse { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 6px; }
+    .accuse fieldset { margin: 0; padding: 0; border: 0; }
+    .accuse legend {
+      padding: 0; margin-bottom: 6px;
+      font-family: var(--serif); font-size: 14px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--amber-soft);
+    }
+    .accuse .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+    .accuse label {
+      display: flex; align-items: baseline; gap: 10px;
+      padding: 6px 10px; font-size: 19px; line-height: 1.3; color: var(--ink-soft);
+      border: 1px solid transparent; cursor: pointer; transition: color 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .accuse input { position: absolute; opacity: 0; pointer-events: none; }
+    .accuse .dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ink-dim); transform: translateY(-1px); transition: background 0.3s, border-color 0.3s; }
+    .accuse label:has(input:checked) { color: var(--ink); border-color: var(--amber-faint); background: rgba(217, 168, 92, 0.05); }
+    .accuse label:has(input:checked) .dot { background: var(--amber); border-color: var(--amber); }
+    .accuse label:has(input:focus-visible) { outline: 1px solid var(--amber-soft); }
+    .whisper { min-height: 1.4em; margin: 10px 0 0; text-align: center; font-style: italic; font-size: 21px; color: var(--ink-soft); }
+
+    /* ---------- NVR archive ---------- */
+    .nvr {
+      flex: 0 0 380px;
+      display: flex; flex-direction: column;
+      border: 1px solid rgba(201, 211, 220, 0.14);
+      background: #07090b;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8);
+      animation: fadein 1.1s ease both;
+      position: relative;
+    }
+    .nvr::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+    }
+    .nvr-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-bottom: 1px solid rgba(201, 211, 220, 0.1);
+      font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; color: var(--moon);
+    }
+    .nvr-head .rec { display: inline-flex; align-items: center; gap: 7px; color: #c9534b; font-size: 13px; }
+    .nvr-head .rec i { width: 8px; height: 8px; border-radius: 50%; background: #d4433a; box-shadow: 0 0 8px rgba(212, 67, 58, 0.7); animation: blink 1.6s steps(2, start) infinite; }
+    @keyframes blink { to { opacity: 0.25; } }
+    .nvr-list { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
+    .nvr-clip {
+      display: block; width: 100%; padding: 0; text-align: left;
+      border: 1px solid rgba(201, 211, 220, 0.12); background: #000;
+      transition: border-color 0.35s, box-shadow 0.35s;
+    }
+    .nvr-clip:hover, .nvr-clip:active { border-color: rgba(201, 211, 220, 0.4); box-shadow: 0 0 24px rgba(201, 211, 220, 0.08); }
+    .nvr-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+    .nvr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05) brightness(0.85); }
+    .nvr-thumb .play-glyph {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 30px; color: rgba(233, 233, 233, 0.75); text-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
+    }
+    .nvr-thumb .osd { position: absolute; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: rgba(235, 235, 235, 0.85); text-shadow: 0 1px 2px #000; }
+    .nvr-thumb .osd-tl { top: 7px; left: 9px; }
+    .nvr-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 9px 12px 10px; font-family: var(--mono); letter-spacing: 0.1em; color: var(--moon);
+    }
+    .nvr-meta .t { font-size: 20px; }
+    .nvr-meta .k { font-size: 12px; color: #8b949c; text-transform: uppercase; }
+    .nvr-foot { margin-top: auto; padding: 10px 16px 12px; border-top: 1px solid rgba(201, 211, 220, 0.08); font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: #5f676e; display: flex; justify-content: space-between; }
+
+    /* ---------- Full-screen video takeover ---------- */
+    .takeover {
+      position: fixed; inset: 0; background: #000; z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.6s ease;
+    }
+    .takeover.is-on { opacity: 1; }
+    .takeover video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+    .takeover .osd {
+      position: absolute; font-family: var(--mono); letter-spacing: 0.12em; color: rgba(235, 235, 235, 0.8);
+      text-shadow: 0 1px 3px #000; pointer-events: none; font-size: clamp(13px, 1.5vw, 18px);
+      transition: opacity 1.2s ease;
+    }
+    .takeover .osd-tl { top: 18px; left: 22px; }
+    .takeover .osd-tr { top: 18px; right: 22px; display: inline-flex; align-items: center; gap: 8px; }
+    .takeover .osd-tr i { width: 9px; height: 9px; border-radius: 50%; background: #d4433a; animation: blink 1.6s steps(2, start) infinite; }
+    .takeover .osd-bl { bottom: 18px; left: 22px; }
+    .takeover-ctrls {
+      position: absolute; right: 18px; bottom: 16px; display: flex; gap: 10px;
+      transition: opacity 1.2s ease;
+    }
+    .takeover-ctrls button {
+      padding: 8px 14px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.1em;
+      color: rgba(235, 235, 235, 0.85); background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(235, 235, 235, 0.25);
+    }
+    .takeover.is-idle .takeover-ctrls, .takeover.is-idle .osd { opacity: 0; }
+    .takeover .tap-play {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 64px; color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ---------- Case Closed ---------- */
+    .closed {
+      position: fixed; inset: 0; z-index: 900; background: #000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 1.2s ease;
+    }
+    .closed.is-on { opacity: 1; }
+    .closed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; transition: opacity 1.2s ease; }
+    .closed.video-done video { opacity: 0; }
+    .epilogue {
+      position: relative; max-width: 760px; padding: 30px 44px; text-align: center;
+      animation: fadein 1.8s ease both;
+    }
+    .epilogue .eyebrow { margin-top: 0; }
+    .epilogue h2 { margin: 0 0 22px; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 58px); letter-spacing: 0.04em; }
+    .epilogue p { margin: 0 0 14px; font-size: 23px; color: var(--ink-soft); }
+    .epilogue .tail { font-style: italic; color: var(--ink-dim); }
+    .epilogue .again {
+      margin-top: 26px; padding: 8px 22px; font-family: var(--serif); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--amber-soft); border: 1px solid var(--amber-faint); border-radius: 999px;
+    }
+
+    /* ---------- Discreet corner controls ---------- */
+    .corner {
+      position: fixed; z-index: 950; display: flex; gap: 14px;
+      opacity: 0.22; transition: opacity 0.5s;
+    }
+    .corner:hover { opacity: 0.7; }
+    .corner-tr { top: 10px; right: 12px; }
+    .corner-bl { bottom: 8px; left: 12px; }
+    .corner button {
+      font-family: var(--serif); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft);
+      padding: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .stages { flex-direction: column; align-items: center; }
+      .hub { height: auto; }
+      .nvr { flex-basis: auto; width: 100%; max-width: 720px; }
+      .nvr-list { flex-direction: row; }
+      .nvr-clip { flex: 1 1 0; }
+    }
+    @media (max-height: 960px) {
+      .hub { padding-top: 20px; padding-bottom: 30px; }
+      .hub-title { margin-bottom: 14px; }
+      .hub-rule { margin-top: 12px; }
+      .trail { margin-bottom: 12px; }
+      .stage { padding: 22px 36px 22px; }
+      .stage h3 { margin-bottom: 10px; }
+      .stage .lead { margin-bottom: 10px; }
+      .stage li { font-size: 21px; margin: 5px 0; }
+      .stage-actions { margin-top: 20px; }
+      .accuse { gap: 9px; }
+      .accuse label { padding: 4px 10px; font-size: 18.5px; }
+      .accuse .stage-actions { margin-top: 12px; }
+      .whisper { margin-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    }
+  </style>
 </head>
-<body class="table-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../../">
-        <img src="../../assets/img/emblem-128.jpg?v=leader" width="44" height="44" alt="">
-        <span class="brand-text">
-          <span class="brand-name">Wits &amp; Whiskers</span>
-          <span class="brand-kicker">Table Hub</span>
-        </span>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" data-nav>
-        <a href="../../">Home</a>
-        <a href="../">Play</a>
-        <a href="../box/">Box &amp; Cards</a>
-        <a class="nav-cta" href="./" aria-current="page">Table Hub</a>
-      </nav>
+<body>
+  <div class="night-glow" aria-hidden="true"></div>
+
+  <!-- Title screen -->
+  <section class="splash" id="splash" aria-label="Case 1 · The Silent Night">
+    <div class="splash-inner">
+      <img class="crest" src="../../assets/img/emblem-640.jpg?v=leader" width="132" height="132" alt="">
+      <p class="eyebrow">Wits &amp; Whiskers · Case 1</p>
+      <h1>The Silent Night</h1>
+      <button class="begin" id="begin" type="button">Begin</button>
     </div>
-  </header>
+  </section>
 
-  <main id="main" class="table-stage">
-    <div class="table-head">
-      <div>
-        <p class="case-badge">Case 1 of 3 · 3 standalone cases</p>
-        <h1>The Silent Night · table hub</h1>
-        <p>Leave this iPad in the center of the table. The farm is on the South Island of New Zealand. Lexi, the family's small, spirited Shih Tzu who slipped out into the dark, is missing. Advance each checkpoint when the table is ready. There is no countdown.</p>
-      </div>
-    </div>
+  <!-- Hub -->
+  <main class="hub" id="hub" hidden>
+    <header class="hub-title">
+      <p class="eyebrow">Case 1</p>
+      <h2>The Silent Night</h2>
+      <div class="hub-rule"></div>
+    </header>
 
-    <div class="table-media">
-      <section class="table-panel" aria-labelledby="soundscape-title">
-        <h2 id="soundscape-title">NZ Nocturnal Soundscape</h2>
-        <div class="player" data-player data-storage-key="ww-table-soundscape">
-          <div class="player-top">
-            <div>
-              <p class="player-title">Case 1 night soundscape</p>
-              <p class="player-status" data-status>Loop the farm night while both teams search.</p>
-            </div>
-          </div>
-          <audio preload="metadata" loop src="../../assets/audio/case1_silent_night_master.mp3"></audio>
-          <div class="player-controls">
-            <button class="player-play" type="button" data-play aria-pressed="false" aria-label="Play">▶</button>
-            <div class="player-track">
-              <input data-seek type="range" min="0" max="100" value="0" aria-label="Soundscape position">
-              <div class="player-time">
-                <span data-current>0:00</span>
-                <span data-duration>0:00</span>
-              </div>
-            </div>
-          </div>
-          <div class="player-meta">
-            <label>Volume <input data-volume type="range" min="0" max="100" value="100"></label>
-            <label><input data-loop type="checkbox" checked> Loop</label>
-          </div>
-        </div>
-      </section>
+    <div class="stages">
+      <div class="stage-col">
+        <nav class="trail" id="trail" aria-label="Stages"></nav>
 
-      <section class="table-panel" aria-labelledby="veranda-title">
-        <h2 id="veranda-title">Veranda Cam — 11:05 PM</h2>
-        <div class="table-video">
-          <video data-veranda-video playsinline preload="metadata" src="../../assets/video/veranda_cam_1105_take2_cam.mp4"></video>
-        </div>
-        <div class="video-controls">
-          <button type="button" data-video-play aria-pressed="false">Play Veranda Cam</button>
-          <p class="player-status" data-video-status>Ready. Play when both teams are watching.</p>
-        </div>
-      </section>
-    </div>
-
-    <div class="table-body">
-      <nav class="checkpoint-nav" aria-label="Checkpoints">
-        <button type="button" data-checkpoint-target="1">1 · First Sweep</button>
-        <button type="button" data-checkpoint-target="2">2 · Cross-Team Evidence</button>
-        <button type="button" data-checkpoint-target="3">3 · Final Accusation</button>
-      </nav>
-
-      <div class="table-panel checkpoint-panel">
-        <section class="checkpoint" data-checkpoint="1">
-          <p class="kicker">Checkpoint 1</p>
-          <h2>First Sweep — Map &amp; Missing Pet</h2>
-          <p>Stay on the printed side first. Open the Farm &amp; Totara Grove fold-out map together and name what both teams can see.</p>
+        <section class="stage" data-stage="1" aria-labelledby="s1-title">
+          <p class="stage-num">I</p>
+          <h3 id="s1-title">First Sweep</h3>
+          <p class="lead">Dawn on the South Island farm. The totara grove is silent, the kiwi egg is gone, and Lexi slipped out into the dark.</p>
           <ol>
+            <li>Open the Farm &amp; Totara Grove map together.</li>
             <li>Find the Totara Grove, the Farmer's House, the Shearing Shed, and Mitch's south fence.</li>
-            <li>Say aloud that the kiwi egg is gone, and that Lexi, the small fluffy white Shih Tzu, slipped out into the dark.</li>
-            <li>Each team keeps its own glasses off until this sweep is done. Describe the map. Do not show a private screen.</li>
+            <li>Keep the glasses off for now, and name only what both teams can see.</li>
           </ol>
-          <div class="checkpoint-actions">
-            <button class="btn btn-brass" type="button" data-checkpoint-next="2">We finished the first sweep</button>
+          <div class="stage-actions">
+            <button class="advance" type="button" data-complete="1">Complete First Sweep</button>
           </div>
         </section>
 
-        <section class="checkpoint" data-checkpoint="2" hidden>
-          <p class="kicker">Checkpoint 2</p>
-          <h2>Cross-Team Evidence — Sound &amp; Grove</h2>
-          <p>Play the night soundscape and the Veranda Cam when the table is ready. Then compare what each team can prove.</p>
+        <section class="stage" data-stage="2" aria-labelledby="s2-title" hidden>
+          <p class="stage-num">II</p>
+          <h3 id="s2-title">Cross-Team Evidence</h3>
+          <p class="lead">The veranda kept its own record of the night.</p>
           <ul>
-            <li>Watch Veranda Cam — 11:05 PM together.</li>
-            <li>Team Dog describes the veranda log and what the ground smells like.</li>
-            <li>Team Cat describes the night recording and the hollow log beside the empty nest.</li>
-            <li>Ask what Guinness did, and what the grove no longer holds.</li>
+            <li>Open the Veranda archive and watch together.</li>
+            <li>Team Dog, tell what the veranda log and the ground remember.</li>
+            <li>Team Cat, tell what the grove and the hollow log beside the empty nest remember.</li>
+            <li>Describe what you see. Do not show it.</li>
           </ul>
-          <div class="checkpoint-actions">
-            <button class="btn btn-ghost" type="button" data-checkpoint-next="1">Back to the first sweep</button>
-            <button class="btn btn-brass" type="button" data-checkpoint-next="3">We shared the cross-team evidence</button>
+          <div class="stage-actions">
+            <button class="advance" type="button" data-complete="2">Continue</button>
           </div>
         </section>
 
-        <section class="checkpoint" data-checkpoint="3" hidden>
-          <p class="kicker">Checkpoint 3</p>
-          <h2>The Shearing Shed &amp; Final Accusation</h2>
-          <p>Agree on Who, What, How, and Why. Then open the Case Closed reveal together. Lexi is found safe only after the accusation holds.</p>
-          <form class="accuse-form" data-accuse>
+        <section class="stage" data-stage="3" aria-labelledby="s3-title" hidden>
+          <p class="stage-num">III</p>
+          <h3 id="s3-title">Final Accusation</h3>
+          <p class="lead">The table agrees, then locks it in.</p>
+          <form class="accuse" id="accuse" autocomplete="off">
             <fieldset>
               <legend>Who took the kiwi egg?</legend>
-              <label><input type="radio" name="who" value="stoats"> Sam and the stoats</label>
-              <label><input type="radio" name="who" value="leo"> Leo the red barn cat</label>
-              <label><input type="radio" name="who" value="hana"> DOC Ranger Hana</label>
-              <label><input type="radio" name="who" value="martin"> Martin Keller</label>
+              <div class="opts">
+                <label><input type="radio" name="who" value="stoats"><span class="dot"></span>Sam and the stoats</label>
+                <label><input type="radio" name="who" value="leo"><span class="dot"></span>Leo the red barn cat</label>
+                <label><input type="radio" name="who" value="hana"><span class="dot"></span>DOC Ranger Hana</label>
+                <label><input type="radio" name="who" value="martin"><span class="dot"></span>Martin Keller</label>
+              </div>
             </fieldset>
             <fieldset>
-              <legend>What was taken, and what kept it safe?</legend>
-              <label><input type="radio" name="what" value="hen"> A farm hen, hidden in the West Gate ditch</label>
-              <label><input type="radio" name="what" value="egg"> The kiwi egg, kept warm in a wool-lined camera case</label>
-              <label><input type="radio" name="what" value="wool"> A wool bale from the Shearing Shed</label>
-              <label><input type="radio" name="what" value="camera"> Martin's camera, left on the veranda</label>
+              <legend>Where is the kiwi egg?</legend>
+              <div class="opts">
+                <label><input type="radio" name="where" value="ditch"><span class="dot"></span>Hidden in the West Gate ditch</label>
+                <label><input type="radio" name="where" value="shed"><span class="dot"></span>In the Shearing Shed, warm in a wool-lined camera case</label>
+                <label><input type="radio" name="where" value="nest"><span class="dot"></span>Still in the grove nest</label>
+                <label><input type="radio" name="where" value="veranda"><span class="dot"></span>Left on the veranda</label>
+              </div>
             </fieldset>
             <fieldset>
               <legend>How did the walker pass the veranda?</legend>
-              <label><input type="radio" name="how" value="bark"> Guinness barked and chased a stranger off the farm</label>
-              <label><input type="radio" name="how" value="fence"> Stoats crossed the South Fence and carried the egg</label>
-              <label><input type="radio" name="how" value="silent"> Guinness knew the walker and stayed silent at 11:05 PM</label>
-              <label><input type="radio" name="how" value="boat"> Someone arrived on the evening ferry</label>
+              <div class="opts">
+                <label><input type="radio" name="how" value="bark"><span class="dot"></span>Guinness barked and chased a stranger off</label>
+                <label><input type="radio" name="how" value="fence"><span class="dot"></span>Stoats crossed the South Fence</label>
+                <label><input type="radio" name="how" value="silent"><span class="dot"></span>Guinness knew the walker and stayed silent at 11:05 PM</label>
+                <label><input type="radio" name="how" value="ferry"><span class="dot"></span>Someone arrived on the evening ferry</label>
+              </div>
             </fieldset>
-            <fieldset>
-              <legend>Why is the egg in the Shearing Shed?</legend>
-              <label><input type="radio" name="why" value="eat"> Someone meant to eat it before morning</label>
-              <label><input type="radio" name="why" value="warm"> It had to stay warm until the dawn water-taxi</label>
-              <label><input type="radio" name="why" value="hana"> DOC Ranger Hana moved it for safekeeping</label>
-              <label><input type="radio" name="why" value="leo"> Leo hid it after chasing the rag</label>
-            </fieldset>
-            <button class="btn btn-brass" type="submit">Make the accusation</button>
-            <p class="feedback" data-feedback role="status"></p>
+            <div class="stage-actions">
+              <button class="advance" type="submit" id="lockin" disabled>Lock In the Accusation</button>
+            </div>
+            <p class="whisper" id="whisper" role="status"></p>
           </form>
-          <article class="case-reveal" data-case-reveal hidden>
-            <h3>Case Closed!</h3>
-            <p>Before dawn, the teams open the Shearing Shed. Lexi, the family's small Shih Tzu, is curled up safe beside Martin's warm wool-lined camera case, keeping the stolen kiwi egg warm on the shed floor beside the wool bales. The egg goes back to the grove, still safe.</p>
-            <p>At 5:30 AM, DOC Ranger Hana meets the water-taxi at the jetty and stops Martin Keller before he leaves. Leo is vindicated: he was defending the West Gate, not hunting kiwi. Sam and the stoats were never in the compound.</p>
-            <p>Mr. Guinness thumps his tail once, as if to say the veranda is his again.</p>
-          </article>
-          <div class="checkpoint-actions">
-            <button class="btn btn-ghost" type="button" data-checkpoint-next="2">Back to the evidence</button>
-          </div>
         </section>
       </div>
+
+      <!-- NVR Security Camera Archive -->
+      <aside class="nvr" id="nvr" aria-label="Security camera archive" hidden>
+        <div class="nvr-head">
+          <span>CAM 02 · VERANDA</span>
+          <span class="rec"><i></i>REC</span>
+        </div>
+        <div class="nvr-list" id="nvr-list">
+          <button class="nvr-clip" type="button" data-nvr-src="../../assets/video/veranda_cam_1105_take2_cam.mp4" data-nvr-time="23:05" data-nvr-date="NIGHT OF THE HARVEST">
+            <div class="nvr-thumb">
+              <img src="../../assets/img/nvr/cam02_2305.jpg" alt="">
+              <span class="play-glyph" aria-hidden="true">▶</span>
+              <span class="osd osd-tl">CAM 02</span>
+            </div>
+            <div class="nvr-meta"><span class="t">23:05</span><span class="k">Motion Event</span></div>
+          </button>
+        </div>
+        <div class="nvr-foot"><span>ARCHIVE</span><span>MOTION LOG</span></div>
+      </aside>
     </div>
   </main>
 
-  <script src="../../assets/js/site.js"></script>
-  <script src="../../assets/js/player.js"></script>
-  <script src="../../assets/js/table.js"></script>
+  <!-- Full-screen NVR playback -->
+  <div class="takeover" id="takeover" hidden>
+    <video id="nvr-video" playsinline muted preload="auto"></video>
+    <span class="osd osd-tl" id="nvr-osd-cam">CAM 02 · VERANDA</span>
+    <span class="osd osd-tr"><i></i>PLAYBACK</span>
+    <span class="osd osd-bl" id="nvr-osd-time"></span>
+    <div class="takeover-ctrls">
+      <button type="button" id="nvr-replay" aria-label="Replay">↻ Replay</button>
+      <button type="button" id="nvr-close" aria-label="Close">✕ Close</button>
+    </div>
+  </div>
+
+  <!-- Case Closed -->
+  <div class="closed" id="closed" hidden>
+    <video id="reveal-video" playsinline preload="auto" src="../../assets/video/shearing_shed_lexi_music.mp4"></video>
+    <article class="epilogue" id="epilogue" hidden>
+      <p class="eyebrow">Case 1 · The Silent Night</p>
+      <h2>Case Closed</h2>
+      <p>Before dawn, the teams open the Shearing Shed. Lexi, the family's small Shih Tzu, is curled up safe beside Martin's warm wool-lined camera case, keeping the stolen kiwi egg warm on the shed floor beside the wool bales. The egg goes back to the grove, still safe.</p>
+      <p>At 5:30 AM, DOC Ranger Hana meets the water-taxi at the jetty and stops Martin Keller before he leaves. Leo is vindicated: he was defending the West Gate, not hunting kiwi. Sam and the stoats were never in the compound.</p>
+      <p class="tail">Mr. Guinness thumps his tail once, as if to say the veranda is his again.</p>
+      <button class="again" type="button" id="reveal-again">↻ Watch again</button>
+    </article>
+  </div>
+
+  <audio id="night" loop preload="auto" src="../../assets/audio/case1_silent_night_master.mp3"></audio>
+
+  <div class="corner corner-tr" id="corner-tr" hidden>
+    <button type="button" id="fs-toggle" aria-label="Toggle fullscreen">⛶</button>
+  </div>
+  <div class="corner corner-bl" id="corner-bl" hidden>
+    <button type="button" id="reset">Reset</button>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+    var KEY = "ww-table-hub-case1";
+    var NIGHT_VOL = 0.85;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    var splash = $("#splash"), hub = $("#hub"), night = $("#night");
+    var trail = $("#trail"), nvr = $("#nvr");
+    var takeover = $("#takeover"), nvrVideo = $("#nvr-video");
+    var closed = $("#closed"), revealVideo = $("#reveal-video"), epilogue = $("#epilogue");
+    var cornerTR = $("#corner-tr"), cornerBL = $("#corner-bl");
+
+    var state = load();
+    var fadeTimer = null;
+
+    function load() {
+      try {
+        var s = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (s && s.unlocked >= 1 && s.unlocked <= 3) return { unlocked: s.unlocked, view: Math.min(s.view || s.unlocked, s.unlocked), closed: !!s.closed };
+      } catch (e) {}
+      return { unlocked: 1, view: 1, closed: false };
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+    /* ---------- Fullscreen ---------- */
+    function goFullscreen() {
+      var el = document.documentElement;
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) return;
+        var p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: "hide" }) : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+    function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else { goFullscreen(); }
+      } catch (e) {}
+    }
+
+    /* ---------- Soundscape ---------- */
+    function startNight() {
+      night.loop = true;
+      night.volume = NIGHT_VOL;
+      var p = night.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function fadeNight(to, ms, done) {
+      clearInterval(fadeTimer);
+      var from = night.volume, t0 = performance.now();
+      fadeTimer = setInterval(function () {
+        var k = Math.min(1, (performance.now() - t0) / ms);
+        night.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+        if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
+      }, 30);
+    }
+
+    /* ---------- Stages ---------- */
+    var ROMAN = { 1: "I", 2: "II", 3: "III" };
+    function render() {
+      $$(".stage").forEach(function (s) { s.hidden = Number(s.getAttribute("data-stage")) !== state.view; });
+      nvr.hidden = state.unlocked < 2;
+      trail.innerHTML = "";
+      for (var i = 1; i <= state.unlocked; i++) {
+        (function (i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = ROMAN[i];
+          b.setAttribute("aria-label", "Stage " + ROMAN[i]);
+          b.setAttribute("aria-current", i === state.view ? "true" : "false");
+          b.addEventListener("click", function () { state.view = i; save(); render(); });
+          trail.appendChild(b);
+        })(i);
+      }
+    }
+    $$("[data-complete]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = Number(b.getAttribute("data-complete"));
+        state.unlocked = Math.max(state.unlocked, Math.min(3, n + 1));
+        state.view = Math.min(3, n + 1);
+        save(); render();
+      });
+    });
+
+    /* ---------- Accusation ---------- */
+    var form = $("#accuse"), lockin = $("#lockin"), whisper = $("#whisper");
+    var answers = { who: "martin", where: "shed", how: "silent" };
+    function accuseReady() {
+      return Object.keys(answers).every(function (k) { return form.querySelector('input[name="' + k + '"]:checked'); });
+    }
+    form.addEventListener("change", function () { lockin.disabled = !accuseReady(); whisper.textContent = ""; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!accuseReady()) return;
+      var ok = Object.keys(answers).every(function (k) {
+        return form.querySelector('input[name="' + k + '"]:checked').value === answers[k];
+      });
+      if (!ok) { whisper.textContent = "The night does not agree. Look once more."; return; }
+      state.closed = true; save();
+      openClosed(true);
+    });
+
+    /* ---------- NVR full-screen playback ---------- */
+    var idleTimer = null;
+    function wakeOverlay() {
+      takeover.classList.remove("is-idle");
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () { takeover.classList.add("is-idle"); }, 2600);
+    }
+    function bindClips() {
+      $$(".nvr-clip").forEach(function (c) {
+        if (c._bound) return; c._bound = true;
+        c.addEventListener("click", function () { openNvr(c); });
+      });
+    }
+    function openNvr(c) {
+      nvrVideo.src = c.getAttribute("data-nvr-src");
+      nvrVideo.muted = true;
+      $("#nvr-osd-time").textContent = c.getAttribute("data-nvr-time") + " · MOTION EVENT";
+      takeover.hidden = false;
+      requestAnimationFrame(function () { takeover.classList.add("is-on"); });
+      nvrVideo.currentTime = 0;
+      var p = nvrVideo.play(); if (p && p.catch) p.catch(function () {});
+      wakeOverlay();
+    }
+    function closeNvr() {
+      nvrVideo.pause();
+      takeover.classList.remove("is-on");
+      setTimeout(function () { takeover.hidden = true; nvrVideo.removeAttribute("src"); nvrVideo.load(); }, 600);
+      if (night.paused) startNight();
+    }
+    $("#nvr-close").addEventListener("click", closeNvr);
+    $("#nvr-replay").addEventListener("click", function () { nvrVideo.currentTime = 0; nvrVideo.play().catch(function () {}); wakeOverlay(); });
+    takeover.addEventListener("pointerdown", wakeOverlay);
+    takeover.addEventListener("pointermove", wakeOverlay);
+    nvrVideo.addEventListener("ended", function () { takeover.classList.remove("is-idle"); clearTimeout(idleTimer); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !takeover.hidden) closeNvr(); });
+
+    /* ---------- Case Closed ---------- */
+    function showEpilogue() {
+      revealVideo.pause();
+      closed.classList.add("video-done");
+      epilogue.hidden = false;
+    }
+    function playReveal() {
+      epilogue.hidden = true;
+      closed.classList.remove("video-done");
+      revealVideo.currentTime = 0;
+      var p = revealVideo.play();
+      if (p && p.catch) p.catch(function () { showEpilogue(); });
+    }
+    function openClosed(withVideo) {
+      closed.hidden = false;
+      requestAnimationFrame(function () { closed.classList.add("is-on"); });
+      cornerTR.hidden = false;
+      if (withVideo) {
+        fadeNight(0, 1200, function () { night.pause(); });
+        playReveal();
+      } else {
+        night.pause();
+        showEpilogue();
+      }
+    }
+    revealVideo.addEventListener("ended", showEpilogue);
+    $("#reveal-again").addEventListener("click", playReveal);
+
+    /* ---------- Begin ---------- */
+    $("#begin").addEventListener("click", function () {
+      goFullscreen();
+      splash.classList.add("is-leaving");
+      setTimeout(function () { splash.hidden = true; }, 1100);
+      cornerTR.hidden = false; cornerBL.hidden = false;
+      if (state.closed) {
+        hub.hidden = false;
+        render();
+        openClosed(false);
+        return;
+      }
+      startNight();
+      hub.hidden = false;
+      render();
+      requestAnimationFrame(function () { hub.classList.add("is-visible"); });
+    });
+
+    $("#fs-toggle").addEventListener("click", toggleFullscreen);
+
+    var resetBtn = $("#reset"), resetArm = null;
+    resetBtn.addEventListener("click", function () {
+      if (resetBtn.textContent !== "Reset?") {
+        resetBtn.textContent = "Reset?";
+        clearTimeout(resetArm);
+        resetArm = setTimeout(function () { resetBtn.textContent = "Reset"; }, 3000);
+        return;
+      }
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+
+    bindClips();
+  })();
+  </script>
 </body>
 </html>
