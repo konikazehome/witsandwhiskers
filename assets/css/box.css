@@ -533,3 +533,185 @@ body.box-page .box-shell {
 }
 
 html.team-setup .box-footer { visibility: hidden; }
+
+/* WWWG-23: subtle on-card glasses icon, hidden ink revealed in place, uniform deck cards */
+
+/* Top bar: quiet locked team badge only */
+body.box-page .box-bar-inner {
+  justify-content: flex-start;
+}
+
+/* Print stays in place when the glasses go on; hidden ink appears on top of it */
+body.box-page.glasses-on .print-layer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.box-page .ink {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+body.box-page.glasses-on.team-dog .ink-dog,
+body.box-page.glasses-on.team-cat .ink-cat {
+  opacity: 1;
+}
+
+.ink-note {
+  margin: 0.45rem 0 0 !important;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(138, 106, 50, 0.45);
+  font-style: italic;
+  font-weight: 700;
+}
+.ink-note.ink-dog { color: #a52d20 !important; }
+.ink-note.ink-cat { color: #1d4ed8 !important; }
+
+.ink-log {
+  margin-top: 0.9rem;
+}
+.ink-log-title {
+  margin: 0 0 0.3rem;
+  font-weight: 800;
+  font-style: italic;
+}
+.ink-log-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.ink-log-list li {
+  margin: 0.15rem 0;
+}
+.ink-log.ink-dog, .ink-log.ink-dog li { color: #a52d20; }
+.ink-log.ink-cat, .ink-log.ink-cat li { color: #1d4ed8; }
+
+.print-layer .vision-legend {
+  margin-top: 0.9rem;
+}
+
+.map-key {
+  display: grid;
+}
+.map-key > * {
+  grid-area: 1 / 1;
+}
+.map-key-blank-note {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d5a38;
+}
+
+/* On-card glasses icon */
+.card-glasses {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  z-index: 7;
+  width: 46px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: rgba(255, 250, 240, 0.72);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.card-glasses svg {
+  width: 32px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+body.team-dog .card-glasses { color: #c93b2b; }
+body.team-cat .card-glasses { color: #2563eb; }
+body.team-dog .card-glasses svg circle { fill: rgba(201, 59, 43, 0.16); }
+body.team-cat .card-glasses svg circle { fill: rgba(37, 99, 235, 0.16); }
+body.team-dog .card-glasses:hover { background: rgba(201, 59, 43, 0.1); }
+body.team-cat .card-glasses:hover { background: rgba(37, 99, 235, 0.1); }
+body.team-dog .card-glasses[aria-pressed="true"] {
+  background: #c93b2b;
+  color: #fff6f0;
+  box-shadow: 0 0 0 3px rgba(201, 59, 43, 0.28), 0 0 16px rgba(201, 59, 43, 0.55);
+}
+body.team-cat .card-glasses[aria-pressed="true"] {
+  background: #2563eb;
+  color: #f2f7ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.26), 0 0 16px rgba(37, 99, 235, 0.55);
+}
+body.glasses-on .card-glasses[aria-pressed="true"] svg circle { fill: rgba(255, 255, 255, 0.35); }
+.card-glasses:focus-visible {
+  outline: 3px solid #c6a15b;
+  outline-offset: 2px;
+}
+.flip-back .card-glasses { display: none; }
+
+/* Uniform deck cards: every piece except the fold-out Farm Map */
+body.box-page .flip-face {
+  justify-items: center;
+}
+body.box-page .flip-front > .case-card:not(.map-card),
+body.box-page .flip-back > .linen-back {
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  height: var(--deck-h, 1060px);
+  min-height: 0;
+  margin-inline: auto;
+}
+body.box-page .flip-front > .case-card:not(.map-card) {
+  overflow: hidden;
+}
+body.box-page .flip-front > .map-card,
+body.box-page [data-piece="exhibit-1"] .flip-back > .linen-back {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  body.box-page .flip-front > .case-card:not(.map-card),
+  body.box-page .flip-back > .linen-back {
+    height: var(--deck-h-sm, 1500px);
+  }
+  .card-glasses {
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 44px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.box-page .ink, .card-glasses { transition: none; }
+}
+
+body.box-page .flip-front > .case-card > h2 {
+  padding-right: 3.4rem;
+}
+body.box-page [data-piece="exhibit-1"] .flip-back > .linen-back {
+  height: auto;
+}
+body.box-page {
+  overflow-anchor: none;
+}
+
+.dossier > .ink-note {
+  grid-column: 1 / -1;
+}
+
+/* Both teams' hidden notes share one reserved slot, so the layout never shifts */
+.ink-stack {
+  display: grid;
+  align-content: start;
+}
+.ink-stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.dossier > .ink-stack {
+  grid-column: 1 / -1;
+}

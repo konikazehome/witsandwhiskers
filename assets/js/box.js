@@ -16,13 +16,9 @@
   }
 
   function labels() {
-    var name = team === "cat" ? "Cat Glasses" : "Dog Glasses";
-    return {
-      on: name + " ON",
-      off: name + " OFF",
-      cardOn: team === "cat" ? "Take Off Cat Vision Glasses" : "Take Off Dog Vision Glasses",
-      cardOff: team === "cat" ? "Put On Cat Vision Glasses (Cyan)" : "Put On Dog Vision Glasses (Red)"
-    };
+    return team === "cat"
+      ? { tip: "Toggle blue Cat glasses" }
+      : { tip: "Toggle red Dog glasses" };
   }
 
   function setGlasses(on) {
@@ -30,13 +26,12 @@
     document.body.classList.toggle("glasses-on", on);
     document.body.classList.toggle("glasses-off", !on);
     var text = labels();
-    document.querySelectorAll("[data-glasses-state]").forEach(function (el) {
-      el.textContent = on ? "Glasses: ON" : "Glasses: OFF";
-    });
     document.querySelectorAll("[data-glasses-toggle]").forEach(function (button) {
       button.setAttribute("aria-pressed", on ? "true" : "false");
-      var inBar = button.closest("[data-lens-bar]");
-      button.textContent = inBar ? (on ? text.on : text.off) : (on ? text.cardOn : text.cardOff);
+      if (button.hasAttribute("data-ink-icon")) {
+        button.setAttribute("aria-label", text.tip);
+        button.setAttribute("title", text.tip);
+      }
     });
     document.querySelectorAll(".print-layer").forEach(function (layer) {
       layer.setAttribute("aria-hidden", on ? "true" : "false");
@@ -75,6 +70,13 @@
     try { sessionStorage.setItem("ww-box-piece", id); } catch (err) {}
   }
 
+  function flipWithoutScroll(piece) {
+    var x = window.scrollX;
+    var y = window.scrollY;
+    setFlipped(piece, !piece.classList.contains("is-flipped"));
+    if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+  }
+
   function setFlipped(piece, flipped) {
     piece.classList.toggle("is-flipped", flipped);
     var button = piece.querySelector("[data-flip]");
@@ -86,8 +88,6 @@
     var back = piece.querySelector(".flip-back");
     if (front) front.setAttribute("aria-hidden", flipped ? "true" : "false");
     if (back) back.setAttribute("aria-hidden", flipped ? "false" : "true");
-    var focus = flipped ? piece.querySelector(".linen-crest") : piece.querySelector(".piece-tools");
-    if (focus && focus.scrollIntoView) focus.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
   trayButtons.forEach(function (button) {
@@ -100,14 +100,14 @@
     var flip = piece.querySelector("[data-flip]");
     if (flip) {
       flip.addEventListener("click", function () {
-        setFlipped(piece, !piece.classList.contains("is-flipped"));
+        flipWithoutScroll(piece);
       });
     }
     var surface = piece.querySelector("[data-flip-surface]");
     if (surface) {
       surface.addEventListener("click", function (event) {
         if (event.target.closest("button, a, input, label, summary, textarea, select, video, audio")) return;
-        setFlipped(piece, !piece.classList.contains("is-flipped"));
+        flipWithoutScroll(piece);
       });
     }
   });
@@ -143,7 +143,10 @@
 
   document.querySelectorAll("[data-glasses-toggle]").forEach(function (button) {
     button.addEventListener("click", function () {
+      var x = window.scrollX;
+      var y = window.scrollY;
       setGlasses(!glassesOn);
+      if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
     });
   });
 
