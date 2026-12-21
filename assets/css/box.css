@@ -715,3 +715,100 @@ body.box-page {
 .dossier > .ink-stack {
   grid-column: 1 / -1;
 }
+
+/* WWWG-24: painted suspect portraits, Exhibit 4 Hollow Tōtara art, team-view deck cleanup */
+.suspect-card .suspect-portrait {
+  margin: 0.2rem 0 0.7rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(138, 106, 50, 0.45);
+  box-shadow: 0 6px 16px rgba(27, 36, 32, 0.18);
+  background: #12261f;
+}
+.suspect-card .suspect-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.suspect-card .suspect-role {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6d5a38;
+}
+.suspect-card .suspect-facts {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+.suspect-card .suspect-facts dt {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a6a32;
+}
+.suspect-card .suspect-facts dd {
+  margin: 0;
+}
+.suspect-card .suspect-ink {
+  margin-top: 0.8rem;
+}
+
+.dossier .portrait-photo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 2px solid #8a6a32;
+  background: #12261f;
+}
+.dossier .dossier-role {
+  margin: 0 0 0.3rem !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6d5a38;
+}
+.dossier div > p + p {
+  margin-top: 0.25rem;
+}
+
+.exhibit4-art {
+  margin: 0.2rem 0 0.8rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(138, 106, 50, 0.45);
+  background: #12261f;
+}
+.exhibit4-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.exhibit4-art figcaption {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d7c19a;
+  background: #1b2a24;
+}
+
+/* Team Dog / Team Cat screens: the physical glasses and sealed envelope belong to the retail box only */
+html:not(.retail-box) [data-piece-target="glasses"],
+html:not(.retail-box) [data-piece-target="envelope"],
+html:not(.retail-box) [data-piece="glasses"],
+html:not(.retail-box) [data-piece="envelope"] {
+  display: none !important;
+}

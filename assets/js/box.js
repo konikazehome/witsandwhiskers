@@ -55,12 +55,16 @@
     });
     var theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute("content", team === "cat" ? "#07161a" : "#1a0d0c");
-    if (updateUrl) syncUrl();
+    if (updateUrl && !document.documentElement.classList.contains("retail-box")) syncUrl();
     setGlasses(glassesOn);
   }
 
+  function retailOnly(id) {
+    return (id === "glasses" || id === "envelope") && !document.documentElement.classList.contains("retail-box");
+  }
+
   function showPiece(id) {
-    if (!document.querySelector('[data-piece="' + id + '"]')) id = "briefing";
+    if (!document.querySelector('[data-piece="' + id + '"]') || retailOnly(id)) id = "briefing";
     pieces.forEach(function (piece) {
       piece.hidden = piece.getAttribute("data-piece") !== id;
     });
@@ -222,7 +226,10 @@
   try { envelopeOpen = sessionStorage.getItem("ww-box-envelope") === "open"; } catch (err) {}
   setEnvelope(envelopeOpen);
 
+  // Retail Box view (/play/box/ opened without ?team=) keeps the physical glasses and sealed envelope.
+  // Team Dog / Team Cat screens (?team=dog or ?team=cat) show only the 10-card investigation deck.
   var urlTeam = teamFromUrl();
+  document.documentElement.classList.toggle("retail-box", !urlTeam);
   if (urlTeam) {
     lockTeam(urlTeam);
   } else {
@@ -233,6 +240,7 @@
 
   window.addEventListener("popstate", function () {
     var t = teamFromUrl();
+    document.documentElement.classList.toggle("retail-box", !t);
     if (t) lockTeam(t);
     else showSetup(true);
   });
