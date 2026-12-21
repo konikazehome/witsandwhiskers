@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case 1 Companion Hub — Wits &amp; Whiskers</title>
+  <meta name="description" content="Case 1: The Silent Night. Companion hub for soundtrack and exhibit audio and video clues.">
+  <meta name="theme-color" content="#0b221e">
+  <link rel="icon" href="../favicon.ico?v=leader" sizes="any">
+  <link rel="icon" href="../favicon.png?v=leader" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=leader">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/img/emblem-128.jpg?v=leader" width="44" height="44" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Wits &amp; Whiskers</span>
+          <span class="brand-kicker">Case 1 Hub</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" data-nav>
+        <a href="../">Home</a>
+        <a href="../play/">Play</a>
+        <a href="../play/table/">Table Hub</a>
+        <a href="../play/box/">Box &amp; Cards</a>
+        <a class="nav-cta" href="soundtrack/">Soundtrack</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="page-hero">
+      <p class="kicker">Case 1 hub · 3 standalone cases</p>
+      <h1>Case 1: The Silent Night</h1>
+      <p class="lede">A sheep farm on the South Island of New Zealand, beneath the totara trees — ancient native forest giants. The male kiwi's egg is gone, and Lexi, the family's small, spirited Shih Tzu who slipped out into the dark, is missing. Keep this hub on the table. Put the farm music on a speaker and leave it playing while you search.</p>
+      <p>Playing on two screens? Open <a href="../play/dog/">Team Dog</a> and <a href="../play/cat/">Team Cat</a>. The shared <a href="../play/table/">Table Hub</a> and the <a href="../play/box/">Box &amp; Cards</a> stay on the table.</p>
+    </section>
+
+    <div class="hub-grid">
+      <article class="parchment">
+        <div class="player" data-player data-storage-key="ww-c1-ambient">
+          <div class="player-top">
+            <div>
+              <h2 class="player-title">Ambient soundtrack</h2>
+              <p class="player-status" data-status>Farm music, ready to play.</p>
+            </div>
+          </div>
+          <audio preload="metadata" loop src="../assets/audio/case1_silent_night_master.mp3"></audio>
+          <div class="player-controls">
+            <button class="player-play" type="button" data-play aria-pressed="false" aria-label="Play">▶</button>
+            <div class="player-track">
+              <input data-seek type="range" min="0" max="100" value="0" aria-label="Soundtrack position">
+              <div class="player-time">
+                <span data-current>0:00</span>
+                <span data-duration>0:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="player-meta">
+            <label>Volume <input data-volume type="range" min="0" max="100" value="100"></label>
+            <label><input data-loop type="checkbox" checked> Loop</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="parchment">
+        <h2>Tonight's table</h2>
+        <p>In this game nobody gets hurt. Something is missing, and it's your job to find out where it went and why.</p>
+        <p>Describe what you see. Don't show your screen. Peeking spoils the glasses.</p>
+        <ol class="question-list">
+          <li>Who took the egg?</li>
+          <li>Why did the kiwi go silent?</li>
+          <li>How did anyone get past the gates, and who came through them?</li>
+          <li>Where is Lexi, the family's Shih Tzu, and why did she go?</li>
+        </ol>
+      </article>
+    </div>
+
+    <section class="section" style="padding-top: 1.6rem;">
+      <h2>Exhibit clues</h2>
+      <p class="note">Open a clue when the case file sends you here. Listen or watch together, then talk it through.</p>
+      <div class="jump-list">
+        <a class="jump-card" href="soundtrack/">
+          <strong>Soundtrack</strong>
+          <span>Farm music for a shared speaker, left playing while you search</span>
+        </a>
+        <a class="jump-card" href="exhibit-5/">
+          <strong>Exhibit 5: Pig Barn Mozart Night Recording</strong>
+          <span>The pigs' barn speaker recorded the meadow overnight</span>
+        </a>
+        <a class="jump-card" href="exhibit-6/">
+          <strong>Exhibit 6: Mitch's 10 Fence Posts Moonlight Clip</strong>
+          <span>Mitch on the south fence, with the totara trees far across the farm</span>
+        </a>
+      </div>
+      <div class="back-row">
+        <a class="btn btn-ghost" href="../">Back to the Wits &amp; Whiskers home page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Case 1 Companion Hub · 3 standalone cases</p>
+      <p>Case 1 · The Silent Night</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/player.js"></script>
+</body>
+</html>

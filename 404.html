@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Wits &amp; Whiskers</title>
+  <meta name="theme-color" content="#0b221e">
+  <link rel="icon" href="favicon.ico?v=leader" sizes="any">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <main class="wrap lost">
+    <p class="kicker">Lost on the farm</p>
+    <h1>This path is quiet.</h1>
+    <p class="lede">The page you asked for is not in the case file. Wits &amp; Whiskers is 3 standalone cases.</p>
+    <div class="hero-actions" style="justify-content: center;">
+      <a class="btn btn-brass" data-home href="./">Home</a>
+      <a class="btn btn-ghost" data-hub href="./c1/">Case 1 Hub</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var path = location.pathname;
+      var marker = path.indexOf("/c1");
+      var root = marker === -1 ? path.replace(/[^/]*$/, "") : path.slice(0, marker + 1);
+      if (root.slice(-1) !== "/") root += "/";
+      var home = document.querySelector("[data-home]");
+      var hub = document.querySelector("[data-hub]");
+      if (home) home.setAttribute("href", root);
+      if (hub) hub.setAttribute("href", root + "c1/");
+      var css = document.querySelector('link[rel="stylesheet"]');
+      var icon = document.querySelector('link[rel="icon"]');
+      if (css) css.setAttribute("href", root + "assets/css/site.css");
+      if (icon) icon.setAttribute("href", root + "favicon.ico?v=leader");
+    })();
+  </script>
+</body>
+</html>

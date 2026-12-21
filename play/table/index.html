@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table Hub · Case 1 — Wits &amp; Whiskers</title>
+  <meta name="description" content="Shared table hub for Case 1: The Silent Night. Soundscape, Veranda Cam, and player-paced checkpoints.">
+  <meta name="theme-color" content="#0b221e">
+  <link rel="icon" href="../../favicon.ico?v=leader" sizes="any">
+  <link rel="icon" href="../../favicon.png?v=leader" type="image/png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=leader">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/table.css">
+</head>
+<body class="table-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/img/emblem-128.jpg?v=leader" width="44" height="44" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Wits &amp; Whiskers</span>
+          <span class="brand-kicker">Table Hub</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" data-nav>
+        <a href="../../">Home</a>
+        <a href="../">Play</a>
+        <a href="../box/">Box &amp; Cards</a>
+        <a class="nav-cta" href="./" aria-current="page">Table Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="table-stage">
+    <div class="table-head">
+      <div>
+        <p class="case-badge">Case 1 of 3 · 3 standalone cases</p>
+        <h1>The Silent Night · table hub</h1>
+        <p>Leave this iPad in the center of the table. The farm is on the South Island of New Zealand. Lexi, the family's small, spirited Shih Tzu who slipped out into the dark, is missing. Advance each checkpoint when the table is ready. There is no countdown.</p>
+      </div>
+    </div>
+
+    <div class="table-media">
+      <section class="table-panel" aria-labelledby="soundscape-title">
+        <h2 id="soundscape-title">NZ Nocturnal Soundscape</h2>
+        <div class="player" data-player data-storage-key="ww-table-soundscape">
+          <div class="player-top">
+            <div>
+              <p class="player-title">Case 1 night soundscape</p>
+              <p class="player-status" data-status>Loop the farm night while both teams search.</p>
+            </div>
+          </div>
+          <audio preload="metadata" loop src="../../assets/audio/case1_silent_night_master.mp3"></audio>
+          <div class="player-controls">
+            <button class="player-play" type="button" data-play aria-pressed="false" aria-label="Play">▶</button>
+            <div class="player-track">
+              <input data-seek type="range" min="0" max="100" value="0" aria-label="Soundscape position">
+              <div class="player-time">
+                <span data-current>0:00</span>
+                <span data-duration>0:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="player-meta">
+            <label>Volume <input data-volume type="range" min="0" max="100" value="100"></label>
+            <label><input data-loop type="checkbox" checked> Loop</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-panel" aria-labelledby="veranda-title">
+        <h2 id="veranda-title">Veranda Cam — 11:05 PM</h2>
+        <div class="table-video">
+          <video data-veranda-video playsinline preload="metadata" src="../../assets/video/veranda_cam_1105_take2_cam.mp4"></video>
+        </div>
+        <div class="video-controls">
+          <button type="button" data-video-play aria-pressed="false">Play Veranda Cam</button>
+          <p class="player-status" data-video-status>Ready. Play when both teams are watching.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="table-body">
+      <nav class="checkpoint-nav" aria-label="Checkpoints">
+        <button type="button" data-checkpoint-target="1">1 · First Sweep</button>
+        <button type="button" data-checkpoint-target="2">2 · Cross-Team Evidence</button>
+        <button type="button" data-checkpoint-target="3">3 · Final Accusation</button>
+      </nav>
+
+      <div class="table-panel checkpoint-panel">
+        <section class="checkpoint" data-checkpoint="1">
+          <p class="kicker">Checkpoint 1</p>
+          <h2>First Sweep — Map &amp; Missing Pet</h2>
+          <p>Stay on the printed side first. Open the Farm &amp; Totara Grove fold-out map together and name what both teams can see.</p>
+          <ol>
+            <li>Find the Totara Grove, the Farmer's House, the Shearing Shed, and Mitch's south fence.</li>
+            <li>Say aloud that the kiwi egg is gone, and that Lexi, the small fluffy white Shih Tzu, slipped out into the dark.</li>
+            <li>Each team keeps its own glasses off until this sweep is done. Describe the map. Do not show a private screen.</li>
+          </ol>
+          <div class="checkpoint-actions">
+            <button class="btn btn-brass" type="button" data-checkpoint-next="2">We finished the first sweep</button>
+          </div>
+        </section>
+
+        <section class="checkpoint" data-checkpoint="2" hidden>
+          <p class="kicker">Checkpoint 2</p>
+          <h2>Cross-Team Evidence — Sound &amp; Grove</h2>
+          <p>Play the night soundscape and the Veranda Cam when the table is ready. Then compare what each team can prove.</p>
+          <ul>
+            <li>Watch Veranda Cam — 11:05 PM together.</li>
+            <li>Team Dog describes the veranda log and what the ground smells like.</li>
+            <li>Team Cat describes the night recording and the hollow log beside the empty nest.</li>
+            <li>Ask what Guinness did, and what the grove no longer holds.</li>
+          </ul>
+          <div class="checkpoint-actions">
+            <button class="btn btn-ghost" type="button" data-checkpoint-next="1">Back to the first sweep</button>
+            <button class="btn btn-brass" type="button" data-checkpoint-next="3">We shared the cross-team evidence</button>
+          </div>
+        </section>
+
+        <section class="checkpoint" data-checkpoint="3" hidden>
+          <p class="kicker">Checkpoint 3</p>
+          <h2>The Shearing Shed &amp; Final Accusation</h2>
+          <p>Agree on Who, What, How, and Why. Then open the Case Closed reveal together. Lexi is found safe only after the accusation holds.</p>
+          <form class="accuse-form" data-accuse>
+            <fieldset>
+              <legend>Who took the kiwi egg?</legend>
+              <label><input type="radio" name="who" value="stoats"> Sam and the stoats</label>
+              <label><input type="radio" name="who" value="leo"> Leo the red barn cat</label>
+              <label><input type="radio" name="who" value="hana"> DOC Ranger Hana</label>
+              <label><input type="radio" name="who" value="martin"> Martin Keller</label>
+            </fieldset>
+            <fieldset>
+              <legend>What was taken, and what kept it safe?</legend>
+              <label><input type="radio" name="what" value="hen"> A farm hen, hidden in the West Gate ditch</label>
+              <label><input type="radio" name="what" value="egg"> The kiwi egg, kept warm in a wool-lined camera case</label>
+              <label><input type="radio" name="what" value="wool"> A wool bale from the Shearing Shed</label>
+              <label><input type="radio" name="what" value="camera"> Martin's camera, left on the veranda</label>
+            </fieldset>
+            <fieldset>
+              <legend>How did the walker pass the veranda?</legend>
+              <label><input type="radio" name="how" value="bark"> Guinness barked and chased a stranger off the farm</label>
+              <label><input type="radio" name="how" value="fence"> Stoats crossed the South Fence and carried the egg</label>
+              <label><input type="radio" name="how" value="silent"> Guinness knew the walker and stayed silent at 11:05 PM</label>
+              <label><input type="radio" name="how" value="boat"> Someone arrived on the evening ferry</label>
+            </fieldset>
+            <fieldset>
+              <legend>Why is the egg in the Shearing Shed?</legend>
+              <label><input type="radio" name="why" value="eat"> Someone meant to eat it before morning</label>
+              <label><input type="radio" name="why" value="warm"> It had to stay warm until the dawn water-taxi</label>
+              <label><input type="radio" name="why" value="hana"> DOC Ranger Hana moved it for safekeeping</label>
+              <label><input type="radio" name="why" value="leo"> Leo hid it after chasing the rag</label>
+            </fieldset>
+            <button class="btn btn-brass" type="submit">Make the accusation</button>
+            <p class="feedback" data-feedback role="status"></p>
+          </form>
+          <article class="case-reveal" data-case-reveal hidden>
+            <h3>Case Closed!</h3>
+            <p>Before dawn, the teams open the Shearing Shed. Lexi, the family's small Shih Tzu, is curled up safe beside Martin's warm wool-lined camera case, keeping the stolen kiwi egg warm on the shed floor beside the wool bales. The egg goes back to the grove, still safe.</p>
+            <p>At 5:30 AM, DOC Ranger Hana meets the water-taxi at the jetty and stops Martin Keller before he leaves. Leo is vindicated: he was defending the West Gate, not hunting kiwi. Sam and the stoats were never in the compound.</p>
+            <p>Mr. Guinness thumps his tail once, as if to say the veranda is his again.</p>
+          </article>
+          <div class="checkpoint-actions">
+            <button class="btn btn-ghost" type="button" data-checkpoint-next="2">Back to the evidence</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/site.js"></script>
+  <script src="../../assets/js/player.js"></script>
+  <script src="../../assets/js/table.js"></script>
+</body>
+</html>

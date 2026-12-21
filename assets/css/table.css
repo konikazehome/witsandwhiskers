@@ -1,0 +1,242 @@
+/* Shared iPad table hub, landscape 16:9 */
+
+body.table-page {
+  background:
+    radial-gradient(900px 480px at 50% 0%, rgba(198, 161, 91, 0.16), transparent 55%),
+    linear-gradient(180deg, #0b221e 0%, #081614 100%);
+}
+
+.table-stage {
+  width: min(1280px, calc(100% - 1.2rem));
+  margin: 0.7rem auto 1.4rem;
+  min-height: calc(100vh - 6.2rem);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.75rem;
+}
+
+.table-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.table-head h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+}
+
+.table-head p {
+  margin: 0.2rem 0 0;
+  color: #e7efe9;
+}
+
+.table-media {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.table-panel {
+  background: rgba(8, 16, 14, 0.72);
+  border: 1px solid rgba(198, 161, 91, 0.28);
+  border-radius: 16px;
+  padding: 0.8rem 0.9rem 0.95rem;
+}
+
+.table-panel h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+}
+
+.table-page .player-title {
+  color: var(--cream);
+}
+
+.table-page .player-status,
+.table-page .player-time,
+.table-page .player-meta label,
+.table-page .video-controls .player-status {
+  color: #e7efe9;
+}
+
+.table-page .feedback.is-right { color: #b7e0c2; }
+.table-page .feedback.is-wrong { color: #ffd2ce; }
+
+.table-video {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  background: #050807;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #050807;
+}
+
+.video-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 0.55rem;
+}
+
+.video-controls button {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brass);
+  color: #1b2420;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.checkpoint-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.checkpoint-nav button {
+  min-height: 42px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 232, 208, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkpoint-nav button[aria-current="true"] {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #1b2420;
+}
+
+.checkpoint[hidden] {
+  display: none;
+}
+
+.checkpoint h2 {
+  margin-top: 0;
+}
+
+.checkpoint ol,
+.checkpoint ul {
+  margin: 0.4rem 0 0.8rem;
+  padding-left: 1.2rem;
+  color: #e7efe9;
+}
+
+.checkpoint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.accuse-form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.accuse-form fieldset {
+  border: 1px solid rgba(198, 161, 91, 0.28);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem 0.75rem;
+}
+
+.accuse-form legend {
+  font-weight: 800;
+  color: var(--cream);
+  padding: 0 0.3rem;
+}
+
+.accuse-form label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.15rem 0;
+  color: #e7efe9;
+}
+
+.accuse-form input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.case-reveal {
+  margin-top: 0.8rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(243, 230, 204, 0.1);
+  border: 1px solid rgba(198, 161, 91, 0.35);
+}
+
+.case-reveal[hidden] {
+  display: none;
+}
+
+.case-reveal h3 {
+  margin-top: 0;
+}
+
+@media (min-width: 980px) and (orientation: landscape) {
+  .table-stage {
+    min-height: 0;
+  }
+
+  .table-head h1 {
+    font-size: 1.7rem;
+  }
+
+  .table-head p {
+    font-size: 0.95rem;
+  }
+
+  .table-media {
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: stretch;
+  }
+
+  .table-video {
+    width: min(100%, 460px);
+  }
+
+  .table-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0.75rem;
+    min-height: 280px;
+  }
+
+  .checkpoint-nav {
+    flex-direction: column;
+  }
+
+  .checkpoint-panel {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 979px) {
+  .table-body {
+    display: grid;
+    gap: 0.75rem;
+  }
+}
