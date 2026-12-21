@@ -172,6 +172,7 @@ body.team-cat {
 .card-toggle {
   width: 100%;
   margin: 0.2rem 0 0.9rem;
+  min-height: 48px;
 }
 
 body.glasses-on.team-dog .glasses-icon {
@@ -198,6 +199,8 @@ body.glasses-on.team-cat .glasses-icon::after {
 
 .case-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 38%),
     repeating-linear-gradient(0deg, rgba(138, 106, 50, 0.035) 0 1px, transparent 1px 7px),
@@ -238,6 +241,8 @@ body.glasses-on.team-cat .glasses-icon::after {
 .card-face {
   position: relative;
   display: grid;
+  flex: 1 0 auto;
+  align-content: start;
   overflow: hidden;
   border-radius: 6px;
 }
@@ -937,7 +942,7 @@ body.glasses-on .vision-layer {
 }
 
 .uniform-card {
-  min-height: 1012px;
+  min-height: 1050px;
 }
 
 @media (max-width: 640px) {
@@ -956,7 +961,7 @@ body.glasses-on .vision-layer {
   .map-label { font-size: 26px; }
 
   .uniform-card {
-    min-height: 1142px;
+    min-height: 1180px;
   }
 }
 

@@ -241,7 +241,9 @@ body.team-cat .box-tray button[aria-current="true"] {
 
 body.team-dog .vision-cat,
 body.team-cat .vision-dog {
-  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .dossier-card,
