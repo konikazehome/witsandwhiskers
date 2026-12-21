@@ -950,3 +950,54 @@ p { margin: 0 0 1rem; }
     left: 50%;
   }
 }
+
+/* Homepage: three-screen demo launch + Retail Box */
+.demo-launch {
+  margin-top: 1.3rem;
+  padding: 1.1rem 1.1rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(198, 161, 91, 0.38);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.demo-launch .kicker {
+  margin: 0 0 0.7rem;
+}
+
+.demo-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.demo-buttons .btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.02rem;
+  text-align: center;
+}
+
+.demo-note {
+  margin: 0.85rem 0 0;
+  color: #e6dcc6;
+}
+
+.retail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 1100px) {
+  .demo-buttons .btn {
+    white-space: nowrap;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
+
+@media (max-width: 1099px) {
+  .demo-buttons {
+    grid-template-columns: 1fr;
+  }
+}
