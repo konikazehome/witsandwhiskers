@@ -358,7 +358,7 @@ body.team-cat .vision-dog {
 
   .box-tray {
     position: sticky;
-    top: calc(var(--header-h) + 4.6rem);
+    top: calc(var(--box-bar-h, 52px) + 0.9rem);
   }
 
   .glasses-pair {
@@ -450,3 +450,86 @@ html.team-setup .box-shell { visibility: hidden; }
 .wrong-computer a:focus-visible {
   color: rgba(244, 232, 208, 0.85);
 }
+
+/* Pure box UI: no website header or page-intro chrome once a team is chosen */
+body.box-page .site-header,
+body.box-page .play-top,
+body.box-page .play-rule,
+body.box-page .play-footer-links {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.box-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.box-page .box-bar {
+  top: 0;
+}
+
+body.box-page .box-bar-inner {
+  min-height: 52px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  padding: 0.35rem 0;
+}
+
+body.box-page .box-bar .glasses-icon,
+body.box-page .box-bar .glasses-state {
+  display: none;
+}
+
+body.box-page .box-bar .team-lock-badge {
+  min-height: 36px;
+}
+
+body.box-page .box-bar .glasses-toggle {
+  width: auto;
+  margin-left: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  body.box-page .box-bar .team-lock-badge {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  body.box-page .box-bar .glasses-toggle {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+body.box-page .box-shell {
+  flex: 1 0 auto;
+  padding: 0.9rem 0 1.2rem;
+}
+
+.box-footer {
+  width: min(1180px, calc(100% - 1.4rem));
+  margin: 0 auto;
+  padding: 0 0 0.8rem;
+}
+
+.box-footer .wrong-computer {
+  margin: 0;
+}
+
+html.team-setup .box-footer { visibility: hidden; }
