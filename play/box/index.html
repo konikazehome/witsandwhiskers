@@ -1451,5 +1451,13 @@ body.lens-cat .box-tray button[aria-current="true"] {
 
 <script src="../../assets/js/site.js?v=pt4"></script>
 <script src="../../assets/js/box.js?v=pt4"></script>
+<script src="../../assets/js/telemetry.js?v=1"></script>
+<script>
+(function () {
+  var T = window.WWGTelemetry;
+  if (!T) return;
+  try { T.send("box_open", { page: "box" }); } catch (e) {}
+})();
+</script>
 </body>
 </html>

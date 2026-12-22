@@ -1505,9 +1505,75 @@
     .step-chip:disabled { opacity: 0.42; cursor: not-allowed; }
     .step-chip.is-done { background: rgba(46, 138, 94, 0.25); border-color: rgba(110, 231, 183, 0.55); color: #a7f3d0; }
     .step-chip.is-current { background: #c6a15b; border-color: #f0cf88; color: #121b22; }
+
+    /* WWWG playtest telemetry: email prompt + Finale feedback */
+    .pt-email-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto;
+      background: rgba(3, 10, 9, 0.78);
+    }
+    .pt-email-overlay[hidden] { display: none !important; }
+    .pt-email-card {
+      width: 100%; max-width: 400px;
+      background: #0f2a25; color: #f7f1e4;
+      border: 1.5px solid rgba(198, 161, 91, 0.6); border-radius: 16px;
+      padding: 22px 20px 18px; box-shadow: 0 18px 50px rgba(0,0,0,.55);
+      text-align: left;
+    }
+    .pt-email-card h2 { font-size: 22px; margin: 0 0 6px; color: #f0cf88; }
+    .pt-email-card p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; }
+    .pt-email-card label { display: block; font-weight: 800; font-size: 14px; margin: 0 0 6px; }
+    .pt-email-card input[type=email] {
+      width: 100%; box-sizing: border-box; font: inherit; font-size: 16px;
+      padding: 12px; border-radius: 10px; border: 1.5px solid rgba(198, 161, 91, 0.6);
+      background: #061412; color: #f7f1e4;
+    }
+    .pt-email-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .pt-email-actions .btn { flex: 1 1 auto; }
+    .pt-skip { background: none; border: 0; color: #cdbf9f; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 8px 4px; }
+    .pt-email-err { color: #ffb4a8; font-weight: 700; font-size: 13.5px; min-height: 1.2em; margin: 8px 0 0 !important; }
+    .pt-feedback {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: rgba(198, 161, 91, 0.12); border: 1.5px solid rgba(228, 201, 138, 0.55);
+    }
+    .pt-feedback h3 { margin: 0 0 6px; color: #f0cf88; }
+    .pt-feedback p { font-size: 14px; line-height: 1.45; }
+    .pt-stars { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .pt-star {
+      font: inherit; font-size: 28px; line-height: 1; padding: 6px 8px; cursor: pointer;
+      background: rgba(0,0,0,.25); border: 1.5px solid rgba(198, 161, 91, 0.4); border-radius: 10px;
+      color: #7d7563;
+    }
+    .pt-star.is-on { color: #f0cf88; border-color: #f0cf88; background: rgba(198, 161, 91, 0.25); }
+    .pt-star:focus-visible { outline: 3px solid #8ff0be; outline-offset: 2px; }
+    .pt-feedback textarea {
+      width: 100%; box-sizing: border-box; min-height: 96px; resize: vertical;
+      font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(198, 161, 91, 0.55); background: #061412; color: #f7f1e4;
+    }
+    .pt-feedback label { display: block; font-weight: 800; font-size: 14px; margin: 4px 0 6px; }
+    .pt-fb-status { min-height: 1.3em; font-weight: 700; font-size: 14px; margin: 8px 0 0 !important; color: #a7f3d0; }
+    .pt-fb-status.is-err { color: #ffb4a8; }
+    .pt-fb-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
 </style>
 </head>
 <body>
+
+  <!-- Playtest email prompt (only for returning players who unlocked before email collection) -->
+  <div id="pt-email-overlay" class="pt-email-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pt-email-title">
+    <form id="pt-email-form" class="pt-email-card" novalidate>
+      <h2 id="pt-email-title">Before You Start</h2>
+      <p>Enter your email to start the playtest, so we know who got how far.</p>
+      <label for="pt-email-input">Email</label>
+      <input id="pt-email-input" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <p id="pt-email-err" class="pt-email-err" role="alert"></p>
+      <div class="pt-email-actions">
+        <button type="submit" class="btn btn-primary">Start Case</button>
+        <button type="button" id="pt-email-skip" class="pt-skip">Skip (admin)</button>
+      </div>
+    </form>
+  </div>
 
   <!-- START SCREEN (always shown on load unless deep-linked) -->
   <section id="start-screen" class="start-screen" aria-label="Start Case 1: The Silent Night">
@@ -1747,6 +1813,7 @@
   <audio id="ambient-night" loop preload="auto" src="../../assets/audio/case1_silent_night_master.mp3"></audio>
   <audio id="night-recording" preload="metadata" src="../../assets/audio/exhibit-3-night-recording.mp3"></audio>
 
+  <script src="../../assets/js/telemetry.js?v=1"></script>
   <script>
   (function () {
     "use strict";
@@ -2016,6 +2083,67 @@
       return out;
     }
 
+
+    // ---- Playtest telemetry (email, beats, wrong guesses, door, completion, feedback) ----
+    var PT = window.WWGTelemetry || null;
+    var ptPendingStart = false;
+    var ptPendingPromptStart = false;
+    var ptStartSentFor = "";
+    var ptPromptSession = false;
+
+    function ptSend(type, extra) {
+      if (!PT) return Promise.resolve(false);
+      try { return PT.send(type, extra); } catch (e) { return Promise.resolve(false); }
+    }
+    function ptSendStart() {
+      if (!PT) return;
+      var id = PT.getSessionId();
+      if (ptStartSentFor === id) return;
+      ptStartSentFor = id;
+      ptSend("start", { page: "table" });
+    }
+    function ptNeedsEmail() {
+      return !!PT && !PT.getEmail() && !PT.skipped();
+    }
+    function ptShowEmailPrompt(afterPromptStart) {
+      var ov = document.getElementById("pt-email-overlay");
+      if (!ov) return;
+      ptPendingPromptStart = !!afterPromptStart;
+      ov.hidden = false;
+      var inp = document.getElementById("pt-email-input");
+      setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
+    function ptHideEmailPrompt() {
+      var ov = document.getElementById("pt-email-overlay");
+      if (ov) ov.hidden = true;
+      if (ptPendingStart) {
+        ptPendingStart = false;
+        beginFreshGame();
+      } else if (ptPendingPromptStart) {
+        ptPendingPromptStart = false;
+        if (PT) PT.newSession();
+        ptPromptSession = true;
+        ptSendStart();
+      }
+    }
+    (function wireEmailPrompt() {
+      var form = document.getElementById("pt-email-form");
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("pt-email-input");
+        var err = document.getElementById("pt-email-err");
+        var ok = PT ? PT.setEmail(inp.value) : "";
+        if (!ok) { err.textContent = "Please enter a valid email address."; inp.focus(); return; }
+        err.textContent = "";
+        ptHideEmailPrompt();
+      });
+      document.getElementById("pt-email-skip").addEventListener("click", function () {
+        if (PT) PT.markSkipped();
+        ptHideEmailPrompt();
+      });
+    })();
+
     var state = loadState() || defaultState(null);
     var soundEnabled = true;
     var ccEnabled = true;
@@ -2133,6 +2261,14 @@
     }
 
     function beginFreshGame() {
+      if (ptNeedsEmail()) {
+        ptPendingStart = true;
+        ptShowEmailPrompt(false);
+        return;
+      }
+      if (PT && !ptPromptSession) PT.newSession();
+      ptPromptSession = false;
+      ptSendStart();
       var prevOrders = state && state.optionOrder ? state.optionOrder : null;
       state = defaultState(prevOrders);
       state.started = true;
@@ -2157,6 +2293,7 @@
       state.started = true;
       saveState();
       enterHub();
+      ptSend("resume", { page: "table" });
     });
 
     btnNewGame.addEventListener("click", function () {
@@ -2689,6 +2826,8 @@
           var chosen = def.options.filter(function (o) { return o.id === bState.pick; })[0];
           if (chosen && chosen.correct) {
             bState.solved = true;
+            if (num === 5) ptSend("complete", { beat: 5, page: "table" });
+            else ptSend("beat", { beat: num, page: "table" });
             if (bState.wrongCount === 0) bState.paw = true;
             if (num < 4) state.maxStep = Math.max(state.maxStep, num + 1);
             if (num === 4 && state.doorOpened) state.maxStep = Math.max(state.maxStep, 5);
@@ -2698,6 +2837,7 @@
           } else {
             bState.wrongCount = (bState.wrongCount || 0) + 1;
             saveState();
+            ptSend("wrong", { beat: num, guess: chosen ? chosen.text : String(bState.pick), correct: false, page: "table" });
             var partial = "";
             if (chosen && chosen.dogOk && !chosen.catOk) partial = "<strong>Team Dog's half matches</strong>, but Team Cat's half doesn't! ";
             else if (chosen && !chosen.dogOk && chosen.catOk) partial = "<strong>Team Cat's half matches</strong>, but Team Dog's half doesn't! ";
@@ -2777,6 +2917,7 @@
         if (pct >= 100) {
           cleanup();
           state.doorOpened = true;
+          ptSend("door", { beat: 4, page: "table" });
           state.step = 5;
           state.maxStep = Math.max(state.maxStep, 5);
           saveState();
@@ -2821,6 +2962,65 @@
       activeDoorCleanup = cleanup;
     }
 
+
+    var ptFbRating = 0;
+    var ptFbText = "";
+    var ptFbSent = false;
+    var ptFbSending = false;
+    function ptEsc(t) {
+      return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function ptWireFeedback() {
+      var stars = Array.prototype.slice.call(document.querySelectorAll("#pt-feedback .pt-star"));
+      var ta = document.getElementById("pt-fb-text");
+      var btn = document.getElementById("pt-fb-send");
+      var status = document.getElementById("pt-fb-status");
+      if (!btn || !ta) return;
+      function paint() {
+        stars.forEach(function (b) {
+          var n = parseInt(b.getAttribute("data-rating"), 10);
+          b.classList.toggle("is-on", ptFbRating >= n);
+          b.setAttribute("aria-checked", ptFbRating === n ? "true" : "false");
+        });
+      }
+      stars.forEach(function (b) {
+        b.addEventListener("click", function () {
+          ptFbRating = parseInt(b.getAttribute("data-rating"), 10);
+          paint();
+        });
+      });
+      ta.addEventListener("input", function () { ptFbText = ta.value; });
+      btn.addEventListener("click", function () {
+        if (ptFbSending) return;
+        ptFbText = ta.value;
+        var text = (ta.value || "").trim();
+        if (!ptFbRating && !text) {
+          status.textContent = "Pick a star rating or write a note first.";
+          status.classList.add("is-err");
+          return;
+        }
+        ptFbSending = true;
+        btn.disabled = true;
+        status.classList.remove("is-err");
+        status.textContent = "Sending…";
+        var extra = { page: "table", feedback: text };
+        if (ptFbRating) extra.rating = ptFbRating;
+        ptSend("feedback", extra).then(function (ok) {
+          ptFbSending = false;
+          btn.disabled = false;
+          if (ok) {
+            ptFbSent = true;
+            btn.textContent = "Update Feedback";
+            status.textContent = "Thanks! Your feedback was saved.";
+          } else {
+            status.textContent = "Could not save feedback right now. Please try again.";
+            status.classList.add("is-err");
+          }
+        });
+      });
+    }
     function renderCaseClosed() {
       pauseAmbient();
       var paws = countPaws(state);
@@ -2839,6 +3039,22 @@
           '<p id="chick-saved-msg" class="chick-saved"' + (state.chickName ? "" : " hidden") + '>' + (state.chickName ? "Welcome to the South Island, " + state.chickName + " the kiwi!" : "") + '</p>' +
           '<p style="margin-top:10px;font-size:13.5px;">Real brown kiwi need real heroes too. Learn about Operation Nest Egg at <a href="https://savethekiwi.nz/" target="_blank" rel="noopener noreferrer" style="color:#8ff0be;font-weight:800;">Save the Kiwi (savethekiwi.nz)</a>.</p>' +
         '</div>' +
+        '<div class="pt-feedback" id="pt-feedback">' +
+          '<h3>Playtester Feedback</h3>' +
+          '<p>Thanks for playing Case 1! Tell us how it went so we can make the next playtest better.</p>' +
+          '<div class="pt-stars" role="radiogroup" aria-label="Rate Case 1 from 1 to 5 stars">' +
+            [1, 2, 3, 4, 5].map(function (n) {
+              var on = ptFbRating >= n;
+              return '<button type="button" class="pt-star' + (on ? ' is-on' : '') + '" data-rating="' + n + '" role="radio" aria-checked="' + (ptFbRating === n ? 'true' : 'false') + '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '">★</button>';
+            }).join("") +
+          '</div>' +
+          '<label for="pt-fb-text">What worked, what felt confusing, or where did you get stuck?</label>' +
+          '<textarea id="pt-fb-text" maxlength="2000" placeholder="Your notes for the game designers…">' + ptEsc(ptFbText) + '</textarea>' +
+          '<div class="pt-fb-row">' +
+            '<button id="pt-fb-send" class="btn btn-primary btn-sm" type="button">' + (ptFbSent ? 'Update Feedback' : 'Send Feedback') + '</button>' +
+          '</div>' +
+          '<p id="pt-fb-status" class="pt-fb-status" role="status">' + (ptFbSent ? 'Thanks! Your feedback was saved.' : '') + '</p>' +
+        '</div>' +
         '<div class="science-epilogue">' +
           '<h4>The Real Science Behind Your Glasses</h4>' +
           '<p>Red and cyan filters split one page into two hidden worlds using <strong>light wavelengths</strong> — red glass passes long red waves and blocks cyan, while cyan glass does the opposite. In real life, dogs have up to <strong>300 million scent receptors</strong> and smell in stereo (one nostril per direction), while cats have a shiny mirror layer called the <strong>tapetum lucidum</strong> behind their retinas that boosts night vision 6–8×. <em>Next up in Case 2:</em> follow the mysterious <strong>—Buyer</strong> and discover how dogs (~45 kHz) and cats (~64 kHz) hear sound frequencies humans never notice!</p>' +
@@ -2850,6 +3066,7 @@
 
       wireSlipControls("ending");
       document.getElementById("btn-rewatch-ending").addEventListener("click", function () { openVideoOverlay(MEDIA.ending); });
+      ptWireFeedback();
       document.getElementById("btn-save-chick").addEventListener("click", function () {
         var inp = document.getElementById("chick-name-input");
         var name = (inp.value || "").trim();
@@ -2894,6 +3111,11 @@
 
     if (!handleDeepLinks()) {
       renderStartScreen();
+    }
+    if (ptNeedsEmail()) {
+      ptShowEmailPrompt(true);
+    } else if (PT && state.started) {
+      ptSendStart();
     }
   })();
   </script>
