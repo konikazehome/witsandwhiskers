@@ -3,124 +3,321 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wits &amp; Whiskers — Play Case 1</title>
-  <meta name="description" content="Three-screen family mystery demo. Open the shared Table Hub, play as Team Dog or Team Cat, and find the missing kiwi egg together.">
-  <meta name="theme-color" content="#0b221e">
-  <link rel="icon" href="favicon.ico?v=leader" sizes="any">
-  <link rel="icon" href="favicon.png?v=leader" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=leader">
+  <title>Wits &amp; Whiskers — Two teams. Same clues. Different worlds.</title>
+  <meta name="description" content="A dual-lens cooperative whodunit. Team Dog and Team Cat examine the exact same physical clues and see two completely different worlds. Be the first to know when Wits &amp; Whiskers launches.">
+  <meta name="theme-color" content="#061412">
+  <meta property="og:title" content="Wits &amp; Whiskers — Two teams. Same clues. Different worlds.">
+  <meta property="og:description" content="The first dual-lens whodunit where Team Dog and Team Cat examine the exact same physical clues and see two completely different worlds.">
+  <meta property="og:image" content="https://witsandwhiskers.com/assets/images/promo_poster.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://witsandwhiskers.com/">
+  <link rel="canonical" href="https://witsandwhiskers.com/">
+  <link rel="icon" href="/favicon.ico?v=leader" sizes="any">
+  <link rel="icon" href="/favicon.png?v=leader" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=leader">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    :root{--night:#061412;--forest:#0b221e;--teal:#12352f;--brass:#c6a15b;--brass-bright:#e4c98a;--cream:#f7f1e4;--parchment:#f4e8d0;--muted:#b9c4bd;--dog:#e0574a;--cat:#4fc3d9}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    html,body{margin:0;max-width:100%;overflow-x:hidden}
+    body{font-family:"Nunito Sans",system-ui,-apple-system,sans-serif;color:var(--cream);background:var(--night);line-height:1.55;-webkit-font-smoothing:antialiased}
+    img,video{max-width:100%;display:block}
+    a{color:var(--brass-bright)}
+    .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+    h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:650;line-height:1.12;margin:0}
+    .skip-link{position:absolute;left:-9999px}
+    .skip-link:focus{left:12px;top:12px;background:var(--brass);color:#1b2420;padding:8px 12px;z-index:10}
+
+    /* Header */
+    .top{display:flex;align-items:center;gap:10px;padding:14px 0 4px}
+    .top img{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--brass)}
+    .top .name{font-family:"Fraunces",Georgia,serif;font-weight:650;font-size:1.15rem;letter-spacing:.01em}
+
+    /* Hero */
+    .hero{background:radial-gradient(ellipse at 50% -10%,#16403a 0%,#0b221e 42%,#061412 100%);padding-bottom:44px}
+    .hero-copy{text-align:center;padding:18px 0 18px}
+    .eyebrow{margin:0 0 12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-bright);font-weight:800}
+    h1{font-size:clamp(2.1rem,7.2vw,4rem);font-weight:700;letter-spacing:-.01em}
+    h1 .l2{display:block;color:var(--brass-bright);font-style:italic;font-weight:500}
+    .sub{max-width:720px;margin:16px auto 0;font-size:clamp(1rem,2.4vw,1.2rem);color:#e6dcc6}
+
+    /* Video */
+    .player{position:relative;width:100%;max-width:960px;margin:6px auto 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(198,161,91,.5);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 6px rgba(198,161,91,.07)}
+    .player video{width:100%;height:100%;object-fit:contain;background:#000}
+    .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer;background:radial-gradient(ellipse at center,rgba(6,20,18,.05) 0%,rgba(6,20,18,.35) 100%)}
+    .play-overlay[hidden]{display:none}
+    .play-btn{width:clamp(72px,16vw,104px);height:clamp(72px,16vw,104px);border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e4c98a,#c6a15b);box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 8px rgba(228,201,138,.22);transition:transform .15s ease}
+    .play-overlay:hover .play-btn,.play-overlay:focus-visible .play-btn{transform:scale(1.06)}
+    .play-btn svg{width:42%;height:42%;margin-left:6%;fill:#1b2420}
+    .play-overlay:focus-visible{outline:3px solid var(--brass-bright);outline-offset:-3px}
+
+    /* Waitlist */
+    .wl{max-width:640px;margin:22px auto 0;background:rgba(11,34,30,.9);border:1px solid rgba(198,161,91,.45);border-radius:18px;padding:22px 18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:center}
+    .wl h2{font-size:clamp(1.2rem,3.4vw,1.5rem);margin-bottom:14px}
+    .wl form{margin:0}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .row input[type=email],.row input[type=tel]{flex:1 1 220px;min-width:0}
+    input[type=email],input[type=tel]{width:100%;font:inherit;font-size:1.05rem;padding:13px 14px;border-radius:11px;border:1px solid rgba(198,161,91,.6);background:#061412;color:var(--cream);outline:none}
+    input:focus{border-color:var(--brass-bright);box-shadow:0 0 0 3px rgba(228,201,138,.25)}
+    .btn{font:inherit;font-weight:800;font-size:1.02rem;padding:13px 22px;border-radius:11px;border:0;cursor:pointer;color:#1b2420;background:linear-gradient(180deg,#e4c98a,#c6a15b);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+    .btn:hover{filter:brightness(1.06)}
+    .btn[disabled]{opacity:.65;cursor:progress}
+    .btn-outline{background:none;border:1px solid rgba(198,161,91,.6);color:var(--brass-bright)}
+    .row .btn{flex:0 0 auto}
+    .fine{margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+    .msg{margin:10px 0 0;min-height:1.2em;font-weight:700;color:#ffb4a8}
+    .step[hidden]{display:none}
+    .tick{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:rgba(159,227,176,.12);border:2px solid #9fe3b0}
+    .tick svg{width:26px;height:26px;stroke:#9fe3b0;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .done-title{font-family:"Fraunces",Georgia,serif;font-size:1.45rem;margin:0 0 4px;color:var(--brass-bright)}
+    .step2-lead{margin:0 0 14px;color:#e6dcc6}
+    .check{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:12px 0 14px;font-size:.88rem;color:var(--muted);cursor:pointer}
+    .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--brass);flex:0 0 auto}
+    .step2-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+    .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer;padding:8px}
+    .linkbtn:hover{color:var(--cream)}
+
+    /* Sections */
+    .section{padding:56px 0}
+    .section.alt{background:linear-gradient(180deg,#081a17,#0b221e)}
+    .section-head{text-align:center;max-width:760px;margin:0 auto 28px}
+    .kicker{margin:0 0 8px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-bright);font-weight:800}
+    h2.big{font-size:clamp(1.6rem,4.4vw,2.4rem)}
+    .grid3{display:grid;gap:16px;grid-template-columns:1fr}
+    .card{background:rgba(11,34,30,.75);border:1px solid rgba(198,161,91,.3);border-radius:16px;padding:22px 20px}
+    .card h3{font-size:1.25rem;margin-bottom:8px;color:var(--brass-bright)}
+    .card p{margin:0;color:#e2d8c3}
+    .icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:rgba(198,161,91,.12);border:1px solid rgba(198,161,91,.35);font-size:1.4rem}
+    .lenspair{display:flex;gap:6px}
+    .lenspair span{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+    .lenspair .r{background:rgba(224,87,74,.85)}
+    .lenspair .c{background:rgba(79,195,217,.85)}
+
+    /* Books */
+    .books{display:grid;gap:18px;grid-template-columns:1fr}
+    .book{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;background:linear-gradient(180deg,#f4e8d0,#ead9b8);color:#1f2a25;border-radius:16px;padding:18px;border:1px solid rgba(198,161,91,.6);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+    .book img{width:100%;height:auto;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+    .book h3{font-size:1.2rem;color:#1b2b25}
+    .book .by{margin:4px 0 8px;font-size:.88rem;color:#5a4a2c;font-weight:700}
+    .book p.desc{margin:0 0 8px;font-size:.97rem}
+    .stars{margin:0 0 12px;font-size:.9rem;font-weight:800;color:#7a5a1c}
+    .stars span{color:#c8901f;letter-spacing:.05em}
+    .book-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+    .book .btn{font-size:.95rem;padding:11px 16px}
+    .book .sec{font-weight:700;font-size:.93rem;color:#3d4a2a;text-decoration:underline;text-underline-offset:3px}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(198,161,91,.25);padding:26px 0 30px;text-align:center;color:var(--muted);font-size:.92rem}
+    footer p{margin:0 0 8px}
+    .foot-links{display:flex;gap:18px;justify-content:center;font-size:.85rem}
+    .foot-links a{color:#8fa39a;text-decoration:none}
+    .foot-links a:hover{color:var(--brass-bright);text-decoration:underline}
+
+    @media (max-width:480px){
+      .row .btn{flex:1 1 100%}
+      .book{grid-template-columns:88px 1fr;padding:14px;gap:14px}
+    }
+    .book .btn-outline{background:none;border:1.5px solid #6b5320;color:#3d4a2a}
+    /* Desktop: keep the waitlist card above the fold under the video */
+    @media (min-width:900px) and (min-height:600px){
+      .player{max-width:min(960px, calc((100vh - 520px) * 16 / 9))}
+      .hero-copy{padding:6px 0 12px}
+    }
+    @media (min-width:760px){
+      .grid3{grid-template-columns:repeat(3,1fr)}
+      .books{grid-template-columns:repeat(2,1fr)}
+      .book{grid-template-columns:140px 1fr;padding:22px;gap:20px}
+      .wl{padding:26px 28px 24px}
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="assets/img/emblem-128.jpg?v=leader" width="44" height="44" alt="">
-        <span class="brand-text">
-          <span class="brand-name">Wits &amp; Whiskers</span>
-          <span class="brand-kicker">The Silent Night</span>
-        </span>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" data-nav>
-        <a href="play/">Play</a>
-        <a href="play/table/">Table Hub</a>
-        <a href="#retail-box">Retail Box</a>
-        <a class="nav-cta" href="play/">Play Case 1</a>
-      </nav>
-    </div>
-  </header>
-
   <main id="main">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="case-badge">Case 1 of 3 · Level 1</p>
-          <h1>The Silent Night</h1>
-          <p class="lede">On a sheep farm on the South Island of New Zealand, beneath the totara trees — ancient native forest giants — the male kiwi's egg vanished overnight, and Lexi, the smallest, most spirited member of the dog troupe, who slipped out into the dark, is missing. A kiwi is New Zealand's rare flightless bird, and the father keeps the egg warm. Sit together and talk across the table.</p>
-          <div class="demo-launch" id="demo">
-            <p class="kicker">Three-screen demo play</p>
-            <div class="demo-buttons">
-              <a class="btn btn-brass" href="play/table/">Open Table Hub</a>
-              <a class="btn btn-dog" href="play/box/?team=dog">Play as Team Dog</a>
-              <a class="btn btn-cat" href="play/box/?team=cat">Play as Team Cat</a>
-            </div>
-            <p class="demo-note">You need three screens to play the demo: one shared screen, the Table Hub, in the center of the table, and one screen for each team, Team Dog and Team Cat.</p>
+      <div class="wrap">
+        <div class="top">
+          <img src="/assets/img/emblem-128.jpg?v=leader" width="40" height="40" alt="">
+          <span class="name">Wits &amp; Whiskers</span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">A Dual-Lens Cooperative Whodunit · Case 1: The Silent Night</p>
+          <h1>Two teams. Same clues.<span class="l2">Different worlds.</span></h1>
+          <p class="sub">The first dual-lens whodunit where Team Dog and Team Cat examine the exact same physical clues—and see two completely different worlds.</p>
+        </div>
+
+        <div class="player" id="player">
+          <video id="promo" poster="/assets/images/promo_poster.jpg" controls playsinline preload="metadata">
+            <source src="/assets/video/promo_trailer.mp4" type="video/mp4">
+            <track kind="captions" src="/assets/video/captions/promo_trailer.vtt" srclang="en" label="English">
+          </video>
+          <button class="play-overlay" id="play-overlay" type="button" aria-label="Play the Wits &amp; Whiskers trailer">
+            <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          </button>
+        </div>
+
+        <div class="wl" id="waitlist" aria-live="polite">
+          <div class="step" id="step1">
+            <h2 id="wl-heading">Be the first to know when Wits &amp; Whiskers launches</h2>
+            <form id="email-form" novalidate>
+              <div class="row">
+                <label for="email" class="skip-link">Email address</label>
+                <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Your email address">
+                <button class="btn" type="submit" id="email-btn">Notify Me</button>
+              </div>
+              <p class="msg" id="email-msg" role="alert"></p>
+              <p class="fine">No spam—just one note when the game is ready.</p>
+            </form>
+          </div>
+
+          <div class="step" id="step2" hidden>
+            <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="done-title">You're on the list!</p>
+            <p class="step2-lead">Want a quick text the day pre-orders open? (Optional)</p>
+            <form id="phone-form" novalidate>
+              <div class="row">
+                <label for="phone" class="skip-link">Mobile phone number</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile phone number">
+              </div>
+              <label class="check"><input type="checkbox" id="sms" name="smsOptIn"><span>Yes, text me when Wits &amp; Whiskers launches. Standard rates apply; reply STOP anytime.</span></label>
+              <div class="step2-actions">
+                <button class="btn" type="submit" id="phone-btn">Add Text Alert</button>
+                <button class="linkbtn" type="button" id="skip-phone">No thanks, email is fine</button>
+              </div>
+              <p class="msg" id="phone-msg" role="alert"></p>
+            </form>
+          </div>
+
+          <div class="step" id="step3" hidden>
+            <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="done-title" id="final-title">You're on the list!</p>
+            <p class="step2-lead" id="final-text">We'll email you the moment Wits &amp; Whiskers launches.</p>
           </div>
         </div>
-        <figure class="hero-emblem">
-          <img
-            src="assets/img/emblem-640.jpg?v=leader"
-            srcset="assets/img/emblem-640.jpg?v=leader 640w, assets/img/emblem.jpg?v=leader 1024w"
-            sizes="(max-width: 860px) 58vw, 440px"
-            width="640"
-            height="640"
-            alt="Mr. Guinness in red glasses and Miles in blue glasses inside a brass magnifying glass, with a glowing kiwi and silver ferns."
-          >
-        </figure>
       </div>
     </section>
 
-    <section class="section" id="how">
+    <section class="section alt" id="curiosity">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">How three-screen play works</p>
-          <h2>The dogs and cats run the night shift</h2>
-          <p class="lede">The Silent Night is a cooperative mystery on a New Zealand sheep farm, where the dogs and cats keep watch after dark. One half of the table puts on red lenses to read scents and ground tracks alongside Mr. Guinness, and the other half puts on blue lenses to spot moonlight glints and movement alongside Mitch. Each team holds clues the other cannot see, so the case comes together only when everyone talks across the table.</p>
+          <p class="kicker">The twist</p>
+          <h2 class="big">Why You Won't See What Your Teammates See</h2>
         </div>
-        <div class="card-grid">
-          <article class="parchment vision-card vision-dog">
-            <p class="vision-label"><span class="lens lens-dog" aria-hidden="true"></span> Team Dog · Red Vision</p>
-            <h3>Ground, scent, and the veranda</h3>
-            <p>Open Team Dog on your team's screen. You see tracks, scent trails, and Mr. Guinness's night log. Tell Team Cat what is on the ground. Ask them what the moonlight shows.</p>
+        <div class="grid3">
+          <article class="card">
+            <div class="icon" aria-hidden="true"><span class="lenspair"><span class="r"></span><span class="c"></span></span></div>
+            <h3>One Clue, Two Perspectives</h3>
+            <p>People don't see the world the same way—and neither do Team Dog and Team Cat. What's obvious to one team is completely invisible to the other.</p>
           </article>
-          <article class="parchment vision-card vision-cat">
-            <p class="vision-label"><span class="lens lens-cat" aria-hidden="true"></span> Team Cat · Cyan Vision</p>
-            <h3>Moonlight, schedules, and the shearing shed</h3>
-            <p>Open Team Cat on your team's screen. You see witness notes, the night recording, and what the moonlight shows inside the Shearing Shed. Ask Team Dog what their noses found.</p>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🥝</div>
+            <h3>A South Island Whodunit</h3>
+            <p>One vanished kiwi egg, four suspects with airtight alibis, and one watchdog who never barked. Compare notes before dawn.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🌿</div>
+            <h3>Playful, Real New Zealand Wildlife</h3>
+            <p>Fun, surprising natural history—from giant kiwi eggs to introduced stoats—woven directly into the deduction.</p>
           </article>
         </div>
-        <p class="credit-line">Optional: play the <a href="c1/soundtrack/">Case 1 soundtrack</a> on a speaker while you search.</p>
       </div>
     </section>
 
     <section class="section" id="books">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">The farm stories</p>
-          <h2>From the world of Whims, Wits, and Whiskers</h2>
-          <p class="lede">The cousins, the sheep farm, and the totara grove come from <em>Whims, Wits, and Whiskers</em> and <em>Adventure New Zealand: Beneath the Totaras</em>, written by Sieglinde C. Othmer. The series is 3 cases.</p>
+          <p class="kicker">While you wait</p>
+          <h2 class="big">Books by Sieglinde C. Othmer</h2>
         </div>
-      </div>
-    </section>
-    <section class="section retail-box" id="retail-box">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Retail Box</p>
-          <h2>Box &amp; Cards</h2>
-          <p class="lede">Every physical piece in the Case 1 box. Open the same box on each computer, flip each piece from its printed front to its linen back, and put on your team's glasses to read the hidden ink.</p>
-        </div>
-        <div class="retail-actions">
-          <a class="btn btn-brass" href="play/box/">Open Box &amp; Cards</a>
+        <div class="books">
+          <article class="book">
+            <a href="https://www.amazon.com/dp/1737602806" target="_blank" rel="noopener"><img src="/assets/images/book_joyous_longevity.jpg" width="420" height="640" loading="lazy" alt="Cover of Joyous Longevity: The A-Z Field Guide by Sieglinde Othmer"></a>
+            <div>
+              <h3>Joyous Longevity: The A-Z Field Guide</h3>
+              <p class="by">Sieglinde C. Othmer</p>
+              <p class="desc">A practical, joyful guide to living longer and better.</p>
+              <p class="stars"><span aria-hidden="true">★★★★★</span> 4.9★ on Amazon</p>
+              <div class="book-actions">
+                <a class="btn" href="https://www.amazon.com/dp/1737602806" target="_blank" rel="noopener">Buy Paperback on Amazon ($13.99)</a>
+                <a class="sec" href="https://www.amazon.com/dp/B0DG7HSVBR" target="_blank" rel="noopener">Kindle Edition ($9.99)</a>
+              </div>
+            </div>
+          </article>
+          <article class="book">
+            <a href="https://www.amazon.com/dp/1475961502" target="_blank" rel="noopener"><img src="/assets/images/book_whims_wits_whiskers.jpg" width="446" height="640" loading="lazy" alt="Cover of Whims, Wits, and Whiskers: A Californian Pet Tale by Sieglinde C. Othmer"></a>
+            <div>
+              <h3>Whims, Wits, and Whiskers: A Californian Pet Tale</h3>
+              <p class="by">Sieglinde C. Othmer</p>
+              <p class="desc">The heartwarming pet adventure that inspired the <em>Wits &amp; Whiskers</em> world.</p>
+              <p class="stars"><span aria-hidden="true">★★★★½</span> 4.5★ on Amazon</p>
+              <div class="book-actions">
+                <a class="btn" href="https://www.amazon.com/dp/1475961502" target="_blank" rel="noopener">View on Amazon</a>
+                <a class="btn btn-outline" href="https://www.barnesandnoble.com/w/whims-wits-and-whiskers-sieglinde-c-othmer/1113840805" target="_blank" rel="noopener">In Stock at Barnes &amp; Noble ($12.95)</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>Wits &amp; Whiskers · 3 cases</p>
-      <p>Stories by Sieglinde C. Othmer</p>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Wits &amp; Whiskers · Stories by Sieglinde C. Othmer</p>
+      <div class="foot-links"><a href="/play/">Playtester Access</a><a href="/admin">Admin</a></div>
     </div>
   </footer>
 
-  <script src="assets/js/site.js"></script>
+  <script>
+  (function(){
+    var v=document.getElementById('promo'), ov=document.getElementById('play-overlay');
+    function hide(){ ov.hidden=true; }
+    ov.addEventListener('click',function(){ hide(); var p=v.play(); if(p&&p.catch) p.catch(function(){ ov.hidden=false; }); });
+    v.addEventListener('play',hide);
+    v.addEventListener('ended',function(){ ov.hidden=false; });
+
+    var $=function(id){return document.getElementById(id);};
+    var savedEmail='';
+    function post(data){
+      return fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok&&j.ok,j:j};});});
+    }
+    function show(id){ ['step1','step2','step3'].forEach(function(s){ $(s).hidden = s!==id; }); }
+    function finish(text){ $('final-text').textContent=text; show('step3'); }
+
+    $('email-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var email=$('email').value.trim(), msg=$('email-msg'), btn=$('email-btn');
+      msg.textContent='';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent='Please enter a valid email address.'; $('email').focus(); return; }
+      btn.disabled=true;
+      post({email:email,source:'homepage'}).then(function(x){
+        btn.disabled=false;
+        if(x.ok){ savedEmail=email.toLowerCase(); show('step2'); try{$('phone').focus({preventScroll:true});}catch(_){} }
+        else msg.textContent=(x.j&&x.j.error)||'Something went wrong. Please try again.';
+      }).catch(function(){ btn.disabled=false; msg.textContent='Network error. Please try again.'; });
+    });
+
+    $('phone-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      var phone=$('phone').value.trim(), msg=$('phone-msg'), btn=$('phone-btn');
+      msg.textContent='';
+      if(phone.replace(/\D/g,'').length<7){ msg.textContent='Please enter a valid mobile number, or tap "No thanks".'; $('phone').focus(); return; }
+      if(!$('sms').checked){ msg.textContent='Please tick the box to agree to receive a text.'; $('sms').focus(); return; }
+      btn.disabled=true;
+      post({email:savedEmail,phone:phone,smsOptIn:true,source:'homepage'}).then(function(x){
+        btn.disabled=false;
+        if(x.ok) finish("We'll email you—and text you—the moment Wits & Whiskers launches.");
+        else msg.textContent=(x.j&&x.j.error)||'Something went wrong. Please try again.';
+      }).catch(function(){ btn.disabled=false; msg.textContent='Network error. Please try again.'; });
+    });
+    $('skip-phone').addEventListener('click',function(){ finish("We'll email you the moment Wits & Whiskers launches."); });
+  })();
+  <\/script>
 </body>
 </html>
