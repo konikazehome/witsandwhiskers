@@ -1148,11 +1148,11 @@
     .suspect-info strong { font-size: 14px; font-weight: 800; color: #f4e8d0; line-height: 1.25; }
     .suspect-info span { font-size: 12px; color: #d7c7a9; line-height: 1.3; }
 
-    /* M9 FIX: Unified Pale-Parchment Illustrated Night-Farm SVG Scene */
+    /* Painted Moonlit South Island Farm Live View + >=12px Labels + Stacked Optical Readout */
     .live-scene-wrap {
       background: #F3EDE0;
       color: #241c13;
-      padding: 12px 14px 10px;
+      padding: 10px 12px 10px;
     }
     .live-card[data-live-mode="dog"] .live-scene-wrap { background: #f6d5cf; }
     .live-card[data-live-mode="cat"] .live-scene-wrap { background: #ceeff2; }
@@ -1170,38 +1170,112 @@
       color: #241c13;
     }
     .live-decoder-sub { font-size: 12px; font-weight: 700; color: #5c4a2e; }
-    .live-scene-svg {
-      display: block;
+    .live-painting-box {
+      position: relative;
       width: 100%;
-      height: auto;
+      aspect-ratio: 16 / 9;
       border-radius: 8px;
       border: 1.5px solid #8a7553;
+      overflow: hidden;
+      background: #0d1d29;
       user-select: none;
       -webkit-user-select: none;
     }
-    .live-scene-svg .live-camo,
-    .live-scene-svg .ld-dog,
-    .live-scene-svg .ld-cat { mix-blend-mode: multiply; pointer-events: none; }
-    .live-scene-svg .ld-dog-text { fill: #26c9d9; opacity: 0.78; font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 800; }
-    .live-scene-svg .ld-dog-stroke { stroke: #26c9d9; fill: none; }
-    .live-scene-svg .ld-dog-fill { fill: #26c9d9; }
-    .live-scene-svg .ld-cat-text { fill: #ff5e5e; opacity: 0.74; font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 800; }
-    .live-scene-svg .ld-cat-stroke { stroke: #ff5e5e; fill: none; }
-    .live-scene-svg .ld-cat-fill { fill: #ff5e5e; }
-
+    .live-painting-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.25s ease;
+    }
+    .live-card[data-live-mode="dog"] .live-painting-img { filter: brightness(0.76) saturate(0.65) sepia(0.25) hue-rotate(-18deg); }
+    .live-card[data-live-mode="cat"] .live-painting-img { filter: brightness(0.76) saturate(0.72) hue-rotate(12deg); }
+    .live-scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .live-scene-svg .ld-dog { opacity: 0.72; transition: opacity 0.2s ease; }
+    .live-scene-svg .ld-cat { opacity: 0.72; transition: opacity 0.2s ease; }
+    .live-scene-svg .live-camo { opacity: 0.44; transition: opacity 0.2s ease; }
+    .live-scene-svg .ld-dog-stroke { stroke: #39e5f5; fill: none; filter: drop-shadow(0 0 4px rgba(10,30,36,0.9)); }
+    .live-scene-svg .ld-dog-fill { fill: #39e5f5; }
+    .live-scene-svg .ld-cat-fill { fill: #ff6b6b; filter: drop-shadow(0 0 8px rgba(255,95,95,0.95)); }
     .live-card[data-live-mode="dog"] .live-scene-svg .ld-cat,
     .live-card[data-live-mode="dog"] .live-scene-svg .live-camo { opacity: 0 !important; visibility: hidden !important; }
-    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog { mix-blend-mode: normal !important; opacity: 1 !important; visibility: visible !important; }
-    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-text { fill: #14100b !important; opacity: 1 !important; }
-    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-stroke { stroke: #14100b !important; }
-    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-fill { fill: #14100b !important; }
-
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog { opacity: 1 !important; visibility: visible !important; }
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-stroke { stroke: #7ef9ff !important; stroke-width: 7px; }
     .live-card[data-live-mode="cat"] .live-scene-svg .ld-dog,
     .live-card[data-live-mode="cat"] .live-scene-svg .live-camo { opacity: 0 !important; visibility: hidden !important; }
-    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat { mix-blend-mode: normal !important; opacity: 1 !important; visibility: visible !important; }
-    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-text { fill: #0e1e22 !important; opacity: 1 !important; }
-    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-stroke { stroke: #0e1e22 !important; }
-    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-fill { fill: #0e1e22 !important; }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat { opacity: 1 !important; visibility: visible !important; }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-fill { fill: #ffb347 !important; filter: drop-shadow(0 0 12px rgba(255,180,60,1)); }
+
+    .live-pins {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .live-pin {
+      position: absolute;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 24, 28, 0.78);
+      border: 1px solid rgba(244, 232, 208, 0.42);
+      color: #f6ebd6;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+    }
+    .live-optic-strip {
+      position: relative;
+      display: grid;
+      margin-top: 8px;
+      border-radius: 7px;
+      border: 1.3px solid #8a7553;
+      background: #ebe3d1;
+      padding: 9px 11px;
+      overflow: hidden;
+      min-height: 68px;
+    }
+    .live-card[data-live-mode="dog"] .live-optic-strip { background: #f4ccc5; }
+    .live-card[data-live-mode="cat"] .live-optic-strip { background: #c5ebef; }
+    .live-optic-layer {
+      grid-area: 1 / 1;
+      position: relative;
+      z-index: 1;
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+      font-size: clamp(12.5px, 3.3vw, 14px);
+      line-height: 1.42;
+      font-weight: 800;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+    .live-optic-layer p { margin: 0 0 3px; }
+    .live-optic-layer p:last-child { margin-bottom: 0; }
+    .live-optic-dog { color: #26c9d9; opacity: 0.76; }
+    .live-optic-cat { color: #ff6262; opacity: 0.72; transform: translate(2px, 1px); }
+    .live-strip-camo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.96;
+    }
+    .live-card[data-live-mode="dog"] .live-optic-cat,
+    .live-card[data-live-mode="dog"] .live-strip-camo { opacity: 0 !important; visibility: hidden !important; }
+    .live-card[data-live-mode="dog"] .live-optic-dog { color: #14100b !important; opacity: 1 !important; mix-blend-mode: normal !important; }
+    .live-card[data-live-mode="cat"] .live-optic-dog,
+    .live-card[data-live-mode="cat"] .live-strip-camo { opacity: 0 !important; visibility: hidden !important; }
+    .live-card[data-live-mode="cat"] .live-optic-cat { color: #0e1e22 !important; opacity: 1 !important; mix-blend-mode: normal !important; transform: none !important; }
 
     .live-bar {
       display: flex;
@@ -1407,7 +1481,7 @@
     .verdict-pill.v-contradicts { background: rgba(201, 59, 43, 0.35); color: #ffb4ab; }
     .verdict-pill.v-unsure { background: rgba(198, 161, 91, 0.3); color: #f0cf88; }
 
-    /* B3 FIX: Colored Alternating-Word Buyer Slip (NEVER black in Camo mode, >=14px on 390px!) */
+    /* M2 FIX: True Stacked Optical Overprint Buyer Slip (unreadable in Camo, isolates cleanly per lens) */
     .slip-box {
       margin: 14px 0;
       padding: 12px 14px;
@@ -1426,29 +1500,36 @@
     .slip-btn[aria-pressed="true"] { background: #0b221e; color: #f4e8d0; border-color: #0b221e; }
     .slip-optic {
       position: relative;
+      display: grid;
       border-radius: 6px;
       border: 1.2px solid #8a7553;
       background: #ebe3d1;
       padding: 14px 14px;
       overflow: hidden;
+      min-height: 68px;
     }
     .slip-box[data-slip-mode="dog"] .slip-optic { background: #f4ccc5; }
     .slip-box[data-slip-mode="cat"] .slip-optic { background: #c5ebef; }
-    .slip-words {
+    .slip-layer {
+      grid-area: 1 / 1;
       position: relative;
       z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 9px;
       font-family: 'Nunito Sans', system-ui, sans-serif;
       font-size: clamp(14px, 3.8vw, 17px);
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.52;
       user-select: none;
       -webkit-user-select: none;
+      pointer-events: none;
+      mix-blend-mode: multiply;
     }
-    .slip-w-dog { color: rgb(30, 198, 214); opacity: 0.78; mix-blend-mode: multiply; }
-    .slip-w-cat { color: rgb(255, 88, 88); opacity: 0.74; mix-blend-mode: multiply; }
+    .slip-layer-dog { color: #26c9d9; opacity: 0.76; }
+    .slip-layer-cat { color: #ff6262; opacity: 0.72; transform: translate(2px, 1px); z-index: 2; }
+    .slip-gap { display: none; }
+    .slip-box[data-slip-mode="dog"] .slip-gap,
+    .slip-box[data-slip-mode="cat"] .slip-gap { display: inline; }
+    .slip-box[data-slip-mode="dog"] .slip-gap::after,
+    .slip-box[data-slip-mode="cat"] .slip-gap::after { content: " ___ "; color: #8a7553; font-weight: 700; }
     .slip-camo {
       position: absolute;
       inset: 0;
@@ -1459,12 +1540,12 @@
       mix-blend-mode: multiply;
       opacity: 0.96;
     }
-    .slip-box[data-slip-mode="dog"] .slip-w-cat,
+    .slip-box[data-slip-mode="dog"] .slip-layer-cat,
     .slip-box[data-slip-mode="dog"] .slip-camo { opacity: 0 !important; visibility: hidden !important; }
-    .slip-box[data-slip-mode="dog"] .slip-w-dog { color: rgb(20, 16, 11) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
-    .slip-box[data-slip-mode="cat"] .slip-w-dog,
+    .slip-box[data-slip-mode="dog"] .slip-layer-dog { color: rgb(20, 16, 11) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
+    .slip-box[data-slip-mode="cat"] .slip-layer-dog,
     .slip-box[data-slip-mode="cat"] .slip-camo { opacity: 0 !important; visibility: hidden !important; }
-    .slip-box[data-slip-mode="cat"] .slip-w-cat { color: rgb(14, 30, 34) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
+    .slip-box[data-slip-mode="cat"] .slip-layer-cat { color: rgb(14, 30, 34) !important; opacity: 1 !important; mix-blend-mode: normal !important; transform: none !important; }
 
     .epilogue-card {
       margin-top: 16px;
@@ -1570,7 +1651,6 @@
       <p id="pt-email-err" class="pt-email-err" role="alert"></p>
       <div class="pt-email-actions">
         <button type="submit" class="btn btn-primary">Start Case</button>
-        <button type="button" id="pt-email-skip" class="pt-skip">Skip (admin)</button>
       </div>
     </form>
   </div>
@@ -1631,75 +1711,69 @@
             <span>Miles's Fence-Post Live View · South Island Sheep Farm</span>
             <span class="live-decoder-sub">Red Lens (Dog) = Cyan trails · Cyan Lens (Cat) = Red night glows</span>
           </div>
-          <svg class="live-scene-svg" viewBox="0 0 540 340" role="img" aria-label="Illustrated night farm scene with camouflaged Team Dog scent trails and Team Cat amber glows">
-            <defs>
-              <pattern id="live-camo-mesh" width="26" height="20" patternUnits="userSpaceOnUse">
-                <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.72"/>
-                <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.8" opacity="0.74"/>
-                <path d="M3 0 L17 20 M17 0 L3 20" stroke="#ff5e5e" stroke-width="1.15" opacity="0.54"/>
-                <path d="M11 0 L25 20 M25 0 L11 20" stroke="#26c9d9" stroke-width="1.15" opacity="0.56"/>
-              </pattern>
-            </defs>
-            <!-- Shared black-ink illustrated farm scene -->
-            <g class="layer-shared">
-              <rect x="0" y="0" width="540" height="340" fill="#ebe3d1"/>
-              <!-- Rolling hills & East Ridge horizon -->
-              <path d="M0 112 Q130 74 265 98 T540 72 L540 340 L0 340 Z" fill="#e2d8c3" stroke="#8a7553" stroke-width="1.4"/>
-              <!-- Cove & Jetty -->
-              <path d="M365 340 Q405 282 468 274 L540 268 L540 340 Z" fill="#d3ddd7" stroke="#6d5a38" stroke-width="1.3"/>
-              <line x1="418" y1="288" x2="462" y2="304" stroke="#5c4a2e" stroke-width="4" stroke-linecap="round"/>
-              <!-- Tōtara Grove trees -->
-              <circle cx="62" cy="76" r="22" fill="#cfd8c4" stroke="#241c13" stroke-width="1.6"/>
-              <circle cx="84" cy="84" r="18" fill="#cfd8c4" stroke="#241c13" stroke-width="1.6"/>
-              <text x="76" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Tōtara Grove</text>
-              <!-- Farmhouse -->
-              <polygon points="212,118 264,94 316,118" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
-              <rect x="220" y="118" width="88" height="36" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
-              <text x="264" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Farmhouse</text>
-              <!-- Shearing Shed -->
-              <polygon points="24,196 76,174 128,196" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
-              <rect x="30" y="196" width="92" height="40" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
-              <rect x="64" y="208" width="20" height="16" fill="#ebe3d1" stroke="#241c13" stroke-width="1.3"/>
-              <text x="76" y="256" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Shearing Shed</text>
-              <!-- Food Barn -->
-              <polygon points="164,220 210,200 256,220" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
-              <rect x="170" y="220" width="80" height="36" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
-              <text x="210" y="274" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Food Barn</text>
-              <!-- Pig Barn -->
-              <polygon points="286,204 330,186 374,204" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
-              <rect x="292" y="204" width="76" height="36" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
-              <rect x="322" y="214" width="18" height="14" fill="#ebe3d1" stroke="#241c13" stroke-width="1.3"/>
-              <text x="330" y="258" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Pig Barn</text>
-              <!-- East Ridge & Cove labels -->
-              <text x="454" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">East Ridge</text>
-              <text x="466" y="328" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Cove &amp; Jetty</text>
-              <!-- South fence posts foreground -->
-              <line x1="12" y1="316" x2="365" y2="316" stroke="#6d5a38" stroke-width="2"/>
-              <line x1="12" y1="328" x2="365" y2="328" stroke="#6d5a38" stroke-width="2"/>
-            </g>
-            <!-- TEAM DOG CYAN INK: Wind-split scent fork (Shearing Shed + Food Barn), Hana uphill, Callum dock -->
-            <g class="ld-dog">
-              <path class="ld-dog-stroke" d="M78 100 Q116 142 142 168 M142 168 L94 196 M142 168 L194 218" stroke-width="4" stroke-dasharray="8 5"/>
-              <path class="ld-dog-stroke" d="M364 98 Q408 74 468 60" stroke-width="3.5" stroke-dasharray="6 4"/>
-              <text class="ld-dog-text" x="18" y="302" font-size="22">Fork: Shed or Food Barn</text>
-              <text class="ld-dog-text" x="322" y="114" font-size="22">Hana: uphill only</text>
-              <text class="ld-dog-text" x="330" y="294" font-size="22">Callum: dock only</text>
-            </g>
-            <!-- TEAM CAT RED INK: Two warm amber glows (Shearing Shed + Pig Barn), East Ridge headlamp, Cove lantern -->
-            <g class="ld-cat">
-              <circle class="ld-cat-fill" cx="74" cy="216" r="14" opacity="0.68"/>
-              <circle class="ld-cat-fill" cx="331" cy="221" r="14" opacity="0.68"/>
-              <circle class="ld-cat-fill" cx="446" cy="64" r="9" opacity="0.78"/>
-              <circle class="ld-cat-fill" cx="476" cy="296" r="9" opacity="0.78"/>
-              <text class="ld-cat-text" x="18" y="302" font-size="22">Glows: Shed or Pig Barn</text>
-              <text class="ld-cat-text" x="292" y="114" font-size="22">Ridge beam 10:30-11:30</text>
-              <text class="ld-cat-text" x="320" y="294" font-size="22">Cove lantern steady</text>
-            </g>
-            <!-- Dense Camouflage Mesh ON TOP OF BOTH LAYERS -->
-            <g class="live-camo" aria-hidden="true">
-              <rect x="0" y="0" width="540" height="340" fill="url(#live-camo-mesh)"/>
-            </g>
-          </svg>
+          <div class="live-painting-box">
+            <img class="live-painting-img" src="../../assets/img/live-farm-night.webp" alt="Moonlit watercolor illustration of the South Island sheep farm viewed from the south fence posts" width="1120" height="630">
+            <svg class="live-scene-svg" viewBox="0 0 1120 630" role="img" aria-label="Optical scent trails and night glows overlaid on the moonlit sheep farm">
+              <defs>
+                <pattern id="live-camo-mesh" width="28" height="22" patternUnits="userSpaceOnUse">
+                  <path d="M0 6 Q7 0 14 6 T28 6 M0 16 Q7 10 14 16 T28 16" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.68"/>
+                  <path d="M0 11 Q7 17 14 11 T28 11 M0 21 Q7 16 14 21 T28 21" fill="none" stroke="#26c9d9" stroke-width="1.8" opacity="0.7"/>
+                  <path d="M4 0 L18 22 M18 0 L4 22" stroke="#ff5e5e" stroke-width="1.1" opacity="0.48"/>
+                  <path d="M12 0 L26 22 M26 0 L12 22" stroke="#26c9d9" stroke-width="1.1" opacity="0.5"/>
+                </pattern>
+              </defs>
+              <!-- TEAM DOG CYAN INK: Wind-split scent fork (Shearing Shed + Food Barn), Hana uphill, Callum dock -->
+              <g class="ld-dog">
+                <path class="ld-dog-stroke" d="M180 212 Q255 270 355 348 M355 348 L315 316 M355 348 L452 406" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>
+                <path class="ld-dog-stroke" d="M775 278 Q840 245 925 232" stroke-width="5.5" stroke-dasharray="12 8" stroke-linecap="round"/>
+                <circle class="ld-dog-stroke" cx="805" cy="472" r="24" stroke-width="5" stroke-dasharray="8 6"/>
+              </g>
+              <!-- TEAM CAT RED INK: Two warm amber glows (Shearing Shed + Pig Barn), East Ridge headlamp, Cove lantern -->
+              <g class="ld-cat">
+                <circle class="ld-cat-fill" cx="315" cy="318" r="22" opacity="0.82"/>
+                <circle class="ld-cat-fill" cx="752" cy="322" r="20" opacity="0.82"/>
+                <circle class="ld-cat-fill" cx="920" cy="234" r="15" opacity="0.9"/>
+                <circle class="ld-cat-fill" cx="980" cy="466" r="15" opacity="0.9"/>
+              </g>
+              <!-- Camo overlay -->
+              <g class="live-camo" aria-hidden="true">
+                <rect x="0" y="0" width="1120" height="630" fill="url(#live-camo-mesh)"/>
+              </g>
+            </svg>
+            <div class="live-pins" aria-hidden="true">
+              <span class="live-pin" style="left:2%;top:4%;">Tōtara Grove</span>
+              <span class="live-pin" style="left:41%;top:12%;">Farmhouse</span>
+              <span class="live-pin" style="right:2%;top:22%;">East Ridge</span>
+              <span class="live-pin" style="left:8%;top:53%;">Shearing Shed</span>
+              <span class="live-pin" style="left:33%;top:72%;">Food Barn</span>
+              <span class="live-pin" style="left:60%;top:56%;">Pig Barn</span>
+              <span class="live-pin" style="right:2%;bottom:4%;">Cove &amp; Jetty</span>
+            </div>
+          </div>
+          <!-- Stacked Camouflaged Dual-Lens Optical Readout (>=12.5px at 390px, zero clipping, zero collisions) -->
+          <div class="live-optic-strip" aria-label="Dual-lens farm findings">
+            <div class="live-optic-layer live-optic-dog" aria-label="Team Dog cyan ink layer">
+              <p>West Gate scent fork splits evenly: Shearing Shed OR Food Barn.</p>
+              <p>Uphill scent check: Hana's boots go uphill on East Ridge only.</p>
+              <p>Dock scent check: Callum's diesel &amp; kelp stops at the cove jetty.</p>
+            </div>
+            <div class="live-optic-layer live-optic-cat" aria-label="Team Cat red ink layer">
+              <p>After 10:50 PM power-off, two warm glows: Shearing Shed OR Pig Barn.</p>
+              <p>East Ridge sightline: white headlamp beam steady 10:30–11:30 PM.</p>
+              <p>Cove sightline: warm amber boat lantern stayed anchored all night.</p>
+            </div>
+            <svg class="live-strip-camo" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 90">
+              <defs>
+                <pattern id="live-strip-pat" width="26" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.72"/>
+                  <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.8" opacity="0.74"/>
+                  <path d="M3 0 L17 20 M17 0 L3 20" stroke="#ff5e5e" stroke-width="1.15" opacity="0.54"/>
+                  <path d="M11 0 L25 20 M25 0 L11 20" stroke="#26c9d9" stroke-width="1.15" opacity="0.56"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="400" height="90" fill="url(#live-strip-pat)"/>
+            </svg>
+          </div>
         </div>
         <div class="live-bar">
           <div class="live-toggle" role="group" aria-label="Live View Optical Preview">
@@ -1737,7 +1811,7 @@
     </div>
     <div id="vo-discuss" class="video-discuss" hidden>
       <div class="verdict-bar">
-        <span>Does the evidence agree with this supper statement?</span>
+        <span>Does the evidence agree with this porch statement?</span>
         <button class="verdict-btn" type="button" data-verdict="holds" aria-pressed="false">Alibi Holds</button>
         <button class="verdict-btn" type="button" data-verdict="contradicts" aria-pressed="false">Contradicts</button>
         <button class="verdict-btn" type="button" data-verdict="unsure" aria-pressed="false">Unsure</button><p id="vo-verdict-status" class="verdict-status" aria-live="polite"></p>
@@ -1750,8 +1824,8 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <p class="eyebrow">Overheard at Dawn by Miles</p>
-          <h3 id="st-modal-title">Dawn Porch Interviews — Overheard by Miles</h3>
+          <p class="eyebrow">Overheard ~1:00 AM by Miles</p>
+          <h3 id="st-modal-title">Late-Night Porch Interviews — Overheard by Miles</h3>
         </div>
         <button id="st-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
@@ -1769,7 +1843,7 @@
         </div>
         <button id="au-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
-      <p class="beat-setup" style="margin-bottom: 12px;">The farmhouse Porch Night Recorder (Veranda Mic-02) runs from 9:30 PM. Listen together for the 11:12 PM sound sequence: kiwi whistle, metal latch click, and heavy shed bolt scrape.</p>
+      <p class="beat-setup" style="margin-bottom: 12px;">The farmhouse Porch Night Recorder (Veranda Mic-02) runs from 9:30 PM. Listen together for the 11:12 PM kiwi distress whistle from the grove and the 11:18 PM heavy rusted drop-latch clicking halfway shut at the Shearing Shed.</p>
       <div class="audio-card" style="margin: 0 0 16px;">
         <div class="audio-row">
           <button id="modal-audio-play" class="audio-play-btn" type="button" aria-label="Play night recording">▶</button>
@@ -1797,7 +1871,7 @@
         </div>
         <button id="ne-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
-      <p class="beat-setup">A kiwi egg is nearly the size of an emperor penguin's egg (~125 mm, ~440 g) — 65% yolk so chicks hatch feathered and independent. The father incubates it for ~80 days at 35.5°C.</p>
+      <p class="beat-setup">A kiwi egg is nearly the size of an emperor penguin's egg (~125 mm, ~450 g) — 65% yolk so chicks hatch feathered and independent. The father incubates it for ~80 days at 35.5°C.</p>
       <div class="plate-imgs">
         <img src="../box/assets/exhibit7_nest_egg_start.jpg" alt="Close comparison of hen, kiwi, and emperor penguin eggs">
         <img src="../box/assets/exhibit7_nest_egg_end.jpg" alt="Full scale lineup of hen, emperor penguin, emu, kiwi, and Sam the stoat">
@@ -1908,16 +1982,16 @@
           { id: "d3", text: "Tossed boat fish scraps while carrying a blue cooler", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
-          { who: "Mr. Guinness lets out a low sigh:", text: "Check Exhibit 3 under your own lens and tell each other aloud: Team Dog has my smoked-beef watch rule; Team Cat has the 4:00 PM Porch Cam case shape." },
-          { who: "Miles flicks his tail on the fence post:", text: "One half alone isn't enough! Put Team Dog's smoked-beef rule together with Team Cat's round dark case from 4:00 PM." }
+          { who: "Mr. Guinness lets out a low sigh:", text: "Check Exhibit 2 and Exhibit 3 under your own lens and speak aloud: Team Dog should share my veranda watch rule, and Team Cat should share what the 4:00 PM Porch Cam spotted." },
+          { who: "Miles flicks his tail on the fence post:", text: "One half alone isn't enough! Combine Team Dog's Exhibit 3 veranda rule with Team Cat's 4:00 PM Porch Cam sighting." }
         ],
-        resolved: "Both halves match! Mr. Guinness stays silent only for someone who fed him smoked beef — and Team Cat's 4:00 PM Afternoon Porch Cam caught a visitor carrying a round dark case handing treats on the veranda."
+        resolved: "Both halves match! Mr. Guinness stays silent only for someone who fed him smoked beef — and Team Cat's 4:00 PM Afternoon Porch Cam caught a visitor carrying a round dark case on the veranda."
       },
       2: {
         eyebrow: "Beat 2 of 4 · Joint Synthesis Lock",
         shortLabel: "2",
         title: "Who Has a Verified Alibi?",
-        setup: "Watch the Dawn Porch Interviews (overheard by Miles from the windowsill), then cross-check Exhibit 1, Exhibit 6, and the dossiers. Stories alone prove nothing — verify BOTH scent boundaries and steady night lights together.",
+        setup: "Watch the Late-Night Porch Interviews (overheard by Miles from the windowsill), then cross-check Exhibit 1, Exhibit 6, and the dossiers. Stories alone prove nothing — verify BOTH scent boundaries and steady night lights together.",
         dogPrompt: "Tell Team Cat where Hana's and Callum's scents actually go (Exhibit 1 & 6 cyan ink).",
         catPrompt: "Tell Team Dog which two lights stayed steady from 10:30 to 11:30 PM (Exhibit 1 & 6 red ink).",
         question: "Which pair is cleared by BOTH Team Dog's scent check AND Team Cat's light check?",
@@ -1928,7 +2002,7 @@
           { id: "d3", text: "Martin & Sam · porch scent + window light; grove musk + ridge beam", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
-          { who: "Miles narrows his green eyes:", text: "Dawn stories are easy to tell! Check both halves aloud: Team Dog checks scent boundaries on Exhibit 1 & 6, while Team Cat checks continuous 10:30–11:30 PM lights." },
+          { who: "Miles narrows his green eyes:", text: "Porch stories are easy to tell! Check both halves aloud: Team Dog checks scent boundaries on Exhibit 1 & 6, while Team Cat checks continuous 10:30–11:30 PM lights." },
           { who: "Lexi paws Exhibit 6:", text: "Hana's trail goes uphill with zero return while her white ridge beam moves steadily; Callum's dock scent never passes the fence while his cove lantern stays anchored." }
         ],
         resolved: "Both alibis verified! Hana stayed on East Ridge (uphill scent + continuous ridge beam) and Callum stayed aboard his boat (dock-only scent + steady cove lantern). That leaves Martin Keller and Sam the Stoat."
@@ -1948,8 +2022,8 @@
           { id: "d3", text: "Intact moss & blue-cod scent — Case C (Martin Keller)", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
-          { who: "Mr. Guinness sniffs the burrow soil:", text: "No stoat musk here! Team Dog: read which Case letter matches the smoked-beef & wool-oil scent. Team Cat: check the moss rim and tell Dog who owns that Case letter." },
-          { who: "Miles taps Exhibit 7 with one black paw:", text: "Team Dog sees Case A matches the wool-oil scent; Team Cat sees intact moss and that Case A belongs to Martin Keller." }
+          { who: "Mr. Guinness sniffs the burrow soil:", text: "Check Exhibit 4 and Exhibit 7 together: Team Dog should share which Case letter matches the burrow scent, and Team Cat should share the burrow rim condition and who owns that Case letter." },
+          { who: "Miles taps Exhibit 7 with one black paw:", text: "Don't guess the owner from smell alone or the scent from sight alone — match Team Dog's Case letter on Exhibit 7 with Team Cat's Case owner list." }
         ],
         resolved: "Sam the Stoat is cleared! The burrow moss is completely intact and the soil smells of smoked beef and warm wool oil — matching Case A, which belongs to wildlife photographer Martin Keller."
       },
@@ -1978,8 +2052,8 @@
         shortLabel: "Final",
         title: "Decode the Slip & Close the Case",
         setup: "The loose drop-latch gave way and you're inside the Shearing Shed! Lexi is curled up beside Case A (lid cracked for air). Read the Alternating-Word Buyer Slip aloud together below, check the Porch Night Recorder, and explain the crime.",
-        dogPrompt: "Share the 11:18 PM Porch Night Recorder sound (Exhibit 3) and the odd words from the buyer slip ($30,000 / jetty).",
-        catPrompt: "Share what makes the faint glow inside Case A (Martin's dossier) and the even words from the buyer slip (5:30 boat / 35.5°C).",
+        dogPrompt: "Share the 11:18 PM Porch Night Recorder sound (Exhibit 3) and read your odd words from the buyer slip aloud.",
+        catPrompt: "Share what makes the faint glow inside Case A (Martin's dossier) and read your even words from the buyer slip aloud.",
         question: "Combine the Porch Night Recorder, Case A's glow, and the Alternating-Word Buyer Slip: how did Martin hide the egg, and what was the handoff?",
         options: [
           { id: "ok", text: "11:18 PM drop-latch & $30,000 jetty deal · amber warmer LED keeping egg at 35.5°C for 5:30 boat", correct: true, dogOk: true, catOk: true },
@@ -1988,8 +2062,8 @@
           { id: "d3", text: "9:40 PM possum noise & $1,000 mail deal · boat deck lantern keeping egg at 15.0°C for noon ferry", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
-          { who: "Mr. Guinness plants his paws firmly:", text: "Read the Alternating-Word Buyer Slip aloud one word each! Team Dog checks the 11:18 PM drop-latch & $30,000 jetty words; Team Cat checks the amber warmer LED, 35.5°C, and 5:30 boat." },
-          { who: "Miles leans in beside Case A:", text: "The farmer flipped the shed power switch off at 10:50 PM, so the glow comes from Martin's battery lens warmer LED keeping the egg at 35.5°C for the 5:30 AM boat." }
+          { who: "Mr. Guinness plants his paws firmly:", text: "Read the Alternating-Word Buyer Slip aloud one word each! Team Dog checks Exhibit 3's 11:18 PM sound and the odd slip words; Team Cat checks Martin's dossier glow and the even slip words." },
+          { who: "Miles leans in beside Case A:", text: "Remember the farmer flipped the shed power switch off at 10:50 PM — combine Team Dog's Exhibit 3 sound and odd slip words with Team Cat's Case A glow and even slip words." }
         ],
         resolved: "Case solved! Martin Keller took the egg at 11:12 PM, latched it inside the Shearing Shed at 11:18 PM with the lid cracked and his battery warmer's amber LED keeping it at 35.5°C for a $30,000 cash handoff at the 5:30 AM jetty boat."
       }
@@ -2103,7 +2177,7 @@
       ptSend("start", { page: "table" });
     }
     function ptNeedsEmail() {
-      return !!PT && !PT.getEmail() && !PT.skipped();
+      return !!PT && !PT.getEmail();
     }
     function ptShowEmailPrompt(afterPromptStart) {
       var ov = document.getElementById("pt-email-overlay");
@@ -2138,10 +2212,7 @@
         err.textContent = "";
         ptHideEmailPrompt();
       });
-      document.getElementById("pt-email-skip").addEventListener("click", function () {
-        if (PT) PT.markSkipped();
-        ptHideEmailPrompt();
-      });
+
     })();
 
     var state = loadState() || defaultState(null);
@@ -2486,7 +2557,7 @@
         card.addEventListener("click", function () {
           closeModal(statementsModal);
           openVideoOverlay({
-            kicker: "Dawn Porch Interview · Overheard by Miles",
+            kicker: "Late-Night Porch Interview · Overheard by Miles",
             title: s.name + " · " + s.role,
             src: s.src,
             vtt: s.vtt,
@@ -2657,9 +2728,10 @@
     ];
 
     function renderBuyerSlipHtml(idPrefix) {
-      var wordsHtml = SLIP_WORDS.map(function (item, idx) {
-        return '<span class="slip-w-' + item.team + '" data-word-idx="' + idx + '">' + item.w + '</span>';
-      }).join("");
+      var dogHtml = SLIP_WORDS.filter(function (x) { return x.team === "dog"; })
+        .map(function (x) { return x.w + '<span class="slip-gap"></span>'; }).join(" ");
+      var catHtml = SLIP_WORDS.filter(function (x) { return x.team === "cat"; })
+        .map(function (x) { return '<span class="slip-gap"></span>' + x.w; }).join(" ");
       return (
         '<div id="' + idPrefix + '-slip" class="slip-box" data-slip-mode="both">' +
           '<div class="live-decoder-head">' +
@@ -2672,21 +2744,21 @@
             '<button class="slip-btn" type="button" data-slip-btn="cat" aria-pressed="false">Team Cat · Cyan Lens</button>' +
           '</div>' +
           '<div class="slip-optic">' +
-            '<div class="slip-words">' + wordsHtml + '</div>' +
+            '<div class="slip-layer slip-layer-dog" aria-label="Team Dog cyan ink layer">' + dogHtml + '</div>' +
+            '<div class="slip-layer slip-layer-cat" aria-label="Team Cat red ink layer">' + catHtml + '</div>' +
             '<svg class="slip-camo" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 80">' +
-              '<defs><pattern id="slip-mesh-' + idPrefix + '" width="26" height="20" patternUnits="userSpaceOnUse">' +
-                '<path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>' +
-                '<path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>' +
-                '<path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.2" opacity="0.6"/>' +
-                '<path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.2" opacity="0.62"/>' +
+              '<defs><pattern id="' + idPrefix + '-slip-pat" width="26" height="20" patternUnits="userSpaceOnUse">' +
+                '<path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.72"/>' +
+                '<path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.8" opacity="0.74"/>' +
+                '<path d="M3 0 L17 20 M17 0 L3 20" stroke="#ff5e5e" stroke-width="1.15" opacity="0.54"/>' +
+                '<path d="M11 0 L25 20 M25 0 L11 20" stroke="#26c9d9" stroke-width="1.15" opacity="0.56"/>' +
               '</pattern></defs>' +
-              '<rect x="0" y="0" width="400" height="80" fill="url(#slip-mesh-' + idPrefix + ')"/>' +
+              '<rect x="0" y="0" width="400" height="80" fill="url(#' + idPrefix + '-slip-pat)"/>' +
             '</svg>' +
           '</div>' +
         '</div>'
       );
     }
-
     function wireSlipControls(idPrefix) {
       var box = document.getElementById(idPrefix + "-slip");
       if (!box) return;
@@ -2717,7 +2789,7 @@
       } else if (num === 2) {
         mediaHtml =
           '<div class="media-row">' +
-            '<button id="btn-beat-statements" class="btn btn-sm" type="button">▶ Watch Dawn Porch Interviews (Overheard by Miles)</button>' +
+            '<button id="btn-beat-statements" class="btn btn-sm" type="button">▶ Watch Late-Night Porch Interviews (Overheard by Miles)</button>' +
           '</div>';
       } else if (num === 3 || num === 5) {
         mediaHtml =
@@ -3096,7 +3168,7 @@
         enterHub();
         var s = SUSPECTS[sus];
         openVideoOverlay({
-          kicker: "Dawn Porch Interview · Overheard by Miles",
+          kicker: "Late-Night Porch Interview · Overheard by Miles",
           title: s.name + " · " + s.role,
           src: s.src,
           vtt: s.vtt,
