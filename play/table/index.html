@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Case 1 · The Silent Night — Wits &amp; Whiskers</title>
-  <meta name="description" content="The shared table screen for Case 1: The Silent Night.">
+  <meta name="description" content="One shared table screen for Case 1: The Silent Night. Team Dog (red lens) and Team Cat (cyan lens).">
   <meta name="theme-color" content="#040608">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,1159 +13,2263 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=leader">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #040608;
-      --ink: #e9e1cf;
-      --ink-soft: #b9b09d;
-      --ink-dim: #7d776a;
-      --amber: #d9a85c;
-      --amber-soft: rgba(217, 168, 92, 0.55);
-      --amber-faint: rgba(217, 168, 92, 0.18);
-      --moon: #c9d3dc;
-      --line: rgba(233, 225, 207, 0.12);
-      --serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
-      --body: "Cormorant Garamond", Georgia, serif;
+      --surface: #0b1016;
+      --surface-2: #121922;
+      --ink: #eee6d5;
+      --ink-soft: #bcb3a0;
+      --ink-dim: #7f796c;
+      --amber: #dfa958;
+      --amber-strong: #f0be6e;
+      --amber-faint: rgba(223, 169, 88, 0.16);
+      --line: rgba(238, 230, 213, 0.13);
+      --line-strong: rgba(238, 230, 213, 0.26);
+      --ok: #6fd39b;
+      --ok-bg: rgba(111, 211, 155, 0.12);
+      --warn: #f0a868;
+      --warn-bg: rgba(240, 168, 104, 0.12);
+      --dog-cyan: #00FFFF;
+      --cat-red: #FF0000;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      scrollbar-gutter: stable;
+      overflow-x: hidden;
+    }
+
     body {
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      font-family: var(--body);
-      font-size: 21px;
-      line-height: 1.45;
+      background: radial-gradient(120% 80% at 50% 0%, #0d1620 0%, #040608 65%);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-    button:focus-visible, input:focus-visible + span { outline: 1px solid var(--amber-soft); outline-offset: 4px; }
 
-    /* faint moonlight vignette */
-    .night-glow {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(ellipse 70% 55% at 50% 38%, rgba(150, 170, 190, 0.055), transparent 70%),
-        radial-gradient(ellipse 90% 70% at 50% 110%, rgba(217, 168, 92, 0.035), transparent 70%);
-      transition: opacity 1.5s ease;
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
     }
 
-    /* ---------- Splash ---------- */
-    .splash {
-      position: fixed; inset: 0; z-index: 50;
-      display: flex; align-items: center; justify-content: center;
-      background: #000;
-      transition: opacity 1.1s ease, visibility 1.1s;
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--amber-strong);
+      outline-offset: 2px;
     }
-    .splash.is-leaving { opacity: 0; visibility: hidden; }
-    .splash-inner { text-align: center; padding: 24px; animation: rise 1.6s ease both; }
-    .crest {
-      width: 132px; height: 132px; border-radius: 50%;
+
+    /* ---------- Start Screen ---------- */
+    .start-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(11, 16, 22, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .start-crest {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
       object-fit: cover;
-      filter: brightness(0.82) saturate(0.8);
-      box-shadow: 0 0 0 1px rgba(217, 168, 92, 0.35), 0 0 60px rgba(217, 168, 92, 0.12);
+      border: 1px solid var(--amber-faint);
+      box-shadow: 0 0 28px rgba(223, 169, 88, 0.2);
+      margin-bottom: 14px;
     }
+
     .eyebrow {
-      margin: 30px 0 10px;
-      font-family: var(--serif); font-weight: 500;
-      font-size: 13px; letter-spacing: 0.42em; text-transform: uppercase;
-      color: var(--amber-soft);
+      margin: 0 0 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
     }
-    .splash h1 {
-      margin: 0;
-      font-family: var(--serif); font-weight: 400;
-      font-size: clamp(34px, 5.2vw, 58px); letter-spacing: 0.04em;
+
+    .start-card h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 600;
+      line-height: 1.12;
       color: var(--ink);
     }
-    .begin {
-      margin-top: 54px;
-      padding: 14px 54px;
-      font-family: var(--serif); font-size: 17px; letter-spacing: 0.38em; text-transform: uppercase;
-      color: var(--amber);
-      border: 1px solid var(--amber-soft);
-      border-radius: 999px;
-      transition: background 0.4s, box-shadow 0.4s, color 0.4s;
-      animation: breathe 3.6s ease-in-out infinite;
-    }
-    .begin:hover, .begin:active { background: rgba(217, 168, 92, 0.1); box-shadow: 0 0 40px rgba(217, 168, 92, 0.18); color: #f1c98a; }
 
-    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 rgba(217, 168, 92, 0); } 50% { box-shadow: 0 0 34px rgba(217, 168, 92, 0.16); } }
-    @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-    /* ---------- Hub ---------- */
-    .hub {
-      position: relative; z-index: 1;
-      min-height: 100vh; min-height: 100dvh;
-      height: 100vh; height: 100dvh;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 34px 40px 56px;
-      opacity: 0; transition: opacity 1.2s ease 0.3s;
-    }
-    .hub.is-visible { opacity: 1; }
-    .hub-title { text-align: center; margin-bottom: 26px; }
-    .hub-title .eyebrow { margin: 0 0 6px; }
-    .hub-title h2 {
-      margin: 0; font-family: var(--serif); font-weight: 400;
-      font-size: clamp(24px, 3vw, 34px); letter-spacing: 0.05em; color: var(--ink);
-    }
-    .hub-rule { width: 64px; height: 1px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, var(--amber-soft), transparent); }
-
-    .stages { width: 100%; max-width: 1180px; flex: 1 1 auto; min-height: 0; display: flex; gap: 26px; align-items: stretch; justify-content: center; }
-    .stage-col { flex: 1 1 0; max-width: 720px; display: flex; flex-direction: column; }
-
-    .trail { display: flex; justify-content: center; gap: 34px; margin-bottom: 22px; min-height: 26px; }
-    .trail button {
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.3em;
-      color: var(--ink-dim); padding: 4px 6px; position: relative;
-      transition: color 0.4s;
-    }
-    .trail button[aria-current="true"] { color: var(--amber); }
-    .trail button[aria-current="true"]::after {
-      content: ""; position: absolute; left: 20%; right: 20%; bottom: -4px; height: 1px; background: var(--amber-soft);
-    }
-    .trail button:only-child { visibility: hidden; }
-
-    .stage {
-      flex: 1;
-      padding: 34px 44px 36px;
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.004));
-      animation: fadein 0.9s ease both;
-    }
-    .stage-num {
-      margin: 0 0 4px; font-family: var(--serif); font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--amber-soft);
-    }
-    .stage h3 { margin: 0 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: 0.03em; }
-    .stage .lead { margin: 0 0 16px; font-size: 23px; font-style: italic; color: var(--ink-soft); }
-    .stage ol, .stage ul { margin: 0 0 8px; padding-left: 1.3em; color: var(--ink); }
-    .stage li { margin: 7px 0; font-size: 22px; }
-    .stage li::marker { color: var(--amber-soft); }
-
-    .stage-actions { display: flex; justify-content: center; margin-top: 30px; }
-    .advance {
-      padding: 12px 38px;
-      font-family: var(--serif); font-size: 15px; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--amber);
-      border: 1px solid var(--amber-soft); border-radius: 999px;
-      transition: background 0.35s, box-shadow 0.35s, opacity 0.35s;
-    }
-    .advance:hover, .advance:active { background: rgba(217, 168, 92, 0.1); box-shadow: 0 0 30px rgba(217, 168, 92, 0.14); }
-    .advance[disabled] { opacity: 0.35; cursor: default; box-shadow: none; background: none; }
-
-    /* accusation */
-    .accuse { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 6px; }
-    .accuse fieldset { margin: 0; padding: 0; border: 0; }
-    .accuse legend {
-      padding: 0; margin-bottom: 6px;
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--amber-soft);
-    }
-    .accuse .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
-    .accuse label {
-      display: flex; align-items: baseline; gap: 10px;
-      padding: 6px 10px; font-size: 19px; line-height: 1.3; color: var(--ink-soft);
-      border: 1px solid transparent; cursor: pointer; transition: color 0.3s, border-color 0.3s, background 0.3s;
-    }
-    .accuse input { position: absolute; opacity: 0; pointer-events: none; }
-    .accuse .dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ink-dim); transform: translateY(-1px); transition: background 0.3s, border-color 0.3s; }
-    .accuse label:has(input:checked) { color: var(--ink); border-color: var(--amber-faint); background: rgba(217, 168, 92, 0.05); }
-    .accuse label:has(input:checked) .dot { background: var(--amber); border-color: var(--amber); }
-    .accuse label:has(input:focus-visible) { outline: 1px solid var(--amber-soft); }
-    .whisper { min-height: 1.4em; margin: 10px 0 0; text-align: center; font-style: italic; font-size: 21px; color: var(--ink-soft); }
-
-    /* ---------- NVR archive ---------- */
-    .nvr {
-      flex: 0 0 380px;
-      display: flex; flex-direction: column;
-      border: 1px solid rgba(201, 211, 220, 0.14);
-      background: #07090b;
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8);
-      animation: fadein 1.1s ease both;
-      position: relative;
-    }
-    .nvr::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
-    }
-    .nvr-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; border-bottom: 1px solid rgba(201, 211, 220, 0.1);
-      font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; color: var(--moon);
-    }
-    .nvr-head .rec { display: inline-flex; align-items: center; gap: 7px; color: #c9534b; font-size: 13px; }
-    .nvr-head .rec i { width: 8px; height: 8px; border-radius: 50%; background: #d4433a; box-shadow: 0 0 8px rgba(212, 67, 58, 0.7); animation: blink 1.6s steps(2, start) infinite; }
-    @keyframes blink { to { opacity: 0.25; } }
-    .nvr-list { display: flex; flex-direction: column; gap: 14px; padding: 16px; }
-    .nvr-clip {
-      display: block; width: 100%; padding: 0; text-align: left;
-      border: 1px solid rgba(201, 211, 220, 0.12); background: #000;
-      transition: border-color 0.35s, box-shadow 0.35s;
-    }
-    .nvr-clip:hover, .nvr-clip:active { border-color: rgba(201, 211, 220, 0.4); box-shadow: 0 0 24px rgba(201, 211, 220, 0.08); }
-    .nvr-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
-    .nvr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05) brightness(0.85); }
-    .nvr-thumb .play-glyph {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 30px; color: rgba(233, 233, 233, 0.75); text-shadow: 0 0 14px rgba(0, 0, 0, 0.9);
-    }
-    .nvr-thumb .osd { position: absolute; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: rgba(235, 235, 235, 0.85); text-shadow: 0 1px 2px #000; }
-    .nvr-thumb .osd-tl { top: 7px; left: 9px; }
-    .nvr-meta {
-      display: flex; justify-content: space-between; align-items: baseline;
-      padding: 9px 12px 10px; font-family: var(--mono); letter-spacing: 0.1em; color: var(--moon);
-    }
-    .nvr-meta .t { font-size: 20px; }
-    .nvr-meta .k { font-size: 12px; color: #8b949c; text-transform: uppercase; }
-    .nvr-foot { margin-top: auto; padding: 10px 16px 12px; border-top: 1px solid rgba(201, 211, 220, 0.08); font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: #5f676e; display: flex; justify-content: space-between; }
-
-    /* ---------- Full-screen video takeover ---------- */
-    .takeover {
-      position: fixed; inset: 0; background: #000; z-index: 999;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.6s ease;
-    }
-    .takeover.is-on { opacity: 1; }
-    .takeover video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
-    .takeover .osd {
-      position: absolute; font-family: var(--mono); letter-spacing: 0.12em; color: rgba(235, 235, 235, 0.8);
-      text-shadow: 0 1px 3px #000; pointer-events: none; font-size: clamp(13px, 1.5vw, 18px);
-      transition: opacity 1.2s ease;
-    }
-    .takeover .osd-tl { top: 18px; left: 22px; }
-    .takeover .osd-tr { top: 18px; right: 22px; display: inline-flex; align-items: center; gap: 8px; }
-    .takeover .osd-tr i { width: 9px; height: 9px; border-radius: 50%; background: #d4433a; animation: blink 1.6s steps(2, start) infinite; }
-    .takeover .osd-bl { bottom: 18px; left: 22px; }
-    .takeover-ctrls {
-      position: absolute; right: 18px; bottom: 16px; display: flex; gap: 10px;
-      transition: opacity 1.2s ease;
-    }
-    .takeover-ctrls button {
-      padding: 8px 14px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.1em;
-      color: rgba(235, 235, 235, 0.85); background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(235, 235, 235, 0.25);
-    }
-    .takeover.is-idle .takeover-ctrls, .takeover.is-idle .osd { opacity: 0; }
-    .takeover .tap-play {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 64px; color: rgba(255, 255, 255, 0.8);
-    }
-
-    /* ---------- Case Closed ---------- */
-    .closed {
-      position: fixed; inset: 0; z-index: 900; background: #000;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 1.2s ease;
-    }
-    .closed.is-on { opacity: 1; }
-    .closed video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; transition: opacity 1.2s ease; }
-    .closed.video-done video { opacity: 0; }
-    .epilogue {
-      position: relative; max-width: 760px; padding: 30px 44px; text-align: center;
-      animation: fadein 1.8s ease both;
-    }
-    .epilogue .eyebrow { margin-top: 0; }
-    .epilogue h2 { margin: 0 0 22px; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 58px); letter-spacing: 0.04em; }
-    .epilogue p { margin: 0 0 14px; font-size: 23px; color: var(--ink-soft); }
-    .epilogue .tail { font-style: italic; color: var(--ink-dim); }
-    .epilogue .again {
-      margin-top: 26px; padding: 8px 22px; font-family: var(--serif); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;
-      color: var(--amber-soft); border: 1px solid var(--amber-faint); border-radius: 999px;
-    }
-
-    /* ---------- Discreet corner controls ---------- */
-    .corner {
-      position: fixed; z-index: 950; display: flex; gap: 14px;
-      opacity: 0.22; transition: opacity 0.5s;
-    }
-    .corner:hover { opacity: 0.7; }
-    .corner-tr { top: 10px; right: 12px; }
-    .corner-bl { bottom: 8px; left: 12px; }
-    .corner button {
-      font-family: var(--serif); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft);
-      padding: 6px;
-    }
-
-    @media (max-width: 980px) {
-      .stages { flex-direction: column; align-items: center; }
-      .hub { height: auto; }
-      .nvr { flex-basis: auto; width: 100%; max-width: 720px; }
-      .nvr-list { flex-direction: row; }
-      .nvr-clip { flex: 1 1 0; }
-    }
-    @media (max-height: 960px) {
-      .hub { padding-top: 20px; padding-bottom: 30px; }
-      .hub-title { margin-bottom: 14px; }
-      .hub-rule { margin-top: 12px; }
-      .trail { margin-bottom: 12px; }
-      .stage { padding: 22px 36px 22px; }
-      .stage h3 { margin-bottom: 10px; }
-      .stage .lead { margin-bottom: 10px; }
-      .stage li { font-size: 21px; margin: 5px 0; }
-      .stage-actions { margin-top: 20px; }
-      .accuse { gap: 9px; }
-      .accuse label { padding: 4px 10px; font-size: 18.5px; }
-      .accuse .stage-actions { margin-top: 12px; }
-      .whisper { margin-top: 6px; }
-    }
-
-    /* ---------- Opening video ---------- */
-    .opening {
-      position: fixed; inset: 0; z-index: 60;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 18px; padding: 18px;
-      background: #000;
-      animation: fadein 0.6s ease both;
-    }
-    .opening video {
-      width: min(100%, 1280px, calc((100dvh - 120px) * 16 / 9));
-      max-height: calc(100dvh - 120px);
-      aspect-ratio: 16 / 9;
-      background: #000;
-      outline: none;
-    }
-    .opening-actions { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
-    .opening-continue {
-      padding: 12px 34px;
-      font-family: var(--serif); font-size: 16px; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--amber); border: 1px solid var(--amber-soft); border-radius: 999px;
-      transition: background 0.3s, color 0.3s;
-    }
-    .opening-continue:hover { background: rgba(217, 168, 92, 0.12); color: #f1c98a; }
-    .opening-replay {
-      padding: 10px 18px;
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
+    .start-sub {
+      margin: 0 auto 20px;
+      max-width: 42ch;
       color: var(--ink-soft);
-    }
-    .replay-briefing {
-      margin-left: 18px;
-      font-family: var(--serif); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--ink-dim); padding: 4px 6px;
-    }
-    .replay-briefing:hover { color: var(--amber); }
-    .team-red { color: #e0604f; }
-    .team-blue { color: #4fb8e6; }
-    @media (max-width: 700px) {
-      .accuse .opts { grid-template-columns: 1fr; }
-      .opening { gap: 14px; padding: 12px; }
-      .opening-continue { padding: 11px 18px; font-size: 14px; letter-spacing: 0.12em; white-space: nowrap; }
-      .opening-replay { letter-spacing: 0.12em; }
+      font-size: 15px;
     }
 
+    .saved-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: var(--amber-faint);
+      border: 1px solid rgba(223, 169, 88, 0.35);
+      color: var(--amber-strong);
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
 
-    /* ---------- Live View: South Fence Posts ---------- */
-    .hub-links { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 2px; }
-    .hub-links .replay-briefing { margin-left: 0; }
-    .live-open {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 9px 26px;
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase;
-      color: var(--amber);
-      border: 1px solid var(--amber-soft); border-radius: 999px;
-      background: rgba(217, 168, 92, 0.04);
-      transition: background 0.35s, box-shadow 0.35s, color 0.35s;
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
-    .live-open:hover, .live-open:active { background: rgba(217, 168, 92, 0.12); box-shadow: 0 0 30px rgba(217, 168, 92, 0.16); color: #f1c98a; }
-    .live-open .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--moon); box-shadow: 0 0 10px rgba(201, 211, 220, 0.8); }
 
-    .live {
-      position: fixed; inset: 0; z-index: 980;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 16px; padding: 18px 18px 20px;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(150, 170, 190, 0.08), transparent 72%),
-        #03050a;
-      opacity: 0; transition: opacity 0.5s ease;
+    .confirm-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(240, 168, 104, 0.1);
+      border: 1px solid rgba(240, 168, 104, 0.38);
+      text-align: center;
     }
-    .live.is-on { opacity: 1; }
-    .live-top {
-      width: min(100%, 1280px);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+
+    .confirm-box p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--ink);
     }
-    .live-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .live-where {
-      margin: 0; font-family: var(--serif); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--amber-soft);
-    }
-    .live-banner {
-      margin: 0; font-family: var(--serif); font-weight: 400;
-      font-size: clamp(19px, 2.3vw, 27px); letter-spacing: 0.03em; color: var(--ink);
-    }
-    .live-close {
-      flex: 0 0 auto;
-      padding: 10px 22px;
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px;
-      transition: color 0.3s, border-color 0.3s, background 0.3s;
-    }
-    .live-close:hover, .live-close:active { color: var(--amber); border-color: var(--amber-soft); background: rgba(217, 168, 92, 0.08); }
-    .live-stage {
-      position: relative;
-      width: min(100%, 1280px, calc((100dvh - 190px) * 16 / 9));
-      aspect-ratio: 16 / 9;
-      background: #000;
-      box-shadow: 0 0 0 1px rgba(201, 211, 220, 0.14), 0 0 70px rgba(150, 170, 190, 0.08);
-      overflow: hidden;
-    }
-    .live-stage video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: contain; display: block; background: #000;
-      opacity: 0; pointer-events: none;
-    }
-    .live-stage video.is-active { opacity: 1; }
-    .live-toggle {
-      display: inline-flex; align-items: stretch;
-      border: 1px solid rgba(201, 211, 220, 0.22); border-radius: 999px;
-      overflow: hidden; background: rgba(255, 255, 255, 0.015);
-    }
-    .live-toggle button {
-      padding: 11px 26px;
-      font-family: var(--serif); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase;
+
+    .start-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
       color: var(--ink-dim);
-      border-right: 1px solid rgba(201, 211, 220, 0.14);
-      transition: color 0.25s, background 0.25s;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .start-footer a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--ink-dim);
+    }
+
+    .start-footer a:hover { color: var(--amber-strong); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      min-height: 44px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #1a2430;
+      border-color: var(--amber);
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--amber);
+      border-color: var(--amber-strong);
+      color: #110d06;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--amber-strong);
+      border-color: #f8d292;
+      color: #110d06;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 13px;
+      min-height: 34px;
+      border-radius: 8px;
+    }
+
+    /* ---------- Compact Top Bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(4, 6, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: max(6px, env(safe-area-inset-top)) 12px 6px;
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-mini img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--amber-faint);
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .paw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber);
       white-space: nowrap;
     }
-    .live-toggle button:last-child { border-right: 0; }
-    .live-toggle button:hover { color: var(--ink); }
-    .live-toggle button[aria-pressed="true"] { color: var(--ink); background: rgba(201, 211, 220, 0.1); }
-    .live-toggle button[data-live="dog"][aria-pressed="true"] { color: #ff8a78; background: rgba(224, 96, 79, 0.16); }
-    .live-toggle button[data-live="cat"][aria-pressed="true"] { color: #7fd0f2; background: rgba(79, 184, 230, 0.16); }
-    .live-toggle button[data-live="dog"] { color: rgba(224, 96, 79, 0.75); }
-    .live-toggle button[data-live="cat"] { color: rgba(79, 184, 230, 0.75); }
-    @media (max-width: 700px) {
-      .live { gap: 12px; padding: 12px 10px 14px; }
-      .live-top { flex-wrap: wrap; justify-content: center; text-align: center; }
-      .live-head { align-items: center; }
-      .live-close { padding: 8px 16px; font-size: 13px; letter-spacing: 0.12em; }
-      .live-stage { width: min(100%, calc((100dvh - 230px) * 16 / 9)); }
-      .live-toggle { width: 100%; }
-      .live-toggle button { flex: 1 1 0; padding: 10px 6px; font-size: 13px; letter-spacing: 0.06em; }
-      .live-open { padding: 8px 18px; font-size: 13px; letter-spacing: 0.12em; white-space: nowrap; }
-    }
-    @media (max-height: 960px) {
-      .live-open { padding: 7px 22px; }
+
+    .paw-dot {
+      font-size: 11px;
+      line-height: 1;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      * { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    .paw-dot.off { color: var(--ink-dim); opacity: 0.45; }
+
+    .tool-btn {
+      padding: 5px 9px;
+      min-height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
     }
-  
-    /* ---------- Suspect Statements ---------- */
-    .statements-open {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 9px 26px;
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase;
+
+    .tool-btn:hover { color: var(--ink); border-color: var(--amber); }
+    .tool-btn[aria-pressed="true"] { color: var(--amber-strong); border-color: var(--amber); }
+
+    /* ---------- Main Hub Shell ---------- */
+    .hub-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 12px max(32px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------- Full-Width Live View ---------- */
+    .live-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .live-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .live-stage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .live-stage[data-live-mode="dog"] video {
+      filter: sepia(1) hue-rotate(-52deg) saturate(2.2) brightness(0.88);
+    }
+
+    .live-stage[data-live-mode="cat"] video {
+      filter: sepia(1) hue-rotate(150deg) saturate(2.1) brightness(0.9);
+    }
+
+    .live-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+    }
+
+    .live-stage[data-live-mode="dog"] .layer-cat { opacity: 0; }
+    .live-stage[data-live-mode="cat"] .layer-dog { opacity: 0; }
+
+    .layer-dog, .layer-cat {
+      transition: opacity 0.25s ease;
+    }
+
+    @keyframes scentDrift {
+      0%, 100% { opacity: 0.78; transform: translateX(0px); }
+      50% { opacity: 1; transform: translateX(-10px); }
+    }
+
+    @keyframes lampSweep {
+      0%, 100% { transform: rotate(-5deg); opacity: 0.92; }
+      50% { transform: rotate(8deg); opacity: 1; }
+    }
+
+    @keyframes lanternPulse {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+
+    .scent-group {
+      animation: scentDrift 5.5s ease-in-out infinite;
+    }
+
+    .ridge-beam {
+      transform-origin: 1095px 188px;
+      animation: lampSweep 6.2s ease-in-out infinite;
+    }
+
+    .lantern-group {
+      animation: lanternPulse 3.4s ease-in-out infinite;
+    }
+
+    .live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #080c11;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .live-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      min-width: 0;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e5534b;
+      box-shadow: 0 0 8px #e5534b;
+      flex-shrink: 0;
+    }
+
+    .live-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+      max-width: 100%;
+    }
+
+    .live-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .live-toggle button[aria-pressed="true"] {
+      background: var(--amber);
+      color: #110d06;
+    }
+
+    /* ---------- Beat Trail ---------- */
+    .beat-trail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+
+    .beat-trail::-webkit-scrollbar { display: none; }
+
+    .trail-step {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .trail-step.is-done {
+      color: var(--ok);
+      border-color: rgba(111, 211, 155, 0.35);
+      background: rgba(111, 211, 155, 0.07);
+    }
+
+    .trail-step.is-current {
+      color: var(--amber-strong);
+      border-color: var(--amber);
+      background: var(--amber-faint);
+      font-weight: 700;
+    }
+
+    .trail-step:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    /* ---------- Beat Panel ---------- */
+    .beat-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+    }
+
+    .beat-head {
+      margin-bottom: 14px;
+    }
+
+    .beat-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .beat-setup {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .rule-callout {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--amber);
+      background: rgba(223, 169, 88, 0.08);
+      border-radius: 0 10px 10px 0;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .rule-callout strong { color: var(--amber-strong); }
+
+    /* ---------- Beat Media Grid ---------- */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .media-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .media-btn:hover {
+      border-color: var(--amber);
+      background: #18222e;
+    }
+
+    .media-thumb {
+      position: relative;
+      width: 78px;
+      height: 52px;
+      border-radius: 7px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.36);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .media-info {
+      min-width: 0;
+    }
+
+    .media-kicker {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
       color: var(--amber);
-      border: 1px solid var(--amber-soft); border-radius: 999px;
-      background: rgba(217, 168, 92, 0.04);
-      transition: background 0.35s, box-shadow 0.35s, color 0.35s;
+      text-transform: uppercase;
     }
-    .statements-open:hover, .statements-open:active { background: rgba(217, 168, 92, 0.12); box-shadow: 0 0 30px rgba(217, 168, 92, 0.16); color: #f1c98a; }
-    .statements {
-      position: fixed; inset: 0; z-index: 985;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 14px; padding: 16px 18px 18px;
+
+    .media-title {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* ---------- Inline Audio Player (Beat 4 Night Recording) ---------- */
+    .audio-card {
+      margin: 14px 0 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .audio-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #110d06;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .audio-track {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .audio-track input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+    }
+
+    .audio-times {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+    }
+
+    /* ---------- Question & Options ---------- */
+    .question-box {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .question-label {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(19px, 3vw, 23px);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 780px) {
+      .options-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--amber);
+      background: #182330;
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(238, 230, 213, 0.08);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      margin-top: 1px;
+    }
+
+    .opt-btn.is-wrong {
+      opacity: 0.45;
+      border-color: rgba(240, 168, 104, 0.35);
+      text-decoration: line-through;
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .opt-btn.is-correct .opt-key {
+      background: var(--ok);
+      color: #061810;
+      border-color: var(--ok);
+    }
+
+    /* ---------- Hints & Resolution (Directly Under Options) ---------- */
+    .feedback-area {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hint-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--warn-bg);
+      border: 1px solid rgba(240, 168, 104, 0.4);
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .hint-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warn);
+      margin-bottom: 4px;
+    }
+
+    .resolution-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid rgba(111, 211, 155, 0.4);
+    }
+
+    .resolution-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ok);
+      margin-bottom: 6px;
+    }
+
+    .resolution-box p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .resolution-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ---------- Ending Panel ---------- */
+    .ending-card p {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .ending-paws {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--amber-faint);
+      border: 1px solid rgba(223, 169, 88, 0.35);
+      font-family: var(--mono);
+      font-size: 16px;
+      color: var(--amber-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ---------- Full-Screen Video Overlay ---------- */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    .video-overlay-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(4, 6, 8, 0.88);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .video-overlay-title {
+      min-width: 0;
+    }
+
+    .video-overlay-title strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .video-overlay-title span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .video-overlay-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cc-btn {
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: 7px;
+      border: 1.5px solid var(--line-strong);
+      background: rgba(18, 25, 34, 0.9);
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .cc-btn[aria-pressed="true"] {
+      background: var(--amber);
+      border-color: var(--amber-strong);
+      color: #110d06;
+    }
+
+    .video-overlay-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+    .video-overlay-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    .video-discuss {
+      padding: 10px 16px;
+      background: rgba(11, 16, 22, 0.95);
+      border-top: 1px solid rgba(223, 169, 88, 0.35);
+      text-align: center;
+      color: var(--amber-strong);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Modals (Statements / Night Recording / Exhibit 7 Plate) ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 4, 7, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
       overflow-y: auto;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(150, 170, 190, 0.08), transparent 72%),
-        #03050a;
-      opacity: 0; transition: opacity 0.45s ease;
     }
-    .statements[hidden] { display: none; }
-    .statements.is-on { opacity: 1; }
-    .statements-top {
-      width: min(100%, 1180px);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
-    .statements-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .statements-where { margin: 0; font-family: var(--serif); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--amber-soft); }
-    .statements-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: 0.03em; color: var(--ink); }
-    .statements-close {
-      flex: 0 0 auto; padding: 10px 22px;
-      font-family: var(--serif); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px;
-      transition: color 0.3s, border-color 0.3s, background 0.3s;
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .statements-close:hover, .statements-close:active { color: var(--amber); border-color: var(--amber-soft); background: rgba(217, 168, 92, 0.08); }
-    .statements-body {
-      width: min(100%, 1180px);
-      display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; align-items: center;
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 22px;
     }
-    .statements-player { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-    .statements-player video {
-      display: block; width: min(100%, calc((100dvh - 210px) * 4 / 3));
-      aspect-ratio: 4 / 3; height: auto;
-      background: #000; border: 1px solid rgba(217, 168, 92, 0.35); border-radius: 10px;
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+
+    .suspect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
-    .statements-now { margin: 0; font-family: var(--serif); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); text-align: center; }
-    .statements-hint { margin: 0; font-size: 13px; color: var(--ink-dim); text-align: center; }
-    .statements-list { display: flex; flex-direction: column; gap: 10px; }
-    .statements-pick {
-      display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 12px;
-      padding: 6px; text-align: left;
-      border: 1px solid rgba(201, 211, 220, 0.16); border-radius: 10px;
-      background: rgba(201, 211, 220, 0.03); color: var(--ink-soft);
-      transition: border-color 0.25s, background 0.25s, color 0.25s;
+
+    .suspect-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      text-align: left;
     }
-    .statements-pick img { display: block; width: 84px; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: 6px; height: auto; }
-    .statements-pick .nm { display: block; font-family: var(--serif); font-size: 16px; color: var(--ink); line-height: 1.2; }
-    .statements-pick .rl { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin-top: 3px; }
-    .statements-pick:hover { border-color: var(--amber-soft); }
-    .statements-pick[aria-pressed="true"] { border-color: var(--amber); background: rgba(217, 168, 92, 0.12); color: var(--ink); }
-    .statements-pick[aria-pressed="true"] .nm { color: #f1c98a; }
-    @media (orientation: landscape) and (max-height: 500px) {
-      .statements { justify-content: flex-start; gap: 8px; padding: 8px 14px 10px; }
-      .statements-where { display: none; }
-      .statements-top { align-items: center; }
-      .statements-title { font-size: 18px; }
-      .statements-close { padding: 7px 16px; font-size: 12px; }
-      .statements-body { grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; }
-      .statements-player video { width: min(100%, calc((100dvh - 96px) * 4 / 3)); }
-      .statements-hint { display: none; }
-      .statements-list { gap: 6px; }
-      .statements-pick { grid-template-columns: 64px minmax(0, 1fr); padding: 4px; }
-      .statements-pick img { width: 64px; }
-      .statements-pick .nm { font-size: 14px; }
+
+    .suspect-btn:hover:not(:disabled) {
+      border-color: var(--amber);
+      background: #182330;
     }
-    @media (max-width: 820px), (orientation: portrait) {
-      .statements { justify-content: flex-start; gap: 12px; padding: 12px 10px 16px; }
-      .statements-top { flex-wrap: wrap; justify-content: center; text-align: center; }
-      .statements-head { align-items: center; }
-      .statements-close { padding: 8px 16px; font-size: 13px; letter-spacing: 0.12em; }
-      .statements-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-      .statements-player video { width: min(100%, calc((100dvh - 330px) * 4 / 3)); min-width: min(100%, 260px); }
-      .statements-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-      .statements-pick { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 5px; text-align: center; }
-      .statements-pick img { width: 100%; }
-      .statements-pick .nm { font-size: 13px; }
-      .statements-pick .rl { display: none; }
+
+    .suspect-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
-</style>
+
+    .suspect-btn img {
+      width: 64px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .suspect-btn strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .suspect-btn span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .plate-imgs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 640px) {
+      .plate-imgs { grid-template-columns: 1fr 1fr; }
+    }
+
+    .plate-imgs img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    /* ---------- Compact Phone & Landscape Refinements ---------- */
+    @media (max-width: 480px) {
+      .brand-title { font-size: 13px; }
+      .paw-pill { padding: 4px 7px; font-size: 11px; }
+      .tool-btn { padding: 5px 7px; font-size: 11px; }
+      .live-bar { padding: 7px 10px; }
+      .live-toggle { width: 100%; justify-content: space-between; }
+      .live-toggle button { flex: 1; padding: 6px 4px; font-size: 11px; text-align: center; }
+      .beat-panel { padding: 16px 14px; }
+    }
+
+    @media (max-height: 450px) and (orientation: landscape) {
+      .topbar { padding: 4px 10px; }
+      .video-overlay-bar { padding: 6px 12px; }
+      .video-discuss { padding: 6px 12px; font-size: 13px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="night-glow" aria-hidden="true"></div>
 
-  <!-- Title screen -->
-  <section class="splash" id="splash" aria-label="Case 1 · The Silent Night">
-    <div class="splash-inner">
-      <img class="crest" src="../../assets/img/emblem-640.jpg?v=leader" width="132" height="132" alt="">
+  <!-- START SCREEN (always shown on load unless deep-linked) -->
+  <section id="start-screen" class="start-screen" aria-label="Start Case 1: The Silent Night">
+    <div class="start-card">
+      <img class="start-crest" src="../../assets/img/emblem-640.jpg?v=leader" width="88" height="88" alt="Wits &amp; Whiskers emblem">
       <p class="eyebrow">Wits &amp; Whiskers · Case 1</p>
       <h1>The Silent Night</h1>
-      <button class="begin" id="begin" type="button">Begin</button>
+      <p class="start-sub">One shared screen for the whole table. Put the physical cards in the middle — Team Dog wears the red lenses, Team Cat wears the cyan lenses.</p>
+
+      <div id="saved-banner" class="saved-banner" hidden></div>
+
+      <div class="start-actions">
+        <button id="btn-resume" class="btn btn-primary" type="button" hidden>Resume</button>
+        <button id="btn-new-game" class="btn btn-primary" type="button">New Game</button>
+      </div>
+
+      <div id="confirm-new-game" class="confirm-box" hidden>
+        <p>Start over? Your saved progress will be cleared.</p>
+        <div class="start-actions">
+          <button id="btn-confirm-reset" class="btn btn-primary btn-sm" type="button">Start over</button>
+          <button id="btn-cancel-reset" class="btn btn-sm" type="button">Keep saved game</button>
+        </div>
+      </div>
+
+      <div class="start-footer">
+        <a href="../box/">Box &amp; Cards</a>
+        <a href="../">All Play Modes</a>
+      </div>
     </div>
   </section>
 
-  <!-- Opening video -->
-  <section class="opening" id="opening" aria-label="Case 1 opening video" hidden>
-    <video id="opening-video" controls playsinline preload="auto" src="../../assets/video/case1_intro_final.mp4"></video>
-    <div class="opening-actions">
-      <button class="opening-replay" id="opening-replay" type="button" hidden>↻ Watch again</button>
-      <button class="opening-continue" id="opening-continue" type="button">Continue to Investigation →</button>
-    </div>
-  </section>
-
-  <!-- Hub -->
-  <main class="hub" id="hub" hidden>
-    <header class="hub-title">
-      <p class="eyebrow">Case 1</p>
-      <h2>The Silent Night</h2>
-      <div class="hub-rule"></div>
-      <div class="hub-links">
-        <button class="live-open" id="live-open" type="button"><span class="live-dot" aria-hidden="true"></span>Live View — South Fence Posts</button>
-        <button class="replay-briefing" id="replay-briefing" type="button">▶ Play Opening Briefing</button>
-        <button class="statements-open" id="statements-open" type="button">Suspect Statements</button>
+  <!-- SHARED TABLE HUB -->
+  <div id="hub" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <img src="../../assets/img/emblem-128.jpg?v=leader" width="30" height="30" alt="">
+          <span class="brand-title">Case 1 · The Silent Night</span>
+        </div>
+        <div class="topbar-tools">
+          <span id="paw-counter" class="paw-pill" aria-label="0 of 5 paws earned">○ ○ ○ ○ ○</span>
+          <button id="btn-open-statements" class="tool-btn" type="button">Statements</button>
+          <button id="btn-replay-intro" class="tool-btn" type="button">Intro</button>
+          <button id="btn-toggle-sound" class="tool-btn" type="button" aria-pressed="true">Sound On</button>
+          <button id="btn-open-menu" class="tool-btn" type="button">Menu</button>
+        </div>
       </div>
     </header>
 
-    <div class="stages">
-      <div class="stage-col">
-        <nav class="trail" id="trail" aria-label="Stages"></nav>
+    <main class="hub-shell">
+      <!-- FULL-WIDTH LIVE VIEW (Simultaneous Pure Cyan Dog + Pure Red Cat Layers) -->
+      <section class="live-card" aria-label="Mitch's Live View from the South Fence Posts">
+        <div id="live-stage" class="live-stage" data-live-mode="both">
+          <video id="live-video" muted loop playsinline autoplay preload="auto" src="../../assets/video/mitch_live_plain.mp4" aria-label="South Fence Posts night view"></video>
+          <svg class="live-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="10" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <filter id="glow-red" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="12" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+              <linearGradient id="dogPlumeGrad" x1="1" y1="0.5" x2="0" y2="0.5">
+                <stop offset="0%" stop-color="#00FFFF" stop-opacity="0.85" />
+                <stop offset="55%" stop-color="#00FFFF" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#00FFFF" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="ridgeBeamGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF0000" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#FF0000" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="shedGlowGrad" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#FF0000" stop-opacity="0.95" />
+                <stop offset="55%" stop-color="#FF0000" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#FF0000" stop-opacity="0" />
+              </radialGradient>
+            </defs>
 
-        <section class="stage" data-stage="1" aria-labelledby="s1-title">
-          <p class="stage-num">I</p>
-          <h3 id="s1-title">Get Your Bearings</h3>
-          <p class="lead">The kiwi egg is gone from the tōtara grove, and Lexi slipped out into the dark. Here's how to start.</p>
-          <ol>
-            <li><span class="team-red">Team Dog</span> plays on one screen (Red). <span class="team-blue">Team Cat</span> plays on the other screen (Blue).</li>
-            <li>Start with the <strong>Briefing Letter</strong> and the <strong>Farm Map</strong> on each team's screen.</li>
-            <li>Look over the map together and find the Tōtara Grove, the Farmhouse, the Shearing Shed, and the cove.</li>
-          </ol>
-          <div class="stage-actions">
-            <button class="advance" type="button" data-complete="1">Start Investigating</button>
-          </div>
-        </section>
+            <!-- TEAM DOG HIDDEN LAYER (Pure Cyan #00FFFF, read through red lens) -->
+            <g class="layer-dog">
+              <g class="scent-group" filter="url(#glow-cyan)">
+                <path d="M 815 362 C 740 342, 675 384, 590 368 C 490 350, 385 382, 260 356"
+                      fill="none" stroke="url(#dogPlumeGrad)" stroke-width="26" stroke-linecap="round" />
+                <path d="M 805 372 C 725 360, 645 396, 555 378 C 460 362, 365 390, 254 364"
+                      fill="none" stroke="#00FFFF" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" opacity="0.9" />
+              </g>
+              <g fill="#00FFFF" opacity="0.88">
+                <circle cx="755" cy="396" r="4" /><circle cx="705" cy="402" r="4" />
+                <circle cx="655" cy="398" r="4" /><circle cx="605" cy="404" r="4" />
+                <circle cx="555" cy="396" r="4" /><circle cx="505" cy="402" r="4" />
+                <circle cx="455" cy="394" r="4" /><circle cx="405" cy="398" r="4" />
+                <circle cx="355" cy="390" r="4" /><circle cx="305" cy="382" r="4" />
+                <circle cx="265" cy="370" r="4" />
+              </g>
+              <text x="530" y="336" fill="#00FFFF" font-family="Share Tech Mono, monospace" font-size="18" letter-spacing="1.5" text-anchor="middle" opacity="0.92">SMOKED BEEF + WOOL OIL</text>
+            </g>
 
-        <section class="stage" data-stage="2" aria-labelledby="s2-title" hidden>
-          <p class="stage-num">II</p>
-          <h3 id="s2-title">Investigate</h3>
-          <p class="lead">Each team sees clues the other team can't. Talk to each other and compare what you find.</p>
-          <ul>
-            <li>Work through the exhibits on your own team's screen.</li>
-            <li>Watch the Veranda Cam clips in the archive, together.</li>
-            <li><span class="team-red">Team Dog</span>, tell Team Cat what the scents and tracks on the ground show.</li>
-            <li><span class="team-blue">Team Cat</span>, tell Team Dog what you can see from the fence posts in the dark.</li>
-            <li>Compare clues across the exhibits, and check each suspect's motive and alibi.</li>
-          </ul>
-          <div class="stage-actions">
-            <button class="advance" type="button" data-complete="2">Continue</button>
-          </div>
-        </section>
+            <!-- TEAM CAT HIDDEN LAYER (Pure Red #FF0000, read through cyan lens) -->
+            <g class="layer-cat">
+              <!-- Shearing Shed doorway warm glow -->
+              <ellipse cx="250" cy="346" rx="46" ry="52" fill="url(#shedGlowGrad)" />
+              <rect x="242" y="295" width="14" height="66" rx="4" fill="#FF0000" filter="url(#glow-red)" opacity="0.9" />
+              <text x="235" y="268" fill="#FF0000" font-family="Share Tech Mono, monospace" font-size="17" letter-spacing="1.4" text-anchor="middle">WARM GLOW</text>
 
-        <section class="stage" data-stage="3" aria-labelledby="s3-title" hidden>
-          <p class="stage-num">III</p>
-          <h3 id="s3-title">Final Accusation</h3>
-          <p class="lead">Team Dog and Team Cat, huddle together at this screen. Agree on who took the egg and how they did it.</p>
-          <form class="accuse" id="accuse" autocomplete="off">
-            <fieldset>
-              <legend>Who took the kiwi egg?</legend>
-              <div class="opts">
-                <label><input type="radio" name="who" value="martin"><span class="dot"></span>Martin Keller, the visiting photographer</label>
-                <label><input type="radio" name="who" value="hana"><span class="dot"></span>DOC Ranger Hana</label>
-                <label><input type="radio" name="who" value="callum"><span class="dot"></span>Callum, the water-taxi skipper</label>
-                <label><input type="radio" name="who" value="stoats"><span class="dot"></span>Sam the Stoat</label>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>How did they pull it off? Pick the key clue.</legend>
-              <div class="opts">
-                <label><input type="radio" name="how" value="silent"><span class="dot"></span>He fed Mr. Guinness smoked beef strips at 4:00 PM, so Mr. Guinness stayed silent at 11:05 PM, and hid the egg in his heated, wool-lined camera case</label>
-                <label><input type="radio" name="how" value="ranger"><span class="dot"></span>The ranger quietly moved the egg herself to keep it safe from stoats</label>
-                <label><input type="radio" name="how" value="boat"><span class="dot"></span>The skipper rowed ashore from the cove and carried the egg back to his boat</label>
-                <label><input type="radio" name="how" value="stoat"><span class="dot"></span>A stoat dragged the egg out of the nest and into the bush</label>
-              </div>
-            </fieldset>
-            <div class="stage-actions">
-              <button class="advance" type="submit" id="lockin" disabled>Lock In the Accusation</button>
-            </div>
-            <p class="whisper" id="whisper" role="status"></p>
-          </form>
-        </section>
-      </div>
+              <!-- East Ridge moving headlamp -->
+              <g class="ridge-beam">
+                <polygon points="1095,188 1215,232 1185,274" fill="url(#ridgeBeamGrad)" />
+                <circle cx="1095" cy="188" r="9" fill="#FF0000" filter="url(#glow-red)" />
+              </g>
+              <text x="1095" y="162" fill="#FF0000" font-family="Share Tech Mono, monospace" font-size="17" letter-spacing="1.4" text-anchor="middle">EAST RIDGE LAMP</text>
 
-      <!-- NVR Security Camera Archive -->
-      <aside class="nvr" id="nvr" aria-label="Security camera archive" hidden>
-        <div class="nvr-head">
-          <span>CAM 02 · VERANDA</span>
-          <span class="rec"><i></i>REC</span>
+              <!-- Cove boat steady lantern -->
+              <g class="lantern-group">
+                <circle cx="1048" cy="476" r="10" fill="#FF0000" filter="url(#glow-red)" />
+                <ellipse cx="1048" cy="508" rx="14" ry="22" fill="#FF0000" opacity="0.32" filter="url(#glow-red)" />
+              </g>
+              <text x="1048" y="452" fill="#FF0000" font-family="Share Tech Mono, monospace" font-size="17" letter-spacing="1.4" text-anchor="middle">BOAT LANTERN</text>
+            </g>
+          </svg>
         </div>
-        <div class="nvr-list" id="nvr-list">
-          <button class="nvr-clip" type="button" data-nvr-src="../../assets/video/veranda_cam_2140_possum_cam.mp4" data-nvr-time="21:40">
-            <div class="nvr-thumb">
-              <img src="../../assets/img/nvr/cam02_2140.jpg" alt="">
-              <span class="play-glyph" aria-hidden="true">▶</span>
-              <span class="osd osd-tl">CAM 02</span>
-            </div>
-            <div class="nvr-meta"><span class="t">21:40</span><span class="k">Motion Event</span></div>
-          </button>
-          <button class="nvr-clip" type="button" data-nvr-src="../../assets/video/veranda_cam_1105_take2_cam.mp4" data-nvr-time="23:05" data-nvr-date="NIGHT OF THE HARVEST">
-            <div class="nvr-thumb">
-              <img src="../../assets/img/nvr/cam02_2305.jpg" alt="">
-              <span class="play-glyph" aria-hidden="true">▶</span>
-              <span class="osd osd-tl">CAM 02</span>
-            </div>
-            <div class="nvr-meta"><span class="t">23:05</span><span class="k">Motion Event</span></div>
-          </button>
+
+        <div class="live-bar">
+          <div class="live-meta">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>South Fence Posts · Live View (Red &amp; Cyan layers active)</span>
+          </div>
+          <div class="live-toggle" role="group" aria-label="Optional layer preview without glasses">
+            <button type="button" data-live-btn="both" aria-pressed="true">Both (Glasses)</button>
+            <button type="button" data-live-btn="dog" aria-pressed="false">Dog Preview</button>
+            <button type="button" data-live-btn="cat" aria-pressed="false">Cat Preview</button>
+          </div>
         </div>
-        <div class="nvr-foot"><span>ARCHIVE</span><span>MOTION LOG</span></div>
-      </aside>
-    </div>
-  </main>
+      </section>
 
-  <!-- Full-screen NVR playback -->
-  <div class="takeover" id="takeover" hidden>
-    <video id="nvr-video" playsinline muted preload="auto"></video>
-    <span class="osd osd-tl" id="nvr-osd-cam">CAM 02 · VERANDA</span>
-    <span class="osd osd-tr"><i></i>PLAYBACK</span>
-    <span class="osd osd-bl" id="nvr-osd-time"></span>
-    <div class="takeover-ctrls">
-      <button type="button" id="nvr-replay" aria-label="Replay">↻ Replay</button>
-      <button type="button" id="nvr-close" aria-label="Close">✕ Close</button>
+      <!-- BEAT TRAIL -->
+      <nav id="beat-trail" class="beat-trail" aria-label="Case progress"></nav>
+
+      <!-- ACTIVE BEAT PANEL -->
+      <section id="beat-panel" class="beat-panel" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- FULL-SCREEN VIDEO OVERLAY (Intro, Veranda Clips, Suspect Statements, Lexi Ending, Nest Egg) -->
+  <div id="video-overlay" class="video-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="vo-title">
+    <div class="video-overlay-bar">
+      <div class="video-overlay-title">
+        <span id="vo-kicker">Video</span>
+        <strong id="vo-title">Case 1 · The Silent Night</strong>
+      </div>
+      <div class="video-overlay-controls">
+        <button id="vo-cc" class="cc-btn" type="button" aria-pressed="false" aria-label="Toggle captions">CC</button>
+        <button id="vo-close" class="btn btn-sm" type="button">Close</button>
+      </div>
+    </div>
+    <div class="video-overlay-stage">
+      <video id="overlay-video" controls playsinline preload="metadata">
+        <track id="overlay-track" kind="captions" srclang="en" label="English">
+      </video>
+    </div>
+    <div id="vo-discuss" class="video-discuss" hidden>Does the evidence agree with this statement? Talk it over.</div>
+  </div>
+
+  <!-- SUSPECT STATEMENTS MODAL -->
+  <div id="statements-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="st-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Recorded Statements</p>
+          <h3 id="st-modal-title">Hear the Four Suspects</h3>
+        </div>
+        <button id="st-modal-close" class="btn btn-sm" type="button">Close</button>
+      </div>
+      <div id="st-grid" class="suspect-grid"></div>
     </div>
   </div>
 
-  <!-- Live View: South Fence Posts -->
-  <section class="live" id="live" role="dialog" aria-modal="true" aria-labelledby="live-banner" hidden>
-    <div class="live-top">
-      <div class="live-head">
-        <p class="live-where">South Fence Posts · 11:05 PM</p>
-        <p class="live-banner" id="live-banner">Put on your glasses when looking at the live view.</p>
+  <!-- NIGHT RECORDING MODAL (for ?audio=night deep link from Box) -->
+  <div id="audio-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="au-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Exhibit 3 · Night Recording</p>
+          <h3 id="au-modal-title">Pig Barn Mozart Night Recording</h3>
+        </div>
+        <button id="au-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
-      <button class="live-close" id="live-close" type="button">← Back to Table Hub</button>
-    </div>
-    <div class="live-stage" id="live-stage">
-      <video class="is-active" data-live-view="plain" muted loop playsinline preload="none" src="../../assets/video/mitch_live_plain.mp4" aria-label="South Fence Posts, no glasses"></video>
-      <video data-live-view="dog" muted loop playsinline preload="none" src="../../assets/video/mitch_live_dog.mp4" aria-label="South Fence Posts, Team Dog view"></video>
-      <video data-live-view="cat" muted loop playsinline preload="none" src="../../assets/video/mitch_live_cat.mp4" aria-label="South Fence Posts, Team Cat view"></video>
-    </div>
-    <div class="live-toggle" role="group" aria-label="Choose a view">
-      <button type="button" data-live="plain" aria-pressed="true">No Glasses</button>
-      <button type="button" data-live="dog" aria-pressed="false">Team Dog (Red)</button>
-      <button type="button" data-live="cat" aria-pressed="false">Team Cat (Blue)</button>
-    </div>
-  </section>
-
-
-  <!-- Suspect Statements -->
-  <section class="statements" id="statements" role="dialog" aria-modal="true" aria-labelledby="statements-title" hidden>
-    <div class="statements-top">
-      <div class="statements-head">
-        <p class="statements-where">Case 1 · Recorded statements</p>
-        <h2 class="statements-title" id="statements-title">Suspect Statements</h2>
+      <p class="beat-setup" style="margin-bottom: 12px;">The pigs' barn speaker recorded the meadow overnight. Listen together for Mozart, farm sounds, and the quiet that follows.</p>
+      <div class="audio-card" style="margin: 0 0 16px;">
+        <div class="audio-row">
+          <button id="modal-audio-play" class="audio-play-btn" type="button" aria-label="Play night recording">▶</button>
+          <div class="audio-track">
+            <div class="audio-title">Meadow Night Recording (Pig Barn)</div>
+            <input id="modal-audio-seek" type="range" min="0" max="100" value="0" aria-label="Recording position">
+            <div class="audio-times"><span id="modal-audio-cur">0:00</span><span id="modal-audio-dur">0:18</span></div>
+          </div>
+        </div>
       </div>
-      <button class="statements-close" id="statements-close" type="button">← Back to Table Hub</button>
-    </div>
-    <div class="statements-body">
-      <div class="statements-player">
-        <video id="statements-video" controls playsinline preload="metadata" poster="../box/assets/suspect_martin.jpg" src="../../assets/video/suspect_martin.mp4" aria-label="Suspect statement video"></video>
-        <p class="statements-now" id="statements-now">Martin Keller · Wildlife photographer</p>
-        <p class="statements-hint">Press play to hear the statement. Pick another suspect to compare.</p>
-      </div>
-      <div class="statements-list" role="group" aria-label="Choose a suspect">
-        <button class="statements-pick" type="button" data-suspect="martin" aria-pressed="true"><img src="../box/assets/suspect_martin.jpg" alt="" width="800" height="600" loading="lazy"><span><span class="nm">Martin Keller</span><span class="rl">Wildlife photographer</span></span></button>
-        <button class="statements-pick" type="button" data-suspect="hana" aria-pressed="false"><img src="../box/assets/suspect_hana.jpg" alt="" width="800" height="600" loading="lazy"><span><span class="nm">DOC Ranger Hana</span><span class="rl">Operation Nest Egg</span></span></button>
-        <button class="statements-pick" type="button" data-suspect="callum" aria-pressed="false"><img src="../box/assets/suspect_callum.jpg" alt="" width="800" height="600" loading="lazy"><span><span class="nm">Callum</span><span class="rl">Water-taxi skipper</span></span></button>
-        <button class="statements-pick" type="button" data-suspect="sam" aria-pressed="false"><img src="../box/assets/suspect_sam.jpg" alt="" width="800" height="600" loading="lazy"><span><span class="nm">Sam the Stoat</span><span class="rl">Bush-edge prowler</span></span></button>
+      <div class="resolution-actions">
+        <a class="btn btn-primary btn-sm" href="../box/">Back to Box</a>
+        <button id="au-modal-hub" class="btn btn-sm" type="button">Go to Table Hub</button>
       </div>
     </div>
-  </section>
-
-  <!-- Case Closed -->
-  <div class="closed" id="closed" hidden>
-    <video id="reveal-video" playsinline preload="auto" src="../../assets/video/shearing_shed_lexi_music.mp4"></video>
-    <article class="epilogue" id="epilogue" hidden>
-      <p class="eyebrow">Case 1 · The Silent Night</p>
-      <h2>Case Closed</h2>
-      <p>Before dawn, the teams open the Shearing Shed. Lexi, the small Shih Tzu from Mr. Guinness's dog troupe, is curled up safe beside Martin's warm wool-lined camera case, keeping the stolen kiwi egg warm on the shed floor beside the wool bales. The egg goes back to the grove, still safe.</p>
-      <p>At 5:30 AM, DOC Ranger Hana meets the water-taxi at the jetty and stops Martin Keller before he leaves. Ranger Hana was on the east ridge, Callum never left his boat in the cove, and Sam and the stoats were never in the compound.</p>
-      <p>And <em>The Silent Night</em>? The biggest clue all night was the bark Mr. Guinness <em>didn't</em> give. He barked at a possum at 9:40 PM, but at 11:05 PM he wagged his tail and stayed quiet, because the walker was Martin, the friend who had fed him smoked beef strips that afternoon.</p>
-      <p class="tail">Mr. Guinness thumps his tail once, as if to say the veranda is his again.</p>
-      <button class="again" type="button" id="reveal-again">↻ Watch again</button>
-    </article>
   </div>
 
-  <audio id="night" loop preload="auto" src="../../assets/audio/case1_silent_night_master.mp3"></audio>
+  <!-- EXHIBIT 7 NEST EGG PLATE MODAL (fallback) -->
+  <div id="nestegg-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="ne-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Exhibit 7 · DOC Operation Nest Egg</p>
+          <h3 id="ne-modal-title">Kiwi Egg Scale Comparison</h3>
+        </div>
+        <button id="ne-modal-close" class="btn btn-sm" type="button">Close</button>
+      </div>
+      <p class="beat-setup">A kiwi egg is nearly the size of an emperor penguin's egg (~125 mm, ~440 g) — 65% yolk so chicks hatch feathered and independent. The father incubates it for ~80 days at 35.5°C.</p>
+      <div class="plate-imgs">
+        <img src="../box/assets/exhibit7_nest_egg_start.jpg" alt="Close comparison of hen, kiwi, and emperor penguin eggs">
+        <img src="../box/assets/exhibit7_nest_egg_end.jpg" alt="Full scale lineup of hen, emperor penguin, emu, kiwi, and Sam the stoat">
+      </div>
+      <div class="resolution-actions">
+        <a class="btn btn-primary btn-sm" href="../box/">Back to Box</a>
+        <button id="ne-modal-hub" class="btn btn-sm" type="button">Go to Table Hub</button>
+      </div>
+    </div>
+  </div>
 
-  <div class="corner corner-tr" id="corner-tr" hidden>
-    <button type="button" id="fs-toggle" aria-label="Toggle fullscreen">⛶</button>
-  </div>
-  <div class="corner corner-bl" id="corner-bl" hidden>
-    <button type="button" id="reset">Reset</button>
-  </div>
+  <!-- AUDIO ELEMENTS -->
+  <audio id="ambient-night" loop preload="auto" src="../../assets/audio/case1_silent_night_master.mp3"></audio>
+  <audio id="night-recording" preload="metadata" src="../../assets/audio/exhibit-5-placeholder.mp3"></audio>
 
   <script>
   (function () {
     "use strict";
-    var KEY = "ww-table-hub-case1";
-    var NIGHT_VOL = 0.85;
-    var $ = function (s, r) { return (r || document).querySelector(s); };
-    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-    var splash = $("#splash"), hub = $("#hub"), night = $("#night");
-    var trail = $("#trail"), nvr = $("#nvr");
-    var takeover = $("#takeover"), nvrVideo = $("#nvr-video");
-    var closed = $("#closed"), revealVideo = $("#reveal-video"), epilogue = $("#epilogue");
-    var cornerTR = $("#corner-tr"), cornerBL = $("#corner-bl");
+    var STORAGE_KEY = "ww-table-hub-case1";
+    var CC_SESSION_KEY = "ww-table-cc-on";
 
-    var state = load();
-    var fadeTimer = null;
+    var SUSPECTS = {
+      martin: {
+        id: "martin",
+        name: "Martin Keller",
+        role: "Wildlife photographer",
+        poster: "../box/assets/suspect_martin.jpg",
+        src: "../../assets/video/suspect_martin.mp4",
+        vtt: "../../assets/video/captions/suspect_martin.vtt"
+      },
+      hana: {
+        id: "hana",
+        name: "DOC Ranger Hana",
+        role: "Operation Nest Egg",
+        poster: "../box/assets/suspect_hana.jpg",
+        src: "../../assets/video/suspect_hana.mp4",
+        vtt: "../../assets/video/captions/suspect_hana.vtt"
+      },
+      callum: {
+        id: "callum",
+        name: "Callum",
+        role: "Water-taxi skipper",
+        poster: "../box/assets/suspect_callum.jpg",
+        src: "../../assets/video/suspect_callum.mp4",
+        vtt: "../../assets/video/captions/suspect_callum.vtt"
+      },
+      sam: {
+        id: "sam",
+        name: "Sam the Stoat",
+        role: "Bush-edge prowler",
+        poster: "../box/assets/suspect_sam.jpg",
+        src: "../../assets/video/suspect_sam.mp4",
+        vtt: "../../assets/video/captions/suspect_sam.vtt"
+      }
+    };
 
-    function load() {
+    var MEDIA = {
+      intro: {
+        kicker: "Opening Briefing",
+        title: "Case 1 · The Silent Night",
+        src: "../../assets/video/case1_intro_final.mp4",
+        vtt: "../../assets/video/captions/case1_intro_final.vtt",
+        poster: "../../assets/img/emblem-640.jpg?v=leader",
+        isStatement: false
+      },
+      cam940: {
+        kicker: "Veranda Camera · 9:40 PM",
+        title: "Possum on the veranda rail",
+        src: "../../assets/video/veranda_cam_2140_possum_cam.mp4",
+        vtt: "../../assets/video/captions/veranda_cam_2140_possum_cam.vtt",
+        poster: "../../assets/img/nvr/cam02_2140.jpg",
+        isStatement: false
+      },
+      cam1105: {
+        kicker: "Veranda Camera · 11:05 PM",
+        title: "Quiet veranda",
+        src: "../../assets/video/veranda_cam_1105_take2_cam.mp4",
+        vtt: "../../assets/video/captions/veranda_cam_1105_take2_cam.vtt",
+        poster: "../../assets/img/nvr/cam02_2305.jpg",
+        isStatement: false
+      },
+      ending: {
+        kicker: "Shearing Shed · Before Dawn",
+        title: "Lexi and the Kiwi Egg",
+        src: "../../assets/video/shearing_shed_lexi_music.mp4",
+        vtt: "../../assets/video/captions/shearing_shed_lexi_music.vtt",
+        poster: "../../assets/img/emblem-640.jpg?v=leader",
+        isStatement: false
+      }
+    };
+
+    var BEATS = {
+      1: {
+        eyebrow: "Beat 1 of 4",
+        shortLabel: "1",
+        title: "The Quiet Veranda",
+        setup: "Watch the 9:40 PM and 11:05 PM veranda camera clips, then check Exhibit 2 and Exhibit 3.",
+        question: "Why did Mr. Guinness stay completely silent at 11:05 PM?",
+        options: [
+          { key: "A", text: "He was fast asleep and did not hear the footsteps pass." },
+          { key: "B", text: "The walker was frightened of him and tiptoed quietly by." },
+          { key: "C", text: "He knew the walker as the friend who fed him that day." },
+          { key: "D", text: "He was used to farm people walking past him at night." }
+        ],
+        answer: "C",
+        hint1: "Team Cat, ask Team Dog what Mr. Guinness does when a stranger walks by.",
+        hint2: "Team Dog knows his rule about feeding. Team Cat saw who fed him at 4:00 PM.",
+        resolution: "Mr. Guinness barked loudly at a possum on the veranda rail at 9:40 PM. At 11:05 PM he gave 0 barks, 1 quiet sigh, and never stood up. He only stays quiet for a hand that has fed him, and at 4:00 PM the visitor with the round camera case fed him on the veranda. Martin Keller's statement is now unlocked below.",
+        media: [
+          { id: "cam940", kicker: "9:40 PM Clip", title: "Possum on veranda rail", thumb: "../../assets/img/nvr/cam02_2140.jpg" },
+          { id: "cam1105", kicker: "11:05 PM Clip", title: "Quiet veranda", thumb: "../../assets/img/nvr/cam02_2305.jpg" }
+        ],
+        nextLabel: "Next: Beat 2"
+      },
+      2: {
+        eyebrow: "Beat 2 of 4",
+        shortLabel: "2",
+        title: "The Ridge and the Cove",
+        setup: "Hear DOC Ranger Hana and Callum, then check Exhibit 1, Exhibit 5, and Live View above.",
+        question: "Which visitors were far from the grove at 11:05 PM?",
+        options: [
+          { key: "A", text: "Hana on the East Ridge, Callum on his boat" },
+          { key: "B", text: "Hana at the Hollow Tōtara, Callum on his boat" },
+          { key: "C", text: "Hana on the East Ridge, Callum at the Shearing Shed" },
+          { key: "D", text: "Hana at the Farmer's House, Callum at the jetty" }
+        ],
+        answer: "A",
+        hint1: "Team Dog, ask Team Cat what the lights on the ridge and the boat were doing.",
+        hint2: "Match each lamp to its owner, then check Team Dog's scents to see if anyone left.",
+        resolution: "A white headlamp moved on the East Ridge from 10:30 to 11:30 PM, and Hana's glove-and-bait scent went up that track. An amber lantern stayed on the boat, and Callum's diesel-and-kelp scent stayed on the jetty and dinghy, with the rope dry and coiled. Neither was near the grove.",
+        media: [
+          { suspect: "hana", kicker: "Statement", title: "DOC Ranger Hana", thumb: "../box/assets/suspect_hana.jpg" },
+          { suspect: "callum", kicker: "Statement", title: "Callum", thumb: "../box/assets/suspect_callum.jpg" },
+          { suspect: "martin", kicker: "Statement", title: "Martin Keller", thumb: "../box/assets/suspect_martin.jpg" }
+        ],
+        nextLabel: "Next: Beat 3"
+      },
+      3: {
+        eyebrow: "Beat 3 of 4",
+        shortLabel: "3",
+        title: "The Nest",
+        setup: "Look at Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Field Sheet), then hear Sam the Stoat.",
+        question: "What stood beside the nest, and what did it smell of?",
+        options: [
+          { key: "A", text: "A square crate smelling of clean gloves and trap bait" },
+          { key: "B", text: "A long cooler smelling of diesel fuel and salt kelp" },
+          { key: "C", text: "A round case smelling of smoked beef and wool oil" },
+          { key: "D", text: "A round case smelling of diesel fuel and salt kelp" }
+        ],
+        answer: "C",
+        hint1: "Team Dog, ask Team Cat what shape was pressed into the mud.",
+        hint2: "Use the field sheet: Team Cat matches the shape, Team Dog matches the smell.",
+        resolution: "The mud beside the roots holds a smooth curved press, the print of a round case. It smells of smoked beef and warm sheep-wool oil. The moss is whole, there is no shell and no yolk, and Sam said a stoat would not leave only a missing egg.",
+        media: [
+          { suspect: "sam", kicker: "Statement", title: "Sam the Stoat", thumb: "../box/assets/suspect_sam.jpg" }
+        ],
+        nextLabel: "Next: Beat 4"
+      },
+      4: {
+        eyebrow: "Beat 4 of 4",
+        shortLabel: "4",
+        title: "Find Lexi",
+        setup: "Listen to the Pig Barn night recording, then compare Exhibit 1, Exhibit 5, and Live View above.",
+        question: "Where are Lexi and the egg?",
+        options: [
+          { key: "A", text: "In the Shearing Shed, beside the wool bales" },
+          { key: "B", text: "In the Food Barn, up among the rafters" },
+          { key: "C", text: "In the Pig Barn, under the warm heat lamps" },
+          { key: "D", text: "In the Farmer's House, inside the guest room" }
+        ],
+        answer: "A",
+        hint1: "Team Cat, ask Team Dog where Lexi's paw trail goes after the West Gate.",
+        hint2: "Team Dog has two buildings. Team Cat has two warm buildings. Which one is on both lists?",
+        resolution: "Lexi's small paw trail forks at the West Gate and follows the smoked beef and warm sheep-wool oil scent to the Shearing Shed door. The shed glows warm even though its power switch went off at 10:50 PM. The Pig Barn is warm too, from the pigs' heat lamps, with Mozart playing.",
+        hasNightAudio: true,
+        nextLabel: "Next: Finale"
+      },
+      5: {
+        eyebrow: "Finale",
+        shortLabel: "Finale",
+        title: "Why the Egg Is Safe",
+        setup: "Before you open the Shearing Shed door, compare Exhibit 7 and Martin's gear.",
+        question: "Why is the egg still alive?",
+        options: [
+          { key: "A", text: "The shed heater ran all night and warmed the floor" },
+          { key: "B", text: "The thick wool lining alone kept the egg warm" },
+          { key: "C", text: "A battery warmer and wool lining kept the case warm" },
+          { key: "D", text: "Lexi carried the egg back to the warm nest herself" }
+        ],
+        answer: "C",
+        hint1: "Team Cat, ask Team Dog what the camera case is lined with.",
+        hint2: "Team Dog smells warm wool. Team Cat saw a battery warmer in the lid. The shed power was off.",
+        resolution: "The round camera case is lined with warm wool and has a battery lens warmer in the lid. That kept the egg warm after the shed power switch went off at 10:50 PM. Martin is booked on the 5:30 AM boat.",
+        nextLabel: "Open the Shearing Shed"
+      }
+    };
+
+    var STEP_LABELS = [
+      { step: 0, label: "Briefing" },
+      { step: 1, label: "1" },
+      { step: 2, label: "2" },
+      { step: 3, label: "3" },
+      { step: 4, label: "4" },
+      { step: 5, label: "Finale" }
+    ];
+
+    function freshState() {
+      return {
+        version: 2,
+        started: false,
+        step: 0,        // 0=Briefing, 1..4=Beats 1..4, 5=Finale, 6=Case Closed
+        maxStep: 0,
+        beats: {
+          1: { solved: false, wrong: [], paw: false },
+          2: { solved: false, wrong: [], paw: false },
+          3: { solved: false, wrong: [], paw: false },
+          4: { solved: false, wrong: [], paw: false },
+          5: { solved: false, wrong: [], paw: false }
+        }
+      };
+    }
+
+    function loadState() {
       try {
-        var s = JSON.parse(localStorage.getItem(KEY) || "null");
-        if (s && s.unlocked >= 1 && s.unlocked <= 3) return { unlocked: s.unlocked, view: Math.min(s.view || s.unlocked, s.unlocked), closed: !!s.closed };
-      } catch (e) {}
-      return { unlocked: 1, view: 1, closed: false };
-    }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-
-    /* ---------- Fullscreen ---------- */
-    function goFullscreen() {
-      var el = document.documentElement;
-      try {
-        if (document.fullscreenElement || document.webkitFullscreenElement) return;
-        var p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: "hide" }) : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) {}
-    }
-    function toggleFullscreen() {
-      try {
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        } else { goFullscreen(); }
-      } catch (e) {}
-    }
-
-    /* ---------- Soundscape ---------- */
-    function startNight() {
-      night.loop = true;
-      night.volume = NIGHT_VOL;
-      var p = night.play();
-      if (p && p.catch) p.catch(function () {});
-    }
-    function fadeNight(to, ms, done) {
-      clearInterval(fadeTimer);
-      var from = night.volume, t0 = performance.now();
-      fadeTimer = setInterval(function () {
-        var k = Math.min(1, (performance.now() - t0) / ms);
-        night.volume = Math.max(0, Math.min(1, from + (to - from) * k));
-        if (k >= 1) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
-      }, 30);
-    }
-
-    /* ---------- Stages ---------- */
-    var ROMAN = { 1: "I", 2: "II", 3: "III" };
-    function render() {
-      $$(".stage").forEach(function (s) { s.hidden = Number(s.getAttribute("data-stage")) !== state.view; });
-      nvr.hidden = state.unlocked < 2;
-      trail.innerHTML = "";
-      for (var i = 1; i <= state.unlocked; i++) {
-        (function (i) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.textContent = ROMAN[i];
-          b.setAttribute("aria-label", "Stage " + ROMAN[i]);
-          b.setAttribute("aria-current", i === state.view ? "true" : "false");
-          b.addEventListener("click", function () { state.view = i; save(); render(); });
-          trail.appendChild(b);
-        })(i);
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (!parsed || parsed.version !== 2 || !parsed.beats) return null;
+        return parsed;
+      } catch (e) {
+        return null;
       }
     }
-    $$("[data-complete]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var n = Number(b.getAttribute("data-complete"));
-        state.unlocked = Math.max(state.unlocked, Math.min(3, n + 1));
-        state.view = Math.min(3, n + 1);
-        save(); render();
-      });
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function clearState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function countPaws(s) {
+      var n = 0;
+      for (var i = 1; i <= 5; i++) {
+        if (s.beats[i] && s.beats[i].paw) n++;
+      }
+      return n;
+    }
+
+    function stepName(step) {
+      if (step === 0) return "Briefing";
+      if (step >= 1 && step <= 4) return "Beat " + step;
+      if (step === 5) return "Finale";
+      return "Case Closed";
+    }
+
+    function pawDotsHtml(paws) {
+      var out = "";
+      for (var i = 0; i < 5; i++) {
+        out += i < paws
+          ? '<span class="paw-dot">●</span>'
+          : '<span class="paw-dot off">○</span>';
+      }
+      return out;
+    }
+
+    function pawDotsText(paws) {
+      var arr = [];
+      for (var i = 0; i < 5; i++) arr.push(i < paws ? "●" : "○");
+      return arr.join(" ");
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      var m = Math.floor(sec / 60);
+      var s = Math.floor(sec % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    var state = loadState() || freshState();
+    var soundEnabled = true;
+    var ccEnabled = false;
+    try {
+      ccEnabled = sessionStorage.getItem(CC_SESSION_KEY) === "1";
+    } catch (e) {}
+
+    // DOM refs
+    var startScreen = document.getElementById("start-screen");
+    var savedBanner = document.getElementById("saved-banner");
+    var btnResume = document.getElementById("btn-resume");
+    var btnNewGame = document.getElementById("btn-new-game");
+    var confirmBox = document.getElementById("confirm-new-game");
+    var btnConfirmReset = document.getElementById("btn-confirm-reset");
+    var btnCancelReset = document.getElementById("btn-cancel-reset");
+
+    var hub = document.getElementById("hub");
+    var pawCounter = document.getElementById("paw-counter");
+    var btnOpenStatements = document.getElementById("btn-open-statements");
+    var btnReplayIntro = document.getElementById("btn-replay-intro");
+    var btnToggleSound = document.getElementById("btn-toggle-sound");
+    var btnOpenMenu = document.getElementById("btn-open-menu");
+
+    var liveStage = document.getElementById("live-stage");
+    var liveVideo = document.getElementById("live-video");
+    var liveBtns = document.querySelectorAll("[data-live-btn]");
+
+    var beatTrail = document.getElementById("beat-trail");
+    var beatPanel = document.getElementById("beat-panel");
+
+    var videoOverlay = document.getElementById("video-overlay");
+    var voKicker = document.getElementById("vo-kicker");
+    var voTitle = document.getElementById("vo-title");
+    var voCc = document.getElementById("vo-cc");
+    var voClose = document.getElementById("vo-close");
+    var overlayVideo = document.getElementById("overlay-video");
+    var overlayTrack = document.getElementById("overlay-track");
+    var voDiscuss = document.getElementById("vo-discuss");
+
+    var statementsModal = document.getElementById("statements-modal");
+    var stModalClose = document.getElementById("st-modal-close");
+    var stGrid = document.getElementById("st-grid");
+
+    var audioModal = document.getElementById("audio-modal");
+    var auModalClose = document.getElementById("au-modal-close");
+    var auModalHub = document.getElementById("au-modal-hub");
+    var modalAudioPlay = document.getElementById("modal-audio-play");
+    var modalAudioSeek = document.getElementById("modal-audio-seek");
+    var modalAudioCur = document.getElementById("modal-audio-cur");
+    var modalAudioDur = document.getElementById("modal-audio-dur");
+
+    var nestEggModal = document.getElementById("nestegg-modal");
+    var neModalClose = document.getElementById("ne-modal-close");
+    var neModalHub = document.getElementById("ne-modal-hub");
+
+    var ambientAudio = document.getElementById("ambient-night");
+    var nightRec = document.getElementById("night-recording");
+
+    var activeOverlayCallback = null;
+    var activeReturnFocus = null;
+    var ambientWasPlaying = false;
+
+    // ---------- Ambient Night Audio ----------
+    function startAmbient() {
+      if (!soundEnabled || state.step === 6) return;
+      ambientAudio.volume = 0.55;
+      var p = ambientAudio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    function pauseAmbient() {
+      ambientAudio.pause();
+    }
+
+    btnToggleSound.addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      btnToggleSound.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+      btnToggleSound.textContent = soundEnabled ? "Sound On" : "Sound Off";
+      if (soundEnabled) startAmbient();
+      else pauseAmbient();
     });
 
-    /* ---------- Accusation ---------- */
-    var form = $("#accuse"), lockin = $("#lockin"), whisper = $("#whisper");
-    var answers = { who: "martin", how: "silent" };
-    function accuseReady() {
-      return Object.keys(answers).every(function (k) { return form.querySelector('input[name="' + k + '"]:checked'); });
-    }
-    form.addEventListener("change", function () { lockin.disabled = !accuseReady(); whisper.textContent = ""; });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!accuseReady()) return;
-      var ok = Object.keys(answers).every(function (k) {
-        return form.querySelector('input[name="' + k + '"]:checked').value === answers[k];
-      });
-      if (!ok) { whisper.textContent = "The night does not agree. Look once more."; return; }
-      state.closed = true; save();
-      openClosed(true);
-    });
-
-    /* ---------- NVR full-screen playback ---------- */
-    var idleTimer = null;
-    function wakeOverlay() {
-      takeover.classList.remove("is-idle");
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(function () { takeover.classList.add("is-idle"); }, 2600);
-    }
-    function bindClips() {
-      $$(".nvr-clip").forEach(function (c) {
-        if (c._bound) return; c._bound = true;
-        c.addEventListener("click", function () { openNvr(c); });
-      });
-    }
-    function openNvr(c) {
-      nvrVideo.src = c.getAttribute("data-nvr-src");
-      nvrVideo.muted = true;
-      $("#nvr-osd-time").textContent = c.getAttribute("data-nvr-time") + " · MOTION EVENT";
-      takeover.hidden = false;
-      requestAnimationFrame(function () { takeover.classList.add("is-on"); });
-      nvrVideo.currentTime = 0;
-      var p = nvrVideo.play(); if (p && p.catch) p.catch(function () {});
-      wakeOverlay();
-    }
-    function closeNvr() {
-      nvrVideo.pause();
-      takeover.classList.remove("is-on");
-      setTimeout(function () { takeover.hidden = true; nvrVideo.removeAttribute("src"); nvrVideo.load(); }, 600);
-      if (night.paused) startNight();
-    }
-    $("#nvr-close").addEventListener("click", closeNvr);
-    $("#nvr-replay").addEventListener("click", function () { nvrVideo.currentTime = 0; nvrVideo.play().catch(function () {}); wakeOverlay(); });
-    takeover.addEventListener("pointerdown", wakeOverlay);
-    takeover.addEventListener("pointermove", wakeOverlay);
-    nvrVideo.addEventListener("ended", function () { takeover.classList.remove("is-idle"); clearTimeout(idleTimer); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !takeover.hidden) closeNvr(); });
-
-    /* ---------- Case Closed ---------- */
-    function showEpilogue() {
-      revealVideo.pause();
-      closed.classList.add("video-done");
-      epilogue.hidden = false;
-    }
-    function playReveal() {
-      epilogue.hidden = true;
-      closed.classList.remove("video-done");
-      revealVideo.currentTime = 0;
-      var p = revealVideo.play();
-      if (p && p.catch) p.catch(function () { showEpilogue(); });
-    }
-    function openClosed(withVideo) {
-      closed.hidden = false;
-      requestAnimationFrame(function () { closed.classList.add("is-on"); });
-      cornerTR.hidden = false;
-      if (withVideo) {
-        fadeNight(0, 1200, function () { night.pause(); });
-        playReveal();
+    // ---------- Start Screen ----------
+    function renderStartScreen() {
+      var saved = loadState();
+      confirmBox.hidden = true;
+      if (saved && saved.started) {
+        var paws = countPaws(saved);
+        savedBanner.textContent = "Saved game: " + stepName(saved.maxStep) + " · " + paws + (paws === 1 ? " paw" : " paws");
+        savedBanner.hidden = false;
+        btnResume.hidden = false;
+        btnNewGame.classList.remove("btn-primary");
       } else {
-        night.pause();
-        showEpilogue();
+        savedBanner.hidden = true;
+        btnResume.hidden = true;
+        btnNewGame.classList.add("btn-primary");
       }
     }
-    revealVideo.addEventListener("ended", showEpilogue);
-    $("#reveal-again").addEventListener("click", playReveal);
 
-    /* ---------- Opening video ---------- */
-    var opening = $("#opening"), openingVideo = $("#opening-video");
-    var openingReplay = $("#opening-replay"), openingContinue = $("#opening-continue");
-    var openingFromHub = false;
-
-    function playOpening(fromHub) {
-      openingFromHub = !!fromHub;
-      if (fromHub) night.pause();
-      opening.hidden = false;
-      cornerBL.hidden = true;
-      openingReplay.hidden = true;
-      openingContinue.textContent = fromHub ? "Back to the Investigation →" : "Continue to Investigation →";
-      openingVideo.muted = false;
-      openingVideo.volume = 1;
-      openingVideo.currentTime = 0;
-      var p = openingVideo.play();
-      if (p && p.catch) p.catch(function () {});
-      openingContinue.focus({ preventScroll: true });
+    function showStartScreen() {
+      pauseAmbient();
+      nightRec.pause();
+      hub.hidden = true;
+      startScreen.hidden = false;
+      renderStartScreen();
     }
-    function leaveOpening() {
-      openingVideo.pause();
-      opening.hidden = true;
-      cornerBL.hidden = false;
-      if (openingFromHub) {
-        if (!state.closed && night.paused) startNight();
-        return;
-      }
-      enterHub();
-    }
-    openingVideo.addEventListener("ended", function () {
-      openingReplay.hidden = false;
-    });
-    openingReplay.addEventListener("click", function () {
-      openingReplay.hidden = true;
-      openingVideo.currentTime = 0;
-      openingVideo.play().catch(function () {});
-    });
-    openingContinue.addEventListener("click", leaveOpening);
-    $("#replay-briefing").addEventListener("click", function () { playOpening(true); });
 
     function enterHub() {
-      if (state.closed) {
-        hub.hidden = false;
-        render();
-        openClosed(false);
-        return;
-      }
-      startNight();
+      startScreen.hidden = true;
       hub.hidden = false;
-      render();
-      requestAnimationFrame(function () { hub.classList.add("is-visible"); });
+      var p = liveVideo.play();
+      if (p && p.catch) p.catch(function () {});
+      renderHub();
+      startAmbient();
     }
 
-    /* ---------- Live View: South Fence Posts ---------- */
-    var live = $("#live"), liveOpen = $("#live-open"), liveClose = $("#live-close");
-    var liveVideos = $$("#live-stage video"), liveButtons = $$(".live-toggle button");
-    var liveCurrent = "plain", liveSyncTimer = null, liveLoaded = false;
-
-    function liveVideo(name) {
-      for (var i = 0; i < liveVideos.length; i++) {
-        if (liveVideos[i].getAttribute("data-live-view") === name) return liveVideos[i];
-      }
-      return liveVideos[0];
-    }
-    function liveDuration(v) { return (v.duration && isFinite(v.duration)) ? v.duration : 7.041667; }
-    function livePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    /* Keep the hidden views locked to the visible one so a switch never jumps. */
-    function liveDiff(a, b, dur) {
-      var d = a - b;
-      if (d > dur / 2) d -= dur;
-      if (d < -dur / 2) d += dur;
-      return d;
-    }
-    function liveSync() {
-      if (live.hidden) return;
-      var lead = liveVideo(liveCurrent);
-      if (lead.readyState < 2) return;
-      var dur = liveDuration(lead);
-      liveVideos.forEach(function (v) {
-        if (v === lead) { v.playbackRate = 1; return; }
-        if (!lead.paused && v.paused) livePlay(v);
-        if (lead.paused && !v.paused) v.pause();
-        if (v.readyState < 2) return;
-        var d = liveDiff(v.currentTime, lead.currentTime, dur);
-        if (Math.abs(d) > 0.5) {
-          /* far off (for example after the tab was in the background): jump once */
-          try { v.currentTime = lead.currentTime; } catch (e) {}
-          v.playbackRate = 1;
-        } else if (Math.abs(d) > 0.025) {
-          /* gently slow down or speed up to catch the visible view */
-          v.playbackRate = d > 0 ? 0.92 : 1.08;
-        } else {
-          v.playbackRate = 1;
+    function beginFreshGame() {
+      clearState();
+      state = freshState();
+      state.started = true;
+      saveState();
+      enterHub();
+      openVideoOverlay(MEDIA.intro, {
+        closeLabel: "Skip Intro",
+        onClose: function () {
+          startAmbient();
         }
       });
     }
-    function liveSelect(name) {
-      var from = liveVideo(liveCurrent), to = liveVideo(name);
-      to.playbackRate = 1;
-      if (to !== from && from.readyState >= 2 && to.readyState >= 2) {
-        var d = liveDiff(to.currentTime, from.currentTime, liveDuration(from));
-        /* followers already track the visible view; only correct a real gap */
-        if (Math.abs(d) > 0.15) { try { to.currentTime = from.currentTime % liveDuration(from); } catch (e) {} }
+
+    btnResume.addEventListener("click", function () {
+      var saved = loadState();
+      if (saved) state = saved;
+      state.started = true;
+      saveState();
+      enterHub();
+    });
+
+    btnNewGame.addEventListener("click", function () {
+      var saved = loadState();
+      if (saved && saved.started) {
+        confirmBox.hidden = false;
+        btnConfirmReset.focus({ preventScroll: true });
+      } else {
+        beginFreshGame();
       }
-      if (from.paused) { to.pause(); } else { livePlay(to); }
-      liveVideos.forEach(function (v) { v.classList.toggle("is-active", v === to); });
-      liveButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-live") === name ? "true" : "false"); });
-      liveCurrent = name;
-    }
-    function openLive() {
-      if (!liveLoaded) { liveVideos.forEach(function (v) { v.preload = "auto"; v.load(); }); liveLoaded = true; }
-      live.hidden = false;
-      liveSelect("plain");
-      liveVideos.forEach(function (v) { v.playbackRate = 1; try { v.currentTime = 0; } catch (e) {} livePlay(v); });
-      requestAnimationFrame(function () { live.classList.add("is-on"); });
-      clearInterval(liveSyncTimer);
-      liveSyncTimer = setInterval(liveSync, 200);
-      if (night.paused && !state.closed) startNight();
-      liveClose.focus({ preventScroll: true });
-    }
-    function closeLive() {
-      clearInterval(liveSyncTimer); liveSyncTimer = null;
-      liveVideos.forEach(function (v) { v.pause(); });
-      live.classList.remove("is-on");
-      setTimeout(function () { live.hidden = true; }, 500);
-      if (night.paused && !state.closed) startNight();
-      liveOpen.focus({ preventScroll: true });
-    }
-    liveOpen.addEventListener("click", openLive);
-    liveClose.addEventListener("click", closeLive);
-    liveButtons.forEach(function (b) {
-      b.addEventListener("click", function () { liveSelect(b.getAttribute("data-live")); });
     });
-    live.addEventListener("click", function (e) { if (e.target === live) closeLive(); });
+
+    btnConfirmReset.addEventListener("click", function () {
+      confirmBox.hidden = true;
+      beginFreshGame();
+    });
+
+    btnCancelReset.addEventListener("click", function () {
+      confirmBox.hidden = true;
+      btnResume.focus({ preventScroll: true });
+    });
+
+    btnOpenMenu.addEventListener("click", showStartScreen);
+
+    // ---------- Live View Preview Toggle ----------
+    liveBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-live-btn");
+        liveStage.setAttribute("data-live-mode", mode);
+        liveBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+      });
+    });
+
+    // ---------- Full-Screen Video Overlay + Standard CC ----------
+    function applyCcState() {
+      voCc.setAttribute("aria-pressed", ccEnabled ? "true" : "false");
+      var tracks = overlayVideo.textTracks;
+      if (tracks && tracks.length > 0) {
+        for (var i = 0; i < tracks.length; i++) {
+          tracks[i].mode = ccEnabled ? "showing" : "hidden";
+        }
+      }
+    }
+
+    voCc.addEventListener("click", function () {
+      ccEnabled = !ccEnabled;
+      try {
+        sessionStorage.setItem(CC_SESSION_KEY, ccEnabled ? "1" : "0");
+      } catch (e) {}
+      applyCcState();
+    });
+
+    function openVideoOverlay(item, opts) {
+      opts = opts || {};
+      activeReturnFocus = document.activeElement;
+      activeOverlayCallback = opts.onClose || null;
+      ambientWasPlaying = !ambientAudio.paused;
+      pauseAmbient();
+      nightRec.pause();
+
+      voKicker.textContent = item.kicker || "Video";
+      voTitle.textContent = item.title || "";
+      voClose.textContent = opts.closeLabel || "Close";
+      voDiscuss.hidden = !item.isStatement;
+
+      overlayVideo.pause();
+      overlayVideo.removeAttribute("src");
+      overlayVideo.poster = item.poster || "";
+      overlayTrack.src = item.vtt || "";
+      overlayVideo.src = item.src;
+      overlayVideo.load();
+
+      videoOverlay.style.pointerEvents = "auto";
+      videoOverlay.hidden = false;
+
+      // Ensure CC starts OFF unless user toggled it on this session
+      applyCcState();
+      overlayVideo.addEventListener("loadedmetadata", applyCcState, { once: true });
+
+      var p = overlayVideo.play();
+      if (p && p.catch) p.catch(function () {});
+      voClose.focus({ preventScroll: true });
+    }
+
+    function closeVideoOverlay() {
+      if (videoOverlay.hidden) return;
+      overlayVideo.pause();
+      // Immediate pointer-events: none + hidden prevents dropped clicks (Item 8)
+      videoOverlay.style.pointerEvents = "none";
+      videoOverlay.hidden = true;
+
+      var cb = activeOverlayCallback;
+      activeOverlayCallback = null;
+      if (cb) cb();
+      else if (ambientWasPlaying && soundEnabled && state.step !== 6) startAmbient();
+
+      if (activeReturnFocus && activeReturnFocus.focus && document.body.contains(activeReturnFocus)) {
+        activeReturnFocus.focus({ preventScroll: true });
+      }
+    }
+
+    voClose.addEventListener("click", closeVideoOverlay);
+    overlayVideo.addEventListener("ended", function () {
+      if (voClose.textContent === "Skip Intro") {
+        closeVideoOverlay();
+      }
+    });
+
+    btnReplayIntro.addEventListener("click", function () {
+      openVideoOverlay(MEDIA.intro, { closeLabel: "Close" });
+    });
+
+    // ---------- Suspect Statements Modal ----------
+    function renderStatementsGrid() {
+      var beat1Solved = !!(state.beats[1] && state.beats[1].solved);
+      var order = ["martin", "hana", "callum", "sam"];
+      stGrid.innerHTML = order.map(function (id) {
+        var s = SUSPECTS[id];
+        var locked = (id === "martin" && !beat1Solved);
+        return (
+          '<button class="suspect-btn" type="button" data-open-suspect="' + id + '"' + (locked ? " disabled" : "") + '>' +
+            '<img src="' + s.poster + '" alt="" width="64" height="48">' +
+            '<span><strong>' + s.name + '</strong>' +
+            '<span>' + (locked ? "Unlocks after Beat 1" : s.role) + '</span></span>' +
+          '</button>'
+        );
+      }).join("");
+
+      stGrid.querySelectorAll("[data-open-suspect]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-open-suspect");
+          closeStatementsModal();
+          openSuspectVideo(id);
+        });
+      });
+    }
+
+    function openSuspectVideo(id) {
+      var s = SUSPECTS[id];
+      if (!s) return;
+      openVideoOverlay({
+        kicker: "Suspect Statement · " + s.role,
+        title: s.name,
+        src: s.src,
+        vtt: s.vtt,
+        poster: s.poster,
+        isStatement: true
+      });
+    }
+
+    function openStatementsModal() {
+      renderStatementsGrid();
+      statementsModal.style.pointerEvents = "auto";
+      statementsModal.hidden = false;
+      stModalClose.focus({ preventScroll: true });
+    }
+
+    function closeStatementsModal() {
+      statementsModal.style.pointerEvents = "none";
+      statementsModal.hidden = true;
+    }
+
+    btnOpenStatements.addEventListener("click", openStatementsModal);
+    stModalClose.addEventListener("click", closeStatementsModal);
+    statementsModal.addEventListener("click", function (e) {
+      if (e.target === statementsModal) closeStatementsModal();
+    });
+
+    // ---------- Night Recording Audio Player (shared by Beat 4 + ?audio=night modal) ----------
+    function syncAudioUI() {
+      var cur = nightRec.currentTime || 0;
+      var dur = nightRec.duration || 18;
+      var pct = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
+      var playing = !nightRec.paused;
+
+      modalAudioPlay.textContent = playing ? "❚❚" : "▶";
+      modalAudioSeek.value = String(pct);
+      modalAudioCur.textContent = fmtTime(cur);
+      modalAudioDur.textContent = fmtTime(dur);
+
+      var b4Play = document.getElementById("b4-audio-play");
+      var b4Seek = document.getElementById("b4-audio-seek");
+      var b4Cur = document.getElementById("b4-audio-cur");
+      var b4Dur = document.getElementById("b4-audio-dur");
+      if (b4Play) {
+        b4Play.textContent = playing ? "❚❚" : "▶";
+        b4Seek.value = String(pct);
+        b4Cur.textContent = fmtTime(cur);
+        b4Dur.textContent = fmtTime(dur);
+      }
+    }
+
+    function toggleNightRec() {
+      if (nightRec.paused) {
+        pauseAmbient();
+        var p = nightRec.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        nightRec.pause();
+        if (soundEnabled && state.step !== 6) startAmbient();
+      }
+      syncAudioUI();
+    }
+
+    nightRec.addEventListener("timeupdate", syncAudioUI);
+    nightRec.addEventListener("loadedmetadata", syncAudioUI);
+    nightRec.addEventListener("play", syncAudioUI);
+    nightRec.addEventListener("pause", syncAudioUI);
+    nightRec.addEventListener("ended", function () {
+      syncAudioUI();
+      if (soundEnabled && state.step !== 6) startAmbient();
+    });
+
+    modalAudioPlay.addEventListener("click", toggleNightRec);
+    modalAudioSeek.addEventListener("input", function () {
+      var dur = nightRec.duration || 18;
+      nightRec.currentTime = (Number(modalAudioSeek.value) / 100) * dur;
+    });
+
+    function closeAudioModal() {
+      nightRec.pause();
+      audioModal.style.pointerEvents = "none";
+      audioModal.hidden = true;
+    }
+
+    auModalClose.addEventListener("click", function () {
+      closeAudioModal();
+      if (hub.hidden) showStartScreen();
+    });
+    auModalHub.addEventListener("click", function () {
+      closeAudioModal();
+      state.started = true;
+      saveState();
+      enterHub();
+    });
+
+    function closeNestEggModal() {
+      nestEggModal.style.pointerEvents = "none";
+      nestEggModal.hidden = true;
+    }
+    neModalClose.addEventListener("click", function () {
+      closeNestEggModal();
+      if (hub.hidden) showStartScreen();
+    });
+    neModalHub.addEventListener("click", function () {
+      closeNestEggModal();
+      state.started = true;
+      saveState();
+      enterHub();
+    });
+
+    // Escape closes active overlay or modal cleanly
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !live.hidden && live.classList.contains("is-on")) closeLive();
+      if (e.key !== "Escape") return;
+      if (!videoOverlay.hidden) closeVideoOverlay();
+      else if (!statementsModal.hidden) closeStatementsModal();
+      else if (!audioModal.hidden) closeAudioModal();
+      else if (!nestEggModal.hidden) closeNestEggModal();
     });
 
-    /* ---------- Begin ---------- */
-    $("#begin").addEventListener("click", function () {
-      goFullscreen();
-      splash.classList.add("is-leaving");
-      setTimeout(function () { splash.hidden = true; }, 1100);
-      cornerTR.hidden = false; cornerBL.hidden = false;
-      playOpening(false);
-    });
+    // ---------- Beat Trail & Panel Rendering ----------
+    function renderHub() {
+      var paws = countPaws(state);
+      pawCounter.innerHTML = pawDotsHtml(paws);
+      pawCounter.setAttribute("aria-label", paws + " of 5 paws earned");
 
-    $("#fs-toggle").addEventListener("click", toggleFullscreen);
+      // Beat trail
+      beatTrail.innerHTML = STEP_LABELS.map(function (item) {
+        var isCurrent = state.step === item.step;
+        var isDone = item.step === 0
+          ? state.maxStep >= 1
+          : !!(state.beats[item.step] && state.beats[item.step].solved);
+        var unlocked = item.step <= state.maxStep;
+        var cls = "trail-step" + (isCurrent ? " is-current" : isDone ? " is-done" : "");
+        var mark = isDone ? "✓ " : "";
+        return (
+          '<button type="button" class="' + cls + '" data-jump-step="' + item.step + '"' +
+          (unlocked ? "" : " disabled") + '>' + mark + item.label + '</button>'
+        );
+      }).join("");
 
-    var resetBtn = $("#reset"), resetArm = null;
-    resetBtn.addEventListener("click", function () {
-      if (resetBtn.textContent !== "Reset?") {
-        resetBtn.textContent = "Reset?";
-        clearTimeout(resetArm);
-        resetArm = setTimeout(function () { resetBtn.textContent = "Reset"; }, 3000);
+      beatTrail.querySelectorAll("[data-jump-step]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = Number(btn.getAttribute("data-jump-step"));
+          if (target <= state.maxStep) {
+            state.step = target;
+            saveState();
+            renderHub();
+          }
+        });
+      });
+
+      // Beat panel
+      if (state.step === 0) renderBriefing();
+      else if (state.step >= 1 && state.step <= 5) renderBeat(state.step);
+      else renderEnding();
+    }
+
+    function renderBriefing() {
+      beatPanel.innerHTML =
+        '<div class="beat-head">' +
+          '<p class="eyebrow">Opening Briefing</p>' +
+          '<h2>Get your bearings.</h2>' +
+          '<p class="beat-setup">The kiwi egg is gone from the tōtara grove, and Lexi slipped out into the dark. Put the Briefing Letter and the Farm Map in the middle of the table. Team Dog puts on the red lenses. Team Cat puts on the cyan lenses. Look at every card together, and say what you see.</p>' +
+        '</div>' +
+        '<div class="rule-callout"><strong>Table rule:</strong> Say what you see. Let the other team say what it means.</div>' +
+        '<div class="resolution-actions">' +
+          '<button id="btn-start-beat1" class="btn btn-primary" type="button">Start Beat 1</button>' +
+          '<button id="btn-brief-intro" class="btn" type="button">Replay Opening Intro</button>' +
+        '</div>';
+
+      document.getElementById("btn-start-beat1").addEventListener("click", function () {
+        state.step = 1;
+        if (state.maxStep < 1) state.maxStep = 1;
+        saveState();
+        renderHub();
+      });
+      document.getElementById("btn-brief-intro").addEventListener("click", function () {
+        openVideoOverlay(MEDIA.intro, { closeLabel: "Close" });
+      });
+    }
+
+    function renderBeat(num) {
+      var def = BEATS[num];
+      var bState = state.beats[num];
+      var wrongCount = bState.wrong.length;
+
+      var mediaHtml = "";
+      if (def.media && def.media.length) {
+        mediaHtml = '<div class="media-grid">' + def.media.map(function (m, idx) {
+          return (
+            '<button class="media-btn" type="button" data-beat-media="' + idx + '">' +
+              '<span class="media-thumb"><img src="' + m.thumb + '" alt="" width="78" height="52"><span class="media-play" aria-hidden="true">▶</span></span>' +
+              '<span class="media-info"><span class="media-kicker">' + m.kicker + '</span><span class="media-title">' + m.title + '</span></span>' +
+            '</button>'
+          );
+        }).join("") + '</div>';
+      }
+
+      if (def.hasNightAudio) {
+        mediaHtml +=
+          '<div class="audio-card">' +
+            '<div class="audio-row">' +
+              '<button id="b4-audio-play" class="audio-play-btn" type="button" aria-label="Play Pig Barn night recording">▶</button>' +
+              '<div class="audio-track">' +
+                '<div class="audio-title">Exhibit 3 · Pig Barn Night Recording</div>' +
+                '<input id="b4-audio-seek" type="range" min="0" max="100" value="0" aria-label="Night recording position">' +
+                '<div class="audio-times"><span id="b4-audio-cur">0:00</span><span id="b4-audio-dur">0:18</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var optionsHtml = def.options.map(function (o) {
+        var isWrong = bState.wrong.indexOf(o.key) !== -1;
+        var isCorrect = bState.solved && o.key === def.answer;
+        var disabled = bState.solved || isWrong;
+        var cls = "opt-btn" + (isWrong ? " is-wrong" : "") + (isCorrect ? " is-correct" : "");
+        return (
+          '<button class="' + cls + '" type="button" data-opt="' + o.key + '"' + (disabled ? " disabled" : "") + '>' +
+            '<span class="opt-key">' + o.key + '</span>' +
+            '<span>' + o.text + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      // Hints and resolution appear directly under the options
+      var feedbackHtml = "";
+      if (!bState.solved && wrongCount >= 1) {
+        feedbackHtml +=
+          '<div class="hint-box">' +
+            '<div class="hint-tag">Hint 1 · Ask the other team</div>' +
+            '<div>' + def.hint1 + '</div>' +
+          '</div>';
+      }
+      if (!bState.solved && wrongCount >= 2) {
+        feedbackHtml +=
+          '<div class="hint-box">' +
+            '<div class="hint-tag">Hint 2 · Closer look</div>' +
+            '<div>' + def.hint2 + '</div>' +
+          '</div>';
+      }
+      if (bState.solved) {
+        var badge = bState.paw
+          ? "🐾 Paw earned · Solved without hints"
+          : (wrongCount >= 3 ? "Beat resolved · Here is what happened" : "Solved");
+        var extraAction = (num === 1)
+          ? '<button id="btn-beat1-martin" class="btn" type="button">▶ Hear Martin Keller&#39;s Statement</button>'
+          : "";
+        feedbackHtml +=
+          '<div class="resolution-box">' +
+            '<div class="resolution-badge">' + badge + '</div>' +
+            '<p>' + def.resolution + '</p>' +
+            '<div class="resolution-actions">' +
+              extraAction +
+              '<button id="btn-next-beat" class="btn btn-primary" type="button">' + def.nextLabel + '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      beatPanel.innerHTML =
+        '<div class="beat-head">' +
+          '<p class="eyebrow">' + def.eyebrow + '</p>' +
+          '<h2>' + def.title + '</h2>' +
+          '<p class="beat-setup">' + def.setup + '</p>' +
+        '</div>' +
+        mediaHtml +
+        '<div class="question-box">' +
+          '<h3 class="question-label">' + def.question + '</h3>' +
+          '<div class="options-list">' + optionsHtml + '</div>' +
+          (feedbackHtml ? '<div class="feedback-area">' + feedbackHtml + '</div>' : '') +
+        '</div>';
+
+      // Bind media buttons
+      beatPanel.querySelectorAll("[data-beat-media]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var m = def.media[Number(btn.getAttribute("data-beat-media"))];
+          if (m.suspect) openSuspectVideo(m.suspect);
+          else if (m.id && MEDIA[m.id]) openVideoOverlay(MEDIA[m.id]);
+        });
+      });
+
+      // Bind Beat 4 audio
+      if (def.hasNightAudio) {
+        var b4Play = document.getElementById("b4-audio-play");
+        var b4Seek = document.getElementById("b4-audio-seek");
+        b4Play.addEventListener("click", toggleNightRec);
+        b4Seek.addEventListener("input", function () {
+          var dur = nightRec.duration || 18;
+          nightRec.currentTime = (Number(b4Seek.value) / 100) * dur;
+        });
+        syncAudioUI();
+      }
+
+      // Bind options
+      beatPanel.querySelectorAll("[data-opt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (bState.solved) return;
+          var pick = btn.getAttribute("data-opt");
+          if (pick === def.answer) {
+            bState.solved = true;
+            bState.paw = (bState.wrong.length === 0);
+            if (num < 5 && state.maxStep < num + 1) state.maxStep = num + 1;
+            saveState();
+            renderHub();
+          } else {
+            if (bState.wrong.indexOf(pick) === -1) bState.wrong.push(pick);
+            if (bState.wrong.length >= 3) {
+              bState.solved = true;
+              bState.paw = false;
+              if (num < 5 && state.maxStep < num + 1) state.maxStep = num + 1;
+            }
+            saveState();
+            renderHub();
+          }
+        });
+      });
+
+      // Bind Beat 1 unlocked Martin statement
+      var btnMartin = document.getElementById("btn-beat1-martin");
+      if (btnMartin) {
+        btnMartin.addEventListener("click", function () {
+          openSuspectVideo("martin");
+        });
+      }
+
+      // Bind Next Beat / Open Shearing Shed
+      var btnNext = document.getElementById("btn-next-beat");
+      if (btnNext) {
+        btnNext.addEventListener("click", function () {
+          if (num < 5) {
+            state.step = num + 1;
+            if (state.maxStep < state.step) state.maxStep = state.step;
+            saveState();
+            renderHub();
+          } else {
+            // Finale -> play Lexi shearing-shed video full-screen, then show Case Closed
+            state.step = 6;
+            state.maxStep = 6;
+            saveState();
+            openVideoOverlay(MEDIA.ending, {
+              closeLabel: "Continue to Case Closed",
+              onClose: function () {
+                renderHub();
+              }
+            });
+          }
+        });
+      }
+    }
+
+    function renderEnding() {
+      pauseAmbient();
+      var paws = countPaws(state);
+      beatPanel.innerHTML =
+        '<div class="ending-card">' +
+          '<p class="eyebrow">Case 1 · The Silent Night</p>' +
+          '<h2 style="margin:0 0 12px; font-family:var(--serif); font-size:clamp(26px, 4.5vw, 34px);">Case Closed!</h2>' +
+          '<p>Before dawn, the teams open the Shearing Shed. Lexi, the small Shih Tzu from Mr. Guinness&#39;s dog troupe, is curled up safe <strong>inside</strong> Martin&#39;s open wool-lined camera case, keeping the kiwi egg warm. The egg goes back to the grove, still safe.</p>' +
+          '<p>At 5:30 AM, DOC Ranger Hana meets the water taxi at the jetty and stops Martin Keller before he leaves. Ranger Hana was on the East Ridge, Callum stayed on his boat in the cove, and Sam was down by the lower paddock fence.</p>' +
+          '<p>And the biggest clue all night? The bark Mr. Guinness didn&#39;t give. He barked loudly at a possum on the veranda rail at 9:40 PM, yet at 11:05 PM he gave 0 barks, 1 quiet sigh, and never stood up, because the walker was the friend who fed him smoked beef strips that afternoon. That is the Silent Night.</p>' +
+          '<div class="ending-paws">' +
+            '<span>Paws earned: ' + pawDotsText(paws) + '</span>' +
+            '<span>' + paws + ' of 5</span>' +
+          '</div>' +
+          '<div class="resolution-actions">' +
+            '<button id="btn-replay-ending" class="btn" type="button">▶ Replay Ending Video</button>' +
+            '<button id="btn-play-again" class="btn btn-primary" type="button">Play again</button>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById("btn-replay-ending").addEventListener("click", function () {
+        openVideoOverlay(MEDIA.ending, { closeLabel: "Close" });
+      });
+      document.getElementById("btn-play-again").addEventListener("click", function () {
+        clearState();
+        state = freshState();
+        showStartScreen();
+      });
+    }
+
+    // ---------- Deep-Link Handling (?suspect=, ?audio=night, ?video=nest-egg) ----------
+    (function init() {
+      var params = new URLSearchParams(location.search);
+      var suspectParam = (params.get("suspect") || "").toLowerCase();
+      var audioParam = (params.get("audio") || "").toLowerCase();
+      var videoParam = (params.get("video") || "").toLowerCase();
+
+      if (SUSPECTS[suspectParam]) {
+        state.started = true;
+        saveState();
+        enterHub();
+        openSuspectVideo(suspectParam);
         return;
       }
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      location.reload();
-    });
 
-    /* ---------- Suspect Statements ---------- */
-    var statements = $("#statements"), stVideo = $("#statements-video"), stNow = $("#statements-now");
-    var statementsOpen = $("#statements-open"), statementsClose = $("#statements-close");
-    var stPicks = $$(".statements-pick");
-    var SUSPECTS = {
-      martin: { name: "Martin Keller", role: "Wildlife photographer" },
-      hana: { name: "DOC Ranger Hana", role: "Operation Nest Egg" },
-      callum: { name: "Callum", role: "Water-taxi skipper" },
-      sam: { name: "Sam the Stoat", role: "Bush-edge prowler" }
-    };
-    var stCurrent = "martin", stNightWasPlaying = false, stReturnFocus = null, stDeepLinked = false;
-    function stSelect(name, autoplay) {
-      if (!SUSPECTS[name]) name = "martin";
-      var changed = name !== stCurrent || !stVideo.getAttribute("src");
-      stCurrent = name;
-      if (changed) {
-        stVideo.pause();
-        stVideo.setAttribute("poster", "../box/assets/suspect_" + name + ".jpg");
-        stVideo.src = "../../assets/video/suspect_" + name + ".mp4";
-        stVideo.load();
+      if (audioParam === "night") {
+        startScreen.hidden = true;
+        hub.hidden = false;
+        renderHub();
+        audioModal.style.pointerEvents = "auto";
+        audioModal.hidden = false;
+        modalAudioPlay.focus({ preventScroll: true });
+        return;
       }
-      stVideo.setAttribute("aria-label", SUSPECTS[name].name + " statement");
-      stNow.textContent = SUSPECTS[name].name + " · " + SUSPECTS[name].role;
-      stPicks.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-suspect") === name ? "true" : "false"); });
-      if (autoplay) { var p = stVideo.play(); if (p && p.catch) p.catch(function () {}); }
-    }
-    function stSetUrl(name) {
-      try {
-        var u = new URL(location.href);
-        if (name) u.searchParams.set("suspect", name); else u.searchParams.delete("suspect");
-        history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) {}
-    }
-    function openStatements(name, deep) {
-      stReturnFocus = document.activeElement;
-      if (!statements.hidden && statements.classList.contains("is-on")) { stSelect(name, false); stSetUrl(stCurrent); return; }
-      stNightWasPlaying = !night.paused;
-      if (stNightWasPlaying) fadeNight(0, 350, function () { night.pause(); });
-      stDeepLinked = !!deep;
-      statements.hidden = false;
-      stSelect(name, false);
-      requestAnimationFrame(function () { statements.classList.add("is-on"); });
-      stSetUrl(stCurrent);
-      statementsClose.focus({ preventScroll: true });
-    }
-    function closeStatements() {
-      stVideo.pause();
-      statements.classList.remove("is-on");
-      setTimeout(function () { statements.hidden = true; }, 450);
-      stSetUrl(null);
-      if (!state.closed && (stNightWasPlaying || stDeepLinked) && night.paused) startNight();
-      stDeepLinked = false;
-      if (stReturnFocus && stReturnFocus.focus && stReturnFocus !== document.body) stReturnFocus.focus({ preventScroll: true });
-      else statementsOpen.focus({ preventScroll: true });
-    }
-    statementsOpen.addEventListener("click", function () { openStatements(stCurrent, false); });
-    statementsClose.addEventListener("click", closeStatements);
-    stPicks.forEach(function (b) {
-      b.addEventListener("click", function () { stSelect(b.getAttribute("data-suspect"), false); stSetUrl(stCurrent); });
-    });
-    stVideo.addEventListener("play", function () { if (!night.paused) fadeNight(0, 250, function () { night.pause(); }); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !statements.hidden && statements.classList.contains("is-on")) closeStatements();
-    });
-    (function () {
-      var want = (new URLSearchParams(location.search).get("suspect") || "").toLowerCase();
-      if (!SUSPECTS[want]) return;
-      splash.hidden = true;
-      splash.classList.add("is-leaving");
-      hub.hidden = false;
-      hub.classList.add("is-visible");
-      cornerTR.hidden = false; cornerBL.hidden = false;
-      render();
-      stReturnFocus = statementsOpen;
-      stDeepLinked = true;
-      statements.hidden = false;
-      stSelect(want, false);
-      requestAnimationFrame(function () { statements.classList.add("is-on"); });
-    })();
 
-    bindClips();
+      if (videoParam === "nest-egg") {
+        startScreen.hidden = true;
+        hub.hidden = false;
+        renderHub();
+        openVideoOverlay({
+          kicker: "Exhibit 7 · DOC Operation Nest Egg",
+          title: "Kiwi Egg Scale Comparison",
+          src: "../../assets/video/exhibit7_nest_egg.mp4",
+          vtt: "../../assets/video/captions/exhibit7_nest_egg.vtt",
+          poster: "../box/assets/exhibit7_nest_egg_start.jpg",
+          isStatement: false
+        });
+        return;
+      }
+
+      // Default: always show Start Screen
+      renderStartScreen();
+    })();
   })();
   </script>
 </body>
