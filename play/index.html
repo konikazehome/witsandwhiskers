@@ -13,6 +13,79 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    .team-pick {
+      margin: 0 0 2rem;
+      padding: 1.4rem 1.2rem 1.5rem;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f7efdc 0%, #efe1c4 100%);
+      border: 1px solid rgba(138, 117, 83, 0.55);
+      color: #241c13;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+    .team-pick-kicker {
+      margin: 0 0 0.25rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #8a5a1e;
+    }
+    .team-pick h2 {
+      margin: 0 0 0.4rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: #241c13;
+    }
+    .team-pick-lede { margin: 0 0 1.1rem; max-width: 62ch; color: #3c352b; }
+    .team-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    @media (min-width: 760px) {
+      .team-pick-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .team-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1.05rem 1.05rem 1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #241c13;
+      background: #fffaf0;
+      border: 2px solid rgba(138, 117, 83, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .team-card:hover, .team-card:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+    .team-card strong {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+    .team-card span { font-size: 0.95rem; line-height: 1.45; }
+    .team-swatch {
+      width: 46px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+    .team-card-dog { border-color: #c0392b; }
+    .team-card-dog .team-swatch { background: #e03a2f; }
+    .team-card-dog strong { color: #9e2b20; }
+    .team-card-cat { border-color: #1f7fb8; }
+    .team-card-cat .team-swatch { background: #2aa7d8; }
+    .team-card-cat strong { color: #17628f; }
+    .team-card-table { border-color: #b08a3e; }
+    .team-card-table .team-swatch { background: #c6a15b; }
+    .team-card-table strong { color: #7a5a1e; }
+    .team-go { margin-top: auto; font-weight: 800; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,6 +116,32 @@
       <h1>Play Case 1: The Silent Night</h1>
       <p class="lede">One shared screen (iPad or phone) in the middle of the table, plus the Case 1 physical cards. Team Dog wears the <strong>red lenses</strong> to read cyan ink (scents, tracks, and the veranda log). Team Cat wears the <strong>cyan lenses</strong> to read red ink (moonlight, lights, and shapes). Look at each card together: say what you see, and let the other team say what it means.</p>
     </section>
+    <section class="team-pick" aria-labelledby="team-pick-title">
+      <p class="team-pick-kicker">Pick your team</p>
+      <h2 id="team-pick-title">Which lenses are you wearing?</h2>
+      <p class="team-pick-lede">Each team opens the Box &amp; Cards on its own phone or tablet. Your pick switches on your team's lens view, so you only see your own hidden clues. Keep the Table Hub on the shared screen in the middle.</p>
+      <div class="team-pick-grid">
+        <a class="team-card team-card-dog" href="box/?team=dog">
+          <span class="team-swatch" aria-hidden="true"></span>
+          <strong>Red Team · Team Dog</strong>
+          <span>Red lenses. Mr. Guinness's team reads the cyan ink: scents, tracks, and the veranda log.</span>
+          <span class="team-go">Open Box &amp; Cards as Team Dog →</span>
+        </a>
+        <a class="team-card team-card-cat" href="box/?team=cat">
+          <span class="team-swatch" aria-hidden="true"></span>
+          <strong>Blue Team · Team Cat</strong>
+          <span>Cyan lenses. Mitch's team reads the red ink: moonlight, lights, and shapes.</span>
+          <span class="team-go">Open Box &amp; Cards as Team Cat →</span>
+        </a>
+        <a class="team-card team-card-table" href="table/">
+          <span class="team-swatch" aria-hidden="true"></span>
+          <strong>Shared Table Guide</strong>
+          <span>One screen for everyone: Live View, clips, suspect statements, and the beat questions.</span>
+          <span class="team-go">Open Table Hub →</span>
+        </a>
+      </div>
+    </section>
+
     <div class="card-grid">
       <article class="parchment">
         <h2>Table Hub (Shared Screen)</h2>

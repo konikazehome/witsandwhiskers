@@ -479,6 +479,24 @@ body.lens-cat .cat-text { fill: #0e1e22; }
   .dossier-portrait { max-width: 180px; }
   .lens-btn { font-size: 0.8rem; padding: 0.3rem 0.65rem; }
 }
+/* Team badge when opened from the Playtest Hub team picker */
+.team-badge {
+  margin: 0;
+  padding: 0.55rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  align-items: baseline;
+  font-size: 0.9rem;
+  color: #f7f1e4;
+  border-top: 1px solid rgba(244, 232, 208, 0.14);
+}
+.team-badge[hidden] { display: none !important; }
+.team-badge strong { font-weight: 800; letter-spacing: 0.02em; }
+.team-badge[data-team="dog"] { background: rgba(201, 59, 43, 0.32); }
+.team-badge[data-team="dog"] strong { color: #ffb3a8; }
+.team-badge[data-team="cat"] { background: rgba(23, 158, 176, 0.30); }
+.team-badge[data-team="cat"] strong { color: #9ff0fa; }
 </style>
 </head>
 <body class="box-page lens-none" data-lens="none">
@@ -511,9 +529,10 @@ body.lens-cat .cat-text { fill: #0e1e22; }
     <button class="lens-btn" type="button" data-lens-btn="dog" aria-pressed="false"><span class="lens-dot lens-dot-dog" aria-hidden="true"></span>Red Lens · Team Dog</button>
     <button class="lens-btn" type="button" data-lens-btn="cat" aria-pressed="false"><span class="lens-dot lens-dot-cat" aria-hidden="true"></span>Cyan Lens · Team Cat</button>
   </div>
-  <p class="lens-hint">Red lens reads cyan ink · Cyan lens reads red ink · Resets on card switch</p>
+  <p class="lens-hint">Red lens reads cyan ink · Cyan lens reads red ink</p>
 </div>
 </div>
+<p class="team-badge" data-team-badge="" hidden="" role="status"></p>
 
 <main class="box-shell" id="main">
 <h1 class="visually-hidden">Case 1 Box &amp; Cards</h1>
@@ -529,6 +548,7 @@ body.lens-cat .cat-text { fill: #0e1e22; }
 <button data-piece-target="exhibit-3" type="button"><strong>Exhibit 3 · Veranda Night Log</strong><span>Evidence card</span></button>
 <button data-piece-target="exhibit-4" type="button"><strong>Exhibit 4 · Hollow Tōtara Nest</strong><span>Evidence card</span></button>
 <button data-piece-target="exhibit-5" type="button"><strong>Exhibit 5 · Moonlight View</strong><span>Evidence card</span></button>
+<button data-piece-target="exhibit-6" type="button"><strong>Exhibit 6 · Suspect Dossiers</strong><span>Four dossier cards</span></button>
 <button data-piece-target="nest-egg" type="button"><strong>Exhibit 7 · DOC Operation Nest Egg</strong><span>Field sheet &amp; legend</span></button>
 <button data-piece-target="martin" type="button"><strong>Martin Keller · Photographer</strong><span>Suspect dossier</span></button>
 <button data-piece-target="hana" type="button"><strong>DOC Ranger Hana · Ranger</strong><span>Suspect dossier</span></button>
@@ -737,17 +757,20 @@ body.lens-cat .cat-text { fill: #0e1e22; }
 
       <!-- TEAM DOG HIDDEN LAYER (Pure Cyan #00FFFF — read through Red Lens) -->
       <g class="layer-dog">
-        <!-- Scent ribbon: Veranda -> Hollow Totara -> Shearing Shed door -->
+        <!-- Scent ribbon: Veranda -> Hollow Totara -> west side of grove, fading before the West Gate -->
         <path class="dog-stroke" d="M276,256 C318,248 355,220 370,182 C376,154 374,132 370,118" stroke-width="4.5" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <path class="dog-stroke" d="M362,122 C332,175 335,280 318,350 C308,388 296,412 282,422" stroke-width="4.5" stroke-dasharray="8 6" stroke-linecap="round"/>
-        <text class="dog-text" x="348" y="232" font-size="12.5">Smoked beef + warm sheep-wool oil</text>
+        <path class="dog-stroke" d="M362,118 C330,140 270,158 215,172" stroke-width="4.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+        <path class="dog-stroke" d="M215,172 C190,182 165,190 140,196" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.6"/>
+        <text class="dog-text" x="398" y="214" font-size="12">Smoked beef + warm sheep-wool oil</text>
 
         <!-- Small paw trail: Hollow Totara -> West Gate, forking to Shearing Shed & Food Barn -->
         <path class="dog-stroke" d="M350,120 C275,165 110,205 110,346 C110,352 138,350 156,352" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
         <path class="dog-stroke" d="M156,352 C180,362 198,374 212,382" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
         <path class="dog-stroke" d="M156,352 C240,345 340,330 422,320" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
-        <text class="dog-text" x="36" y="382" font-size="11.5">Small paw trail forks</text>
-        <text class="dog-text" x="36" y="396" font-size="11.5">at the West Gate</text>
+        <text class="dog-text" x="30" y="166" font-size="11">Scent fades toward</text>
+        <text class="dog-text" x="30" y="180" font-size="11">the West Gate</text>
+        <text class="dog-text" x="150" y="372" font-size="11">Paw trail + scent fork here:</text>
+        <text class="dog-text" x="150" y="460" font-size="11">Shearing Shed or Food Barn?</text>
 
         <!-- Big pawprints on veranda -->
         <circle class="dog-fill" cx="264" cy="248" r="3.5"/>
@@ -768,8 +791,8 @@ body.lens-cat .cat-text { fill: #0e1e22; }
         <!-- Diesel and kelp on jetty and dinghy -->
         <circle class="dog-stroke" cx="792" cy="511" r="10" stroke-width="2.5"/>
         <circle class="dog-stroke" cx="818" cy="536" r="8" stroke-width="2.5"/>
-        <text class="dog-text" x="562" y="514" font-size="11.5">Diesel and kelp on</text>
-        <text class="dog-text" x="562" y="528" font-size="11.5">jetty and dinghy</text>
+        <text class="dog-text" x="562" y="514" font-size="11.5">Diesel and kelp at dusk</text>
+        <text class="dog-text" x="562" y="528" font-size="11.5">on jetty and dinghy</text>
 
         <!-- Stoat prints and musk along lower paddock fence -->
         <path class="dog-stroke" d="M180,540 Q210,530 240,540 T300,540 T360,540 T420,540" stroke-width="2.5"/>
@@ -805,8 +828,8 @@ body.lens-cat .cat-text { fill: #0e1e22; }
           <circle cx="826" cy="285" r="5"/><circle cx="835" cy="225" r="5"/><circle cx="834" cy="165" r="5"/>
           <path d="M826,285 L835,225 L834,165" stroke-dasharray="3 4"/>
         </g>
-        <text class="cat-text" x="688" y="330" font-size="11.5">White lamp moving</text>
-        <text class="cat-text" x="688" y="344" font-size="11.5">on East Ridge</text>
+        <text class="cat-text" x="688" y="330" font-size="11.5">White lamp moving on</text>
+        <text class="cat-text" x="688" y="344" font-size="11.5">East Ridge, 10:30–11:30 PM</text>
 
         <!-- Amber lamp steady on boat + 5:30 AM dawn path to jetty -->
         <circle class="cat-fill" cx="849" cy="540" r="5.5"/>
@@ -935,7 +958,7 @@ body.lens-cat .cat-text { fill: #0e1e22; }
   <span class="sketch-title">Field sketch: look with your lens.</span>
   <span class="sketch-key">Red lens = Team Dog · Cyan lens = Team Cat</span>
 </div>
-<svg class="sketch-svg" viewBox="0 0 720 250" role="presentation">
+<svg class="sketch-svg" viewBox="0 0 720 272" role="presentation">
 
     <g class="layer-shared">
       <!-- Sound strip from 9:30 PM to 11:20 PM (no 10:15 PM!) -->
@@ -971,6 +994,7 @@ body.lens-cat .cat-text { fill: #0e1e22; }
       <text class="cat-text" x="366" y="186" font-size="12">11:05 PM · Slow boots pass during the music</text>
       <text class="cat-text" x="366" y="208" font-size="12">11:12 PM · Kiwi alarm whistle, then a zipper snap</text>
       <text class="cat-text" x="366" y="230" font-size="12">11:20 PM · Grove goes quiet, music plays on</text>
+      <text class="cat-text" x="32" y="256" font-size="12">4:00 PM · Visitor with round camera case feeds Guinness smoked beef on veranda</text>
     </g>
   
 </svg>
@@ -1100,7 +1124,7 @@ body.lens-cat .cat-text { fill: #0e1e22; }
 
       <!-- Paddock path leading into shed door -->
       <path d="M166,180 C210,206 270,220 350,238" fill="none" stroke="#8a7553" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="275" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5c4a2e">Paddock path</text>
+      <text x="318" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5c4a2e">Paddock path</text>
 
       <!-- Pig Barn (center-right) -->
       <rect x="330" y="122" width="96" height="58" fill="#e6dcc6" stroke="#241c13" stroke-width="1.6"/>
@@ -1118,12 +1142,23 @@ body.lens-cat .cat-text { fill: #0e1e22; }
       <text x="622" y="232" text-anchor="middle" font-size="11" font-weight="800" fill="#241c13">Cove</text>
     </g>
 
-    <!-- TEAM DOG (cyan): scent plume along paddock path into shed door (Item 30!) -->
+    <!-- TEAM DOG (cyan): scent plume + small paw trail fade at the West Gate fork -->
     <g class="layer-dog">
-      <path class="dog-stroke" d="M342,232 C272,216 216,198 168,176" stroke-width="5.5" stroke-dasharray="9 6" stroke-linecap="round"/>
-      <path class="dog-stroke" d="M324,242 C258,225 204,205 162,182" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
-      <text class="dog-text" x="30" y="34" font-size="12.5">Smoked beef and warm sheep-wool oil into shed</text>
-      <text class="dog-text" x="30" y="56" font-size="12.5">Small paw trail follows it to the shed door</text>
+      <!-- scent ribbon from the paddock path up to the West Gate fork -->
+      <path class="dog-stroke" d="M342,232 C312,226 286,220 262,214" stroke-width="5.5" stroke-dasharray="9 6" stroke-linecap="round"/>
+      <!-- small paw trail beside it -->
+      <path class="dog-stroke" d="M324,242 C300,236 280,230 262,224" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <!-- fork marker -->
+      <circle class="dog-stroke" cx="258" cy="216" r="6" stroke-width="2.2"/>
+      <!-- fading branch toward the Shearing Shed -->
+      <path class="dog-stroke" d="M252,213 C226,204 200,194 176,184" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.6"/>
+      <!-- fading branch toward the Food Barn (off to the right) -->
+      <path class="dog-stroke" d="M264,212 C300,204 340,196 382,188" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round" opacity="0.6"/>
+      <text class="dog-text" x="392" y="236" font-size="11.5">fades toward Food Barn →</text>
+      <text class="dog-text" x="30" y="214" font-size="11.5">← fades toward Shearing Shed</text>
+      <text class="dog-text" x="30" y="34" font-size="12.5">Smoked beef and warm sheep-wool oil</text>
+      <text class="dog-text" x="30" y="52" font-size="12.5">fade at the West Gate fork</text>
+      <text class="dog-text" x="236" y="262" font-size="11.5">West Gate fork: small paws split here too</text>
     </g>
 
     <!-- TEAM CAT (red): glows, glint, East Ridge lamp, Cove lamp -->
@@ -1137,10 +1172,6 @@ body.lens-cat .cat-text { fill: #0e1e22; }
       <circle class="cat-fill" cx="377" cy="148" r="6"/>
       <circle class="cat-stroke" cx="377" cy="148" r="13" stroke-width="2.2"/>
       <text class="cat-text" x="285" y="76" font-size="12">Pig Barn glows too, heat lamps on</text>
-
-      <!-- Small silver glint in grass on path -->
-      <path class="cat-stroke" d="M254,202 V216 M247,209 H261 M249,204 L259,214 M259,204 L249,214" stroke-width="2"/>
-      <text class="cat-text" x="180" y="256" font-size="12">Small silver glint in grass on path</text>
 
       <!-- White lamp moving on East Ridge -->
       <circle class="cat-stroke" cx="518" cy="134" r="5" stroke-width="2.2"/>
@@ -1172,6 +1203,24 @@ body.lens-cat .cat-text { fill: #0e1e22; }
 </div>
 </article>
 
+<!-- ==================== 6b. EXHIBIT 6: SUSPECT DOSSIERS (index card) ==================== -->
+<article class="box-piece" data-piece="exhibit-6" hidden="">
+<div class="piece-tools">
+  <p class="piece-name">Exhibit 6 · Suspect Dossiers</p>
+</div>
+<section class="case-card">
+  <div class="card-stamp">Exhibit 6 · Four suspect dossiers</div>
+  <h2>Exhibit 6: Suspect Dossiers</h2>
+  <p>Exhibit 6 is the set of four Suspect Dossier cards that follow Exhibit 5 in the box: <strong>Martin Keller</strong>, <strong>DOC Ranger Hana</strong>, <strong>Callum</strong> and <strong>Sam the Stoat</strong>. Each dossier has a statement to hear on the Table Hub and a field sketch to read with your lens.</p>
+  <div class="resolution-actions" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+    <button class="btn btn-brass" data-piece-target="martin" type="button">Dossier 1 · Martin Keller</button>
+    <button class="btn btn-brass" data-piece-target="hana" type="button">Dossier 2 · DOC Ranger Hana</button>
+    <button class="btn btn-brass" data-piece-target="callum" type="button">Dossier 3 · Callum</button>
+    <button class="btn btn-brass" data-piece-target="sam" type="button">Dossier 4 · Sam the Stoat</button>
+  </div>
+</section>
+</article>
+
 <!-- ==================== 7. EXHIBIT 7: DOC OPERATION NEST EGG FIELD SHEET ==================== -->
 <article class="box-piece" data-piece="nest-egg" hidden="">
 <div class="piece-tools">
@@ -1197,11 +1246,11 @@ body.lens-cat .cat-text { fill: #0e1e22; }
   <div class="ne-grid">
     <div class="ne-box">
       <h3>Egg facts</h3>
-      <p>A brown kiwi egg is about <strong>5 inches long and 1 pound</strong>, six times a chicken egg. It is <strong>65% yolk</strong>, so the chick hatches ready to walk. The father sits on it for about <strong>80 days</strong>.</p>
+      <p>A brown kiwi egg is about <strong>5 inches long and 1 pound</strong>, six times a chicken egg. It is <strong>65% yolk</strong>, so the chick hatches ready to walk. The father sits on it for about <strong>80 days</strong>, holding it at about <strong>35.5°C</strong>. Wool or a wall can slow the cooling, but only a steady <strong>active heat source</strong> keeps an egg at 35.5°C through a cold night.</p>
     </div>
     <div class="ne-box ne-stoat">
       <h3>Why stoats are a danger</h3>
-      <p>Stoats were brought to New Zealand. Only <strong>1 in 20</strong> wild kiwi chicks survives. <strong>Handle with care:</strong> A wild egg must stay warm (about <strong>35.5°C</strong>) and cushioned.</p>
+      <p>Stoats were brought to New Zealand. Only <strong>1 in 20</strong> wild kiwi chicks survives. <strong>Handle with care:</strong> A wild egg must stay warm (about <strong>35.5°C</strong>) and cushioned. A stoat eats eggs where it finds them; it does not carry a 1-lb egg away whole.</p>
     </div>
   </div>
 
@@ -1322,7 +1371,7 @@ body.lens-cat .cat-text { fill: #0e1e22; }
   <span class="sketch-title">Field sketch: look with your lens.</span>
   <span class="sketch-key">Red lens = Team Dog · Cyan lens = Team Cat</span>
 </div>
-<svg class="sketch-svg" viewBox="0 0 720 250" role="presentation">
+<svg class="sketch-svg" viewBox="0 0 720 262" role="presentation">
 
     <g class="layer-shared">
       <!-- Round camera case, open, wool lining drawn -->
@@ -1338,14 +1387,24 @@ body.lens-cat .cat-text { fill: #0e1e22; }
       <text class="dog-text" x="30" y="30" font-size="12.5">Case and coat smell of smoked beef, wool oil</text>
       <text class="dog-text" x="448" y="102" font-size="12.5">4:00 PM: beef strips fed</text>
       <text class="dog-text" x="448" y="120" font-size="12.5">on the veranda</text>
+      <text class="dog-text" x="262" y="256" font-size="11.5">Slip in his field bag smells of wool oil</text>
     </g>
     <g class="layer-cat">
       <ellipse class="cat-stroke" cx="148" cy="112" rx="74" ry="54" stroke-width="2.8" stroke-dasharray="6 4"/>
       <rect class="cat-stroke" x="128" y="76" width="40" height="18" rx="3" stroke-width="2.2"/>
       <text class="cat-text" x="30" y="212" font-size="12.5">Round case leaves a curved ring in mud</text>
       <text class="cat-text" x="30" y="234" font-size="12.5">Battery warmer inside the lid</text>
+      <!-- Folded courier slip tucked in the field bag (shared outline, lens-only writing) -->
+      <g transform="rotate(-6 330 214)">
+        <rect x="262" y="190" width="136" height="50" rx="2" fill="#fbf6ea" stroke="#241c13" stroke-width="1.4"/>
+        <line x1="262" y1="206" x2="398" y2="206" stroke="#8a7553" stroke-width="1" stroke-dasharray="3 2"/>
+      </g>
+      <text x="330" y="202" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5c4a2e">Folded slip</text>
       <text class="cat-text" x="448" y="148" font-size="12.5">4:00 PM: man with round</text>
       <text class="cat-text" x="448" y="166" font-size="12.5">case feeds dog</text>
+      <text class="cat-text" x="440" y="206" font-size="11.5">Slip reads: “Private buyer,</text>
+      <text class="cat-text" x="440" y="221" font-size="11.5">$30,000. 5:30 AM water taxi.</text>
+      <text class="cat-text" x="440" y="236" font-size="11.5">Keep the parcel warm.”</text>
     </g>
   
 </svg>
@@ -1633,6 +1692,8 @@ body.lens-cat .cat-text { fill: #0e1e22; }
   <div class="envelope-open" data-envelope-open="" hidden="">
     <h3>Case Closed!</h3>
     <p>Before dawn, the teams open the Shearing Shed. Lexi, the small Shih Tzu from Mr. Guinness's dog troupe, is curled up safe <strong>inside</strong> Martin's open wool-lined camera case, keeping the kiwi egg warm. The egg goes back to the grove, still safe.</p>
+    <p>The recording heard a zipper snap at 11:12 PM, yet the case was found open: in the Shearing Shed, Martin cracked the zipper to check the battery warmer's dial, and little Lexi squeezed under the warped shed gap and curled up beside the warm egg.</p>
+    <p>The thief was <strong>Martin Keller</strong>. His magazine deadline was only a cover story. The folded courier slip in his field bag named a <strong>$30,000 private buyer</strong> and the <strong>5:30 AM water-taxi pickup</strong>, the same collector price as the Briefing Letter. His wool-lined case and battery lens warmer kept the egg near 35.5°C after the shed power went off at 10:50 PM.</p>
     <p>At 5:30 AM, DOC Ranger Hana meets the water taxi at the jetty and stops Martin Keller before he leaves. Ranger Hana was on the East Ridge, Callum stayed on his boat in the cove, and Sam was down by the lower paddock fence.</p>
     <p>And the biggest clue all night? The bark Mr. Guinness didn't give. He barked loudly at a possum on the veranda rail at 9:40 PM, yet at 11:05 PM he gave 0 barks, 1 quiet sigh and never stood up, because the walker was the friend who fed him smoked beef strips that afternoon. That is the Silent Night.</p>
     <button class="btn-subtle" data-reseal-envelope="" type="button">Reseal envelope</button>

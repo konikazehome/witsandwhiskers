@@ -764,6 +764,34 @@
       border-color: var(--ok);
     }
 
+    .lock-part { margin-bottom: 16px; }
+    .lock-part-label {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .lock-part .question-label { font-size: clamp(17px, 2.6vw, 21px); margin-bottom: 10px; }
+    .opt-btn.is-picked {
+      border-color: var(--amber-strong);
+      background: var(--amber-faint);
+      box-shadow: inset 0 0 0 1px var(--amber-strong);
+    }
+    .opt-btn.is-picked .opt-key { background: var(--amber); color: #1a1206; }
+    .lock-status {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .lock-status.ok { color: var(--ok); }
+    .lock-status.bad { color: var(--warn); }
+    .lock-actions { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+
     /* ---------- Hints & Resolution (Directly Under Options) ---------- */
     .feedback-area {
       margin-top: 14px;
@@ -1149,20 +1177,20 @@
             <!-- TEAM DOG HIDDEN LAYER (Pure Cyan #00FFFF, read through red lens) -->
             <g class="layer-dog">
               <g class="scent-group" filter="url(#glow-cyan)">
-                <path d="M 815 362 C 740 342, 675 384, 590 368 C 490 350, 385 382, 260 356"
+                <path d="M 815 362 C 760 346, 710 380, 650 370"
                       fill="none" stroke="url(#dogPlumeGrad)" stroke-width="26" stroke-linecap="round" />
-                <path d="M 805 372 C 725 360, 645 396, 555 378 C 460 362, 365 390, 254 364"
+                <path d="M 805 372 C 755 362, 705 392, 650 380"
                       fill="none" stroke="#00FFFF" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" opacity="0.9" />
+                <path d="M 640 372 C 560 372, 470 384, 380 366"
+                      fill="none" stroke="#00FFFF" stroke-width="4" stroke-dasharray="6 18" stroke-linecap="round" opacity="0.45" />
+                <path d="M 640 366 C 590 330, 540 318, 470 322"
+                      fill="none" stroke="#00FFFF" stroke-width="4" stroke-dasharray="6 18" stroke-linecap="round" opacity="0.45" />
               </g>
               <g fill="#00FFFF" opacity="0.88">
-                <circle cx="755" cy="396" r="4" /><circle cx="705" cy="402" r="4" />
-                <circle cx="655" cy="398" r="4" /><circle cx="605" cy="404" r="4" />
-                <circle cx="555" cy="396" r="4" /><circle cx="505" cy="402" r="4" />
-                <circle cx="455" cy="394" r="4" /><circle cx="405" cy="398" r="4" />
-                <circle cx="355" cy="390" r="4" /><circle cx="305" cy="382" r="4" />
-                <circle cx="265" cy="370" r="4" />
+                <circle cx="770" cy="398" r="4" /><circle cx="725" cy="402" r="4" />
+                <circle cx="680" cy="398" r="4" />
               </g>
-              <text x="530" y="336" fill="#00FFFF" font-family="Share Tech Mono, monospace" font-size="18" letter-spacing="1.5" text-anchor="middle" opacity="0.92">SMOKED BEEF + WOOL OIL</text>
+              <text x="530" y="336" fill="#00FFFF" font-family="Share Tech Mono, monospace" font-size="18" letter-spacing="1.5" text-anchor="middle" opacity="0.92">SMOKED BEEF + WOOL OIL · FADES AT THE FORK</text>
             </g>
 
             <!-- TEAM CAT HIDDEN LAYER (Pure Red #FF0000, read through cyan lens) -->
@@ -1261,7 +1289,7 @@
           <div class="audio-track">
             <div class="audio-title">Meadow Night Recording (Pig Barn)</div>
             <input id="modal-audio-seek" type="range" min="0" max="100" value="0" aria-label="Recording position">
-            <div class="audio-times"><span id="modal-audio-cur">0:00</span><span id="modal-audio-dur">0:18</span></div>
+            <div class="audio-times"><span id="modal-audio-cur">0:00</span><span id="modal-audio-dur">0:33</span></div>
           </div>
         </div>
       </div>
@@ -1296,7 +1324,7 @@
 
   <!-- AUDIO ELEMENTS -->
   <audio id="ambient-night" loop preload="auto" src="../../assets/audio/case1_silent_night_master.mp3"></audio>
-  <audio id="night-recording" preload="metadata" src="../../assets/audio/exhibit-5-placeholder.mp3"></audio>
+  <audio id="night-recording" preload="metadata" src="../../assets/audio/exhibit-3-night-recording.mp3"></audio>
 
   <script>
   (function () {
@@ -1350,7 +1378,7 @@
         isStatement: false
       },
       cam940: {
-        kicker: "Veranda Camera · 9:40 PM",
+        kicker: "Veranda Camera · 9:40 PM (21:40)",
         title: "Possum on the veranda rail",
         src: "../../assets/video/veranda_cam_2140_possum_cam.mp4",
         vtt: "../../assets/video/captions/veranda_cam_2140_possum_cam.vtt",
@@ -1358,7 +1386,7 @@
         isStatement: false
       },
       cam1105: {
-        kicker: "Veranda Camera · 11:05 PM",
+        kicker: "Veranda Camera · 11:05 PM (23:05)",
         title: "Quiet veranda",
         src: "../../assets/video/veranda_cam_1105_take2_cam.mp4",
         vtt: "../../assets/video/captions/veranda_cam_1105_take2_cam.vtt",
@@ -1380,21 +1408,21 @@
         eyebrow: "Beat 1 of 4",
         shortLabel: "1",
         title: "The Quiet Veranda",
-        setup: "Watch the 9:40 PM and 11:05 PM veranda camera clips, then check Exhibit 2 and Exhibit 3.",
+        setup: "Watch the 9:40 PM (21:40) and 11:05 PM (23:05) veranda camera clips, then check Exhibit 2 and Exhibit 3. The camera stamps use a 24-hour clock.",
         question: "Why did Mr. Guinness stay completely silent at 11:05 PM?",
         options: [
-          { key: "A", text: "He was fast asleep and did not hear the footsteps pass." },
-          { key: "B", text: "The walker was frightened of him and tiptoed quietly by." },
+          { key: "A", text: "He was fast asleep, so the quiet sigh was only a dream." },
+          { key: "B", text: "The walker tiptoed past, so there was nothing to bark at." },
           { key: "C", text: "He knew the walker as the friend who fed him that day." },
-          { key: "D", text: "He was used to farm people walking past him at night." }
+          { key: "D", text: "He barks only at animals like the possum, never at people." }
         ],
         answer: "C",
         hint1: "Team Cat, ask Team Dog what Mr. Guinness does when a stranger walks by.",
         hint2: "Team Dog knows his rule about feeding. Team Cat saw who fed him at 4:00 PM.",
         resolution: "Mr. Guinness barked loudly at a possum on the veranda rail at 9:40 PM. At 11:05 PM he gave 0 barks, 1 quiet sigh, and never stood up. He only stays quiet for a hand that has fed him, and at 4:00 PM the visitor with the round camera case fed him on the veranda. Martin Keller's statement is now unlocked below.",
         media: [
-          { id: "cam940", kicker: "9:40 PM Clip", title: "Possum on veranda rail", thumb: "../../assets/img/nvr/cam02_2140.jpg" },
-          { id: "cam1105", kicker: "11:05 PM Clip", title: "Quiet veranda", thumb: "../../assets/img/nvr/cam02_2305.jpg" }
+          { id: "cam940", kicker: "9:40 PM (21:40) Clip", title: "Possum on veranda rail", thumb: "../../assets/img/nvr/cam02_2140.jpg" },
+          { id: "cam1105", kicker: "11:05 PM (23:05) Clip", title: "Quiet veranda", thumb: "../../assets/img/nvr/cam02_2305.jpg" }
         ],
         nextLabel: "Next: Beat 2"
       },
@@ -1426,17 +1454,17 @@
         shortLabel: "3",
         title: "The Nest",
         setup: "Look at Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Field Sheet), then hear Sam the Stoat.",
-        question: "What stood beside the nest, and what did it smell of?",
+        question: "What stood beside the nest, and why is Sam the Stoat ruled out?",
         options: [
-          { key: "A", text: "A square crate smelling of clean gloves and trap bait" },
-          { key: "B", text: "A long cooler smelling of diesel fuel and salt kelp" },
-          { key: "C", text: "A round case smelling of smoked beef and wool oil" },
-          { key: "D", text: "A round case smelling of diesel fuel and salt kelp" }
+          { key: "A", text: "A square crate smelling of gloves and trap bait. Sam left stoat musk at the nest." },
+          { key: "B", text: "A long cooler smelling of diesel and kelp. The egg was cracked open and eaten." },
+          { key: "C", text: "A round case smelling of smoked beef and wool oil. The moss is whole and there is no cracked shell, so a stoat did not carry off the 1-lb egg." },
+          { key: "D", text: "A round case smelling of diesel and kelp. Sam could have rolled the egg away." }
         ],
         answer: "C",
-        hint1: "Team Dog, ask Team Cat what shape was pressed into the mud.",
-        hint2: "Use the field sheet: Team Cat matches the shape, Team Dog matches the smell.",
-        resolution: "The mud beside the roots holds a smooth curved press, the print of a round case. It smells of smoked beef and warm sheep-wool oil. The moss is whole, there is no shell and no yolk, and Sam said a stoat would not leave only a missing egg.",
+        hint1: "Team Dog, ask Team Cat what shape was pressed into the mud, and whether the moss is torn.",
+        hint2: "Exhibit 7 says the egg is about 1 lb and 5 inches. A stoat would tear the moss or crack the shell. Match the curved press and the smell to one case.",
+        resolution: "The mud beside the roots holds a smooth curved press, the print of a round case. It smells of smoked beef and warm sheep-wool oil. The moss is whole, there is no shell and no yolk, and Exhibit 7 says the egg is about 5 inches long and 1 pound. A stoat could not haul that egg out without tearing the moss or cracking the shell, and Sam said a stoat would not leave only a missing egg. Sam is ruled out.",
         media: [
           { suspect: "sam", kicker: "Statement", title: "Sam the Stoat", thumb: "../box/assets/suspect_sam.jpg" }
         ],
@@ -1457,26 +1485,44 @@
         answer: "A",
         hint1: "Team Cat, ask Team Dog where Lexi's paw trail goes after the West Gate.",
         hint2: "Team Dog has two buildings. Team Cat has two warm buildings. Which one is on both lists?",
-        resolution: "Lexi's small paw trail forks at the West Gate and follows the smoked beef and warm sheep-wool oil scent to the Shearing Shed door. The shed glows warm even though its power switch went off at 10:50 PM. The Pig Barn is warm too, from the pigs' heat lamps, with Mozart playing.",
+        resolution: "Team Dog: Lexi's small paw trail and the smoked beef and warm sheep-wool oil scent fork at the West Gate, toward the Shearing Shed and the Food Barn. Team Cat: the Shearing Shed and the Pig Barn glow warm, and the shed glows even though its power switch went off at 10:50 PM. Only the Shearing Shed is on both lists.",
         hasNightAudio: true,
         nextLabel: "Next: Finale"
       },
       5: {
-        eyebrow: "Finale",
+        eyebrow: "Finale · Final Lock",
         shortLabel: "Finale",
-        title: "Why the Egg Is Safe",
-        setup: "Before you open the Shearing Shed door, compare Exhibit 7 and Martin's gear.",
-        question: "Why is the egg still alive?",
-        options: [
-          { key: "A", text: "The shed heater ran all night and warmed the floor" },
-          { key: "B", text: "The thick wool lining alone kept the egg warm" },
-          { key: "C", text: "A battery warmer and wool lining kept the case warm" },
-          { key: "D", text: "Lexi carried the egg back to the warm nest herself" }
+        title: "Name the Thief, Save the Egg",
+        setup: "Before you open the Shearing Shed door, put every card on the table: the suspect dossiers, Martin's field sketch, and Exhibit 7.",
+        parts: [
+          {
+            id: "who",
+            label: "Part A",
+            question: "Who took the kiwi egg?",
+            options: [
+              { key: "martin", text: "Martin Keller" },
+              { key: "hana", text: "DOC Ranger Hana" },
+              { key: "callum", text: "Callum" },
+              { key: "sam", text: "Sam the Stoat" }
+            ],
+            answer: "martin"
+          },
+          {
+            id: "why",
+            label: "Part B",
+            question: "Why is the egg still alive inside the unpowered Shearing Shed?",
+            options: [
+              { key: "A", text: "The shed heater ran all night and warmed the floor" },
+              { key: "B", text: "The thick wool lining alone kept the egg at 35.5°C" },
+              { key: "C", text: "The wool-lined case and its battery lens warmer held the 1-lb egg near 35.5°C" },
+              { key: "D", text: "Lexi carried the egg back to the warm nest herself" }
+            ],
+            answer: "C"
+          }
         ],
-        answer: "C",
-        hint1: "Team Cat, ask Team Dog what the camera case is lined with.",
-        hint2: "Team Dog smells warm wool. Team Cat saw a battery warmer in the lid. The shed power was off.",
-        resolution: "The round camera case is lined with warm wool and has a battery lens warmer in the lid. That kept the egg warm after the shed power switch went off at 10:50 PM. Martin is booked on the 5:30 AM boat.",
+        hint1: "Part A: who fed Mr. Guinness at 4:00 PM, and whose round case matches the curved press? Part B: Team Cat, ask Team Dog what the camera case is lined with.",
+        hint2: "Exhibit 7: the egg must stay near 35.5°C, and wool alone only slows cooling. The shed power went off at 10:50 PM, so something active kept it warm. Team Cat saw a battery warmer in the lid.",
+        resolution: "Martin Keller took the egg. His round camera case is lined with warm wool and has a battery lens warmer in the lid. Exhibit 7 says the egg must stay near 35.5°C, and after the shed power switch went off at 10:50 PM, wool alone could not hold that heat. The battery warmer did. Martin is booked on the 5:30 AM boat.",
         nextLabel: "Open the Shearing Shed"
       }
     };
@@ -1501,7 +1547,7 @@
           2: { solved: false, wrong: [], paw: false },
           3: { solved: false, wrong: [], paw: false },
           4: { solved: false, wrong: [], paw: false },
-          5: { solved: false, wrong: [], paw: false }
+          5: { solved: false, wrong: [], paw: false, pick: { who: null, why: null }, tries: 0, note: "" }
         }
       };
     }
@@ -1877,7 +1923,7 @@
     // ---------- Night Recording Audio Player (shared by Beat 4 + ?audio=night modal) ----------
     function syncAudioUI() {
       var cur = nightRec.currentTime || 0;
-      var dur = nightRec.duration || 18;
+      var dur = nightRec.duration || 33;
       var pct = dur > 0 ? Math.min(100, Math.round((cur / dur) * 100)) : 0;
       var playing = !nightRec.paused;
 
@@ -1921,7 +1967,7 @@
 
     modalAudioPlay.addEventListener("click", toggleNightRec);
     modalAudioSeek.addEventListener("input", function () {
-      var dur = nightRec.duration || 18;
+      var dur = nightRec.duration || 33;
       nightRec.currentTime = (Number(modalAudioSeek.value) / 100) * dur;
     });
 
@@ -2028,7 +2074,161 @@
       });
     }
 
+    // ---------- Finale: two-part final lock (Part A who + Part B how) ----------
+    function finaleState() {
+      var b = state.beats[5];
+      if (!b.pick || typeof b.pick !== "object") b.pick = { who: null, why: null };
+      if (typeof b.tries !== "number") b.tries = 0;
+      if (typeof b.note !== "string") b.note = "";
+      return b;
+    }
+
+    function renderFinale() {
+      var def = BEATS[5];
+      var bState = finaleState();
+      var tries = bState.tries;
+
+      var partsHtml = def.parts.map(function (part) {
+        var picked = bState.pick[part.id];
+        var opts = part.options.map(function (o) {
+          var isPicked = picked === o.key;
+          var isCorrect = bState.solved && o.key === part.answer;
+          var cls = "opt-btn" + (isPicked && !bState.solved ? " is-picked" : "") + (isCorrect ? " is-correct" : "");
+          return (
+            '<button class="' + cls + '" type="button" data-lock-part="' + part.id + '" data-lock-opt="' + o.key + '"' +
+              ' aria-pressed="' + (isPicked ? "true" : "false") + '"' + (bState.solved ? " disabled" : "") + '>' +
+              '<span class="opt-key">' + (isCorrect ? "✓" : (isPicked ? "●" : "○")) + '</span>' +
+              '<span>' + o.text + '</span>' +
+            '</button>'
+          );
+        }).join("");
+        return (
+          '<div class="lock-part">' +
+            '<span class="lock-part-label">' + part.label + '</span>' +
+            '<h3 class="question-label">' + part.question + '</h3>' +
+            '<div class="options-list">' + opts + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      var feedbackHtml = "";
+      if (!bState.solved && bState.note) {
+        feedbackHtml +=
+          '<div class="hint-box">' +
+            '<div class="hint-tag">Lock check</div>' +
+            '<div>' + bState.note + '</div>' +
+          '</div>';
+      }
+      if (!bState.solved && tries >= 1) {
+        feedbackHtml +=
+          '<div class="hint-box">' +
+            '<div class="hint-tag">Hint 1 · Ask the other team</div>' +
+            '<div>' + def.hint1 + '</div>' +
+          '</div>';
+      }
+      if (!bState.solved && tries >= 2) {
+        feedbackHtml +=
+          '<div class="hint-box">' +
+            '<div class="hint-tag">Hint 2 · Closer look</div>' +
+            '<div>' + def.hint2 + '</div>' +
+          '</div>';
+      }
+      if (bState.solved) {
+        var badge = bState.paw
+          ? "🐾 Paw earned · Solved without hints"
+          : (tries >= 3 ? "Finale resolved · Here is what happened" : "Solved");
+        feedbackHtml +=
+          '<div class="resolution-box">' +
+            '<div class="resolution-badge">' + badge + '</div>' +
+            '<p>' + def.resolution + '</p>' +
+            '<div class="resolution-actions">' +
+              '<button id="btn-next-beat" class="btn btn-primary" type="button">' + def.nextLabel + '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var ready = !!(bState.pick.who && bState.pick.why);
+      var submitHtml = bState.solved ? "" :
+        '<div class="lock-actions">' +
+          '<button id="btn-lock-submit" class="btn btn-primary" type="button"' + (ready ? "" : " disabled") + '>Check the Final Lock</button>' +
+          (ready ? "" : '<span class="beat-setup" style="margin:0;">Pick one answer in Part A and one in Part B.</span>') +
+        '</div>';
+
+      beatPanel.innerHTML =
+        '<div class="beat-head">' +
+          '<p class="eyebrow">' + def.eyebrow + '</p>' +
+          '<h2>' + def.title + '</h2>' +
+          '<p class="beat-setup">' + def.setup + '</p>' +
+        '</div>' +
+        '<div class="question-box">' +
+          partsHtml +
+          submitHtml +
+          (feedbackHtml ? '<div class="feedback-area">' + feedbackHtml + '</div>' : '') +
+        '</div>';
+
+      beatPanel.querySelectorAll("[data-lock-part]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (bState.solved) return;
+          bState.pick[btn.getAttribute("data-lock-part")] = btn.getAttribute("data-lock-opt");
+          saveState();
+          renderHub();
+        });
+      });
+
+      var btnSubmit = document.getElementById("btn-lock-submit");
+      if (btnSubmit) {
+        btnSubmit.addEventListener("click", function () {
+          if (bState.solved || !bState.pick.who || !bState.pick.why) return;
+          var whoOk = bState.pick.who === def.parts[0].answer;
+          var whyOk = bState.pick.why === def.parts[1].answer;
+          if (whoOk && whyOk) {
+            bState.solved = true;
+            bState.paw = (tries === 0);
+            bState.note = "";
+          } else {
+            bState.tries = tries + 1;
+            if (whoOk) {
+              bState.note = "Part A is right. Part B is not yet: Exhibit 7 says the egg must stay near 35.5°C. The shed power went off at 10:50 PM, so ask what kept the case itself warm.";
+              bState.pick.why = null;
+            } else if (whyOk) {
+              bState.note = "Part B is right. Part A is not yet: who had the round case, and who fed Mr. Guinness smoked beef at 4:00 PM?";
+              bState.pick.who = null;
+            } else {
+              bState.note = "Neither part is right yet. Go back over the dossiers, the nest, and Exhibit 7 together.";
+              bState.pick.who = null;
+              bState.pick.why = null;
+            }
+            if (bState.tries >= 3) {
+              bState.solved = true;
+              bState.paw = false;
+              bState.note = "";
+              bState.pick.who = def.parts[0].answer;
+              bState.pick.why = def.parts[1].answer;
+            }
+          }
+          saveState();
+          renderHub();
+        });
+      }
+
+      var btnNext = document.getElementById("btn-next-beat");
+      if (btnNext) {
+        btnNext.addEventListener("click", function () {
+          state.step = 6;
+          state.maxStep = 6;
+          saveState();
+          openVideoOverlay(MEDIA.ending, {
+            closeLabel: "Continue to Case Closed",
+            onClose: function () {
+              renderHub();
+            }
+          });
+        });
+      }
+    }
+
     function renderBeat(num) {
+      if (num === 5) { renderFinale(); return; }
       var def = BEATS[num];
       var bState = state.beats[num];
       var wrongCount = bState.wrong.length;
@@ -2053,7 +2253,7 @@
               '<div class="audio-track">' +
                 '<div class="audio-title">Exhibit 3 · Pig Barn Night Recording</div>' +
                 '<input id="b4-audio-seek" type="range" min="0" max="100" value="0" aria-label="Night recording position">' +
-                '<div class="audio-times"><span id="b4-audio-cur">0:00</span><span id="b4-audio-dur">0:18</span></div>' +
+                '<div class="audio-times"><span id="b4-audio-cur">0:00</span><span id="b4-audio-dur">0:33</span></div>' +
               '</div>' +
             '</div>' +
           '</div>';
@@ -2134,7 +2334,7 @@
         var b4Seek = document.getElementById("b4-audio-seek");
         b4Play.addEventListener("click", toggleNightRec);
         b4Seek.addEventListener("input", function () {
-          var dur = nightRec.duration || 18;
+          var dur = nightRec.duration || 33;
           nightRec.currentTime = (Number(b4Seek.value) / 100) * dur;
         });
         syncAudioUI();
@@ -2205,6 +2405,8 @@
           '<p class="eyebrow">Case 1 · The Silent Night</p>' +
           '<h2 style="margin:0 0 12px; font-family:var(--serif); font-size:clamp(26px, 4.5vw, 34px);">Case Closed!</h2>' +
           '<p>Before dawn, the teams open the Shearing Shed. Lexi, the small Shih Tzu from Mr. Guinness&#39;s dog troupe, is curled up safe <strong>inside</strong> Martin&#39;s open wool-lined camera case, keeping the kiwi egg warm. The egg goes back to the grove, still safe.</p>' +
+          '<p>The recording heard a zipper snap at 11:12 PM, yet the case was found open: in the Shearing Shed, Martin cracked the zipper to check the battery warmer&#39;s dial, and little Lexi squeezed under the warped shed gap and curled up beside the warm egg.</p>' +
+          '<p>The thief was <strong>Martin Keller</strong>. His magazine deadline was only a cover story. The folded courier slip in his field bag named a <strong>$30,000 private buyer</strong> and the <strong>5:30 AM water-taxi pickup</strong>, the same collector price as the Briefing Letter. His wool-lined case and battery lens warmer kept the egg near 35.5°C after the shed power went off at 10:50 PM.</p>' +
           '<p>At 5:30 AM, DOC Ranger Hana meets the water taxi at the jetty and stops Martin Keller before he leaves. Ranger Hana was on the East Ridge, Callum stayed on his boat in the cove, and Sam was down by the lower paddock fence.</p>' +
           '<p>And the biggest clue all night? The bark Mr. Guinness didn&#39;t give. He barked loudly at a possum on the veranda rail at 9:40 PM, yet at 11:05 PM he gave 0 barks, 1 quiet sigh, and never stood up, because the walker was the friend who fed him smoked beef strips that afternoon. That is the Silent Night.</p>' +
           '<div class="ending-paws">' +

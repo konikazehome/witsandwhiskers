@@ -5,6 +5,33 @@
   var trayButtons = Array.prototype.slice.call(document.querySelectorAll("[data-piece-target]"));
   var lensButtons = Array.prototype.slice.call(document.querySelectorAll("[data-lens-btn]"));
   var currentLens = "none";
+  var teamLens = null; // "dog" or "cat" when opened from the Playtest Hub team picker
+  var teamBadge = document.querySelector("[data-team-badge]");
+
+  function teamFromUrl() {
+    var q = new URLSearchParams(location.search);
+    var t = (q.get("team") || q.get("lens") || "").toLowerCase();
+    if (t === "dog" || t === "red") return "dog";
+    if (t === "cat" || t === "blue") return "cat";
+    return null;
+  }
+
+  function renderTeamBadge() {
+    if (!teamBadge) return;
+    if (!teamLens) { teamBadge.hidden = true; return; }
+    teamBadge.hidden = false;
+    teamBadge.setAttribute("data-team", teamLens);
+    var name = teamLens === "dog" ? "Red Team · Team Dog" : "Blue Team · Team Cat";
+    var lens = teamLens === "dog" ? "red lenses" : "cyan lenses";
+    var sees = teamLens === "dog" ? "cyan ink: scents, tracks, and the veranda log" : "red ink: moonlight, lights, and shapes";
+    var status = currentLens === teamLens
+      ? "Your " + lens + " are on. The other team's hidden clues stay hidden."
+      : (currentLens === "none"
+        ? "Naked Eye is on, so both teams' hidden clues show. Switch back before the other team looks."
+        : "You are previewing the other team's lens. Switch back to your own team when done.");
+    teamBadge.innerHTML = "<strong>Viewing as " + name + "</strong><span>You read the " + sees + ". " + status + "</span>";
+    document.body.setAttribute("data-team", teamLens);
+  }
 
   function setLens(mode) {
     if (mode !== "dog" && mode !== "cat") mode = "none";
@@ -30,6 +57,7 @@
     document.querySelectorAll(".layer-cat").forEach(function (el) {
       el.setAttribute("aria-hidden", mode === "dog" ? "true" : "false");
     });
+    renderTeamBadge();
   }
 
   function showPiece(id, resetLens) {
@@ -41,8 +69,9 @@
       button.setAttribute("aria-current", button.getAttribute("data-piece-target") === id ? "true" : "false");
     });
     if (resetLens !== false) {
-      // Item 14: always reset lens view to Naked Eye when switching cards
-      setLens("none");
+      // Item 14: always reset lens view to Naked Eye when switching cards.
+      // A team device keeps its own team's lens on, so the other team's clues never flash up.
+      setLens(teamLens || "none");
     }
     try { sessionStorage.setItem("ww-box-piece", id); } catch (err) {}
   }
@@ -159,5 +188,7 @@
   if (!requested) {
     try { startPiece = sessionStorage.getItem("ww-box-piece") || "briefing"; } catch (err) {}
   }
+  teamLens = teamFromUrl();
   showPiece(startPiece, true);
+  if (teamLens) setLens(teamLens);
 })();
