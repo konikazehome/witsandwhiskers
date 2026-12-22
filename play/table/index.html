@@ -354,6 +354,100 @@
       .opening-replay { letter-spacing: 0.12em; }
     }
 
+
+    /* ---------- Live View: South Fence Posts ---------- */
+    .hub-links { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 2px; }
+    .hub-links .replay-briefing { margin-left: 0; }
+    .live-open {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 26px;
+      font-family: var(--serif); font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber-soft); border-radius: 999px;
+      background: rgba(217, 168, 92, 0.04);
+      transition: background 0.35s, box-shadow 0.35s, color 0.35s;
+    }
+    .live-open:hover, .live-open:active { background: rgba(217, 168, 92, 0.12); box-shadow: 0 0 30px rgba(217, 168, 92, 0.16); color: #f1c98a; }
+    .live-open .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--moon); box-shadow: 0 0 10px rgba(201, 211, 220, 0.8); }
+
+    .live {
+      position: fixed; inset: 0; z-index: 980;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 18px 18px 20px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(150, 170, 190, 0.08), transparent 72%),
+        #03050a;
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    .live.is-on { opacity: 1; }
+    .live-top {
+      width: min(100%, 1280px);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .live-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .live-where {
+      margin: 0; font-family: var(--serif); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--amber-soft);
+    }
+    .live-banner {
+      margin: 0; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(19px, 2.3vw, 27px); letter-spacing: 0.03em; color: var(--ink);
+    }
+    .live-close {
+      flex: 0 0 auto;
+      padding: 10px 22px;
+      font-family: var(--serif); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px;
+      transition: color 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .live-close:hover, .live-close:active { color: var(--amber); border-color: var(--amber-soft); background: rgba(217, 168, 92, 0.08); }
+    .live-stage {
+      position: relative;
+      width: min(100%, 1280px, calc((100dvh - 190px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: #000;
+      box-shadow: 0 0 0 1px rgba(201, 211, 220, 0.14), 0 0 70px rgba(150, 170, 190, 0.08);
+      overflow: hidden;
+    }
+    .live-stage video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; display: block; background: #000;
+      opacity: 0; pointer-events: none;
+    }
+    .live-stage video.is-active { opacity: 1; }
+    .live-toggle {
+      display: inline-flex; align-items: stretch;
+      border: 1px solid rgba(201, 211, 220, 0.22); border-radius: 999px;
+      overflow: hidden; background: rgba(255, 255, 255, 0.015);
+    }
+    .live-toggle button {
+      padding: 11px 26px;
+      font-family: var(--serif); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-dim);
+      border-right: 1px solid rgba(201, 211, 220, 0.14);
+      transition: color 0.25s, background 0.25s;
+      white-space: nowrap;
+    }
+    .live-toggle button:last-child { border-right: 0; }
+    .live-toggle button:hover { color: var(--ink); }
+    .live-toggle button[aria-pressed="true"] { color: var(--ink); background: rgba(201, 211, 220, 0.1); }
+    .live-toggle button[data-live="dog"][aria-pressed="true"] { color: #ff8a78; background: rgba(224, 96, 79, 0.16); }
+    .live-toggle button[data-live="cat"][aria-pressed="true"] { color: #7fd0f2; background: rgba(79, 184, 230, 0.16); }
+    .live-toggle button[data-live="dog"] { color: rgba(224, 96, 79, 0.75); }
+    .live-toggle button[data-live="cat"] { color: rgba(79, 184, 230, 0.75); }
+    @media (max-width: 700px) {
+      .live { gap: 12px; padding: 12px 10px 14px; }
+      .live-top { flex-wrap: wrap; justify-content: center; text-align: center; }
+      .live-head { align-items: center; }
+      .live-close { padding: 8px 16px; font-size: 13px; letter-spacing: 0.12em; }
+      .live-stage { width: min(100%, calc((100dvh - 230px) * 16 / 9)); }
+      .live-toggle { width: 100%; }
+      .live-toggle button { flex: 1 1 0; padding: 10px 6px; font-size: 13px; letter-spacing: 0.06em; }
+      .live-open { padding: 8px 18px; font-size: 13px; letter-spacing: 0.12em; white-space: nowrap; }
+    }
+    @media (max-height: 960px) {
+      .live-open { padding: 7px 22px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
     }
@@ -387,7 +481,10 @@
       <p class="eyebrow">Case 1</p>
       <h2>The Silent Night</h2>
       <div class="hub-rule"></div>
-      <button class="replay-briefing" id="replay-briefing" type="button">▶ Play Opening Briefing</button>
+      <div class="hub-links">
+        <button class="live-open" id="live-open" type="button"><span class="live-dot" aria-hidden="true"></span>Live View — South Fence Posts</button>
+        <button class="replay-briefing" id="replay-briefing" type="button">▶ Play Opening Briefing</button>
+      </div>
     </header>
 
     <div class="stages">
@@ -495,6 +592,27 @@
       <button type="button" id="nvr-close" aria-label="Close">✕ Close</button>
     </div>
   </div>
+
+  <!-- Live View: South Fence Posts -->
+  <section class="live" id="live" role="dialog" aria-modal="true" aria-labelledby="live-banner" hidden>
+    <div class="live-top">
+      <div class="live-head">
+        <p class="live-where">South Fence Posts · 11:05 PM</p>
+        <p class="live-banner" id="live-banner">Put on your glasses when looking at the live view.</p>
+      </div>
+      <button class="live-close" id="live-close" type="button">← Back to Table Hub</button>
+    </div>
+    <div class="live-stage" id="live-stage">
+      <video class="is-active" data-live-view="plain" muted loop playsinline preload="none" src="../../assets/video/mitch_live_plain.mp4" aria-label="South Fence Posts, no glasses"></video>
+      <video data-live-view="dog" muted loop playsinline preload="none" src="../../assets/video/mitch_live_dog.mp4" aria-label="South Fence Posts, Team Dog view"></video>
+      <video data-live-view="cat" muted loop playsinline preload="none" src="../../assets/video/mitch_live_cat.mp4" aria-label="South Fence Posts, Team Cat view"></video>
+    </div>
+    <div class="live-toggle" role="group" aria-label="Choose a view">
+      <button type="button" data-live="plain" aria-pressed="true">No Glasses</button>
+      <button type="button" data-live="dog" aria-pressed="false">Team Dog (Red)</button>
+      <button type="button" data-live="cat" aria-pressed="false">Team Cat (Blue)</button>
+    </div>
+  </section>
 
   <!-- Case Closed -->
   <div class="closed" id="closed" hidden>
@@ -740,6 +858,91 @@
       render();
       requestAnimationFrame(function () { hub.classList.add("is-visible"); });
     }
+
+    /* ---------- Live View: South Fence Posts ---------- */
+    var live = $("#live"), liveOpen = $("#live-open"), liveClose = $("#live-close");
+    var liveVideos = $$("#live-stage video"), liveButtons = $$(".live-toggle button");
+    var liveCurrent = "plain", liveSyncTimer = null, liveLoaded = false;
+
+    function liveVideo(name) {
+      for (var i = 0; i < liveVideos.length; i++) {
+        if (liveVideos[i].getAttribute("data-live-view") === name) return liveVideos[i];
+      }
+      return liveVideos[0];
+    }
+    function liveDuration(v) { return (v.duration && isFinite(v.duration)) ? v.duration : 7.041667; }
+    function livePlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    /* Keep the hidden views locked to the visible one so a switch never jumps. */
+    function liveDiff(a, b, dur) {
+      var d = a - b;
+      if (d > dur / 2) d -= dur;
+      if (d < -dur / 2) d += dur;
+      return d;
+    }
+    function liveSync() {
+      if (live.hidden) return;
+      var lead = liveVideo(liveCurrent);
+      if (lead.readyState < 2) return;
+      var dur = liveDuration(lead);
+      liveVideos.forEach(function (v) {
+        if (v === lead) { v.playbackRate = 1; return; }
+        if (!lead.paused && v.paused) livePlay(v);
+        if (lead.paused && !v.paused) v.pause();
+        if (v.readyState < 2) return;
+        var d = liveDiff(v.currentTime, lead.currentTime, dur);
+        if (Math.abs(d) > 0.5) {
+          /* far off (for example after the tab was in the background): jump once */
+          try { v.currentTime = lead.currentTime; } catch (e) {}
+          v.playbackRate = 1;
+        } else if (Math.abs(d) > 0.025) {
+          /* gently slow down or speed up to catch the visible view */
+          v.playbackRate = d > 0 ? 0.92 : 1.08;
+        } else {
+          v.playbackRate = 1;
+        }
+      });
+    }
+    function liveSelect(name) {
+      var from = liveVideo(liveCurrent), to = liveVideo(name);
+      to.playbackRate = 1;
+      if (to !== from && from.readyState >= 2 && to.readyState >= 2) {
+        var d = liveDiff(to.currentTime, from.currentTime, liveDuration(from));
+        /* followers already track the visible view; only correct a real gap */
+        if (Math.abs(d) > 0.15) { try { to.currentTime = from.currentTime % liveDuration(from); } catch (e) {} }
+      }
+      if (from.paused) { to.pause(); } else { livePlay(to); }
+      liveVideos.forEach(function (v) { v.classList.toggle("is-active", v === to); });
+      liveButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-live") === name ? "true" : "false"); });
+      liveCurrent = name;
+    }
+    function openLive() {
+      if (!liveLoaded) { liveVideos.forEach(function (v) { v.preload = "auto"; v.load(); }); liveLoaded = true; }
+      live.hidden = false;
+      liveSelect("plain");
+      liveVideos.forEach(function (v) { v.playbackRate = 1; try { v.currentTime = 0; } catch (e) {} livePlay(v); });
+      requestAnimationFrame(function () { live.classList.add("is-on"); });
+      clearInterval(liveSyncTimer);
+      liveSyncTimer = setInterval(liveSync, 200);
+      if (night.paused && !state.closed) startNight();
+      liveClose.focus({ preventScroll: true });
+    }
+    function closeLive() {
+      clearInterval(liveSyncTimer); liveSyncTimer = null;
+      liveVideos.forEach(function (v) { v.pause(); });
+      live.classList.remove("is-on");
+      setTimeout(function () { live.hidden = true; }, 500);
+      if (night.paused && !state.closed) startNight();
+      liveOpen.focus({ preventScroll: true });
+    }
+    liveOpen.addEventListener("click", openLive);
+    liveClose.addEventListener("click", closeLive);
+    liveButtons.forEach(function (b) {
+      b.addEventListener("click", function () { liveSelect(b.getAttribute("data-live")); });
+    });
+    live.addEventListener("click", function (e) { if (e.target === live) closeLive(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !live.hidden && live.classList.contains("is-on")) closeLive();
+    });
 
     /* ---------- Begin ---------- */
     $("#begin").addEventListener("click", function () {
