@@ -2,17 +2,18 @@
   "use strict";
 
   var pieces = Array.prototype.slice.call(document.querySelectorAll("[data-piece]"));
-  var trayButtons = Array.prototype.slice.call(document.querySelectorAll("[data-piece-target]"));
+  var trayButtons = Array.prototype.slice.call(document.querySelectorAll(".box-tray [data-piece-target]"));
+  var allPieceTriggers = Array.prototype.slice.call(document.querySelectorAll("[data-piece-target]"));
   var lensButtons = Array.prototype.slice.call(document.querySelectorAll("[data-lens-btn]"));
   var currentLens = "none";
-  var teamLens = null; // "dog" or "cat" when opened from the Playtest Hub team picker
+  var teamLens = null; // "dog" or "cat" when opened from the Play hub team picker
   var teamBadge = document.querySelector("[data-team-badge]");
 
   function teamFromUrl() {
     var q = new URLSearchParams(location.search);
     var t = (q.get("team") || q.get("lens") || "").toLowerCase();
     if (t === "dog" || t === "red") return "dog";
-    if (t === "cat" || t === "blue") return "cat";
+    if (t === "cat" || t === "blue" || t === "cyan") return "cat";
     return null;
   }
 
@@ -21,16 +22,59 @@
     if (!teamLens) { teamBadge.hidden = true; return; }
     teamBadge.hidden = false;
     teamBadge.setAttribute("data-team", teamLens);
-    var name = teamLens === "dog" ? "Red Team · Team Dog" : "Blue Team · Team Cat";
-    var lens = teamLens === "dog" ? "red lenses" : "cyan lenses";
-    var sees = teamLens === "dog" ? "cyan ink: scents, tracks, and the veranda log" : "red ink: moonlight, lights, and shapes";
+    var name = teamLens === "dog" ? "Team Dog · Red Lens" : "Team Cat · Cyan Lens";
+    var sees = teamLens === "dog"
+      ? "cyan ink: scents, tracks, and Mr. Guinness's veranda rule"
+      : "red ink: moonlight, lights, and shapes";
     var status = currentLens === teamLens
-      ? "Your " + lens + " are on. The other team's hidden clues stay hidden."
+      ? "Your lens preview is active. Tap the glasses icon on any card to toggle that card independently."
       : (currentLens === "none"
-        ? "Naked Eye is on, so both teams' hidden clues show. Switch back before the other team looks."
-        : "You are previewing the other team's lens. Switch back to your own team when done.");
+        ? "Naked Eye is active (camouflage hides both ink layers). Tap any card's glasses icon or the preview bar to decode."
+        : "You are previewing the other team's lens. Switch back to " + name + " when done.");
     teamBadge.innerHTML = "<strong>Viewing as " + name + "</strong><span>You read the " + sees + ". " + status + "</span>";
     document.body.setAttribute("data-team", teamLens);
+  }
+
+  function effectiveLensForPiece(piece) {
+    var override = piece.getAttribute("data-card-lens");
+    if (override === "none" || override === "dog" || override === "cat") return override;
+    return currentLens;
+  }
+
+  function syncPieceLensUI(piece) {
+    var eff = effectiveLensForPiece(piece);
+    piece.classList.toggle("card-lens-none", eff === "none");
+    piece.classList.toggle("card-lens-dog", eff === "dog");
+    piece.classList.toggle("card-lens-cat", eff === "cat");
+
+    piece.querySelectorAll(".layer-dog").forEach(function (el) {
+      el.setAttribute("aria-hidden", eff === "cat" ? "true" : "false");
+    });
+    piece.querySelectorAll(".layer-cat").forEach(function (el) {
+      el.setAttribute("aria-hidden", eff === "dog" ? "true" : "false");
+    });
+
+    var toggle = piece.querySelector("[data-card-lens-toggle]");
+    if (toggle) {
+      var active = eff !== "none";
+      toggle.setAttribute("aria-pressed", active ? "true" : "false");
+      toggle.setAttribute("data-active-lens", eff);
+      var labelSpan = toggle.querySelector("[data-card-lens-label]");
+      if (labelSpan) {
+        labelSpan.textContent = eff === "dog" ? "Red Lens" : eff === "cat" ? "Cyan Lens" : "Glasses Off";
+      }
+      var title = eff === "dog"
+        ? "Red Lens active on this card — tap to switch"
+        : eff === "cat"
+          ? "Cyan Lens active on this card — tap to turn off"
+          : "Tap to put decoder glasses on this card";
+      toggle.setAttribute("title", title);
+      toggle.setAttribute("aria-label", title);
+    }
+  }
+
+  function syncAllPieces() {
+    pieces.forEach(syncPieceLensUI);
   }
 
   function setLens(mode) {
@@ -40,6 +84,11 @@
     document.body.classList.toggle("lens-none", mode === "none");
     document.body.classList.toggle("lens-dog", mode === "dog");
     document.body.classList.toggle("lens-cat", mode === "cat");
+
+    // Clear per-card overrides when user picks a global preview bar mode so the bar responds predictably
+    pieces.forEach(function (piece) {
+      piece.removeAttribute("data-card-lens");
+    });
 
     lensButtons.forEach(function (btn) {
       var active = btn.getAttribute("data-lens-btn") === mode;
@@ -51,16 +100,29 @@
       theme.setAttribute("content", mode === "cat" ? "#07161a" : mode === "dog" ? "#1a0d0c" : "#0b221e");
     }
 
-    document.querySelectorAll(".layer-dog").forEach(function (el) {
-      el.setAttribute("aria-hidden", mode === "cat" ? "true" : "false");
-    });
-    document.querySelectorAll(".layer-cat").forEach(function (el) {
-      el.setAttribute("aria-hidden", mode === "dog" ? "true" : "false");
-    });
+    try { sessionStorage.setItem("ww-box-lens", mode); } catch (err) {}
+    syncAllPieces();
     renderTeamBadge();
   }
 
-  function showPiece(id, resetLens) {
+  function toggleCardLens(piece) {
+    var x = window.scrollX;
+    var y = window.scrollY;
+    var eff = effectiveLensForPiece(piece);
+    var next;
+    if (teamLens) {
+      // In a team-specific view, toggle cleanly between this team's lens and Naked Eye on this card
+      next = eff === teamLens ? "none" : teamLens;
+    } else {
+      // In shared preview mode, cycle Naked Eye -> Red Lens (Dog) -> Cyan Lens (Cat) -> Naked Eye
+      next = eff === "none" ? "dog" : eff === "dog" ? "cat" : "none";
+    }
+    piece.setAttribute("data-card-lens", next);
+    syncPieceLensUI(piece);
+    if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+  }
+
+  function showPiece(id) {
     if (!document.querySelector('[data-piece="' + id + '"]')) id = "briefing";
     pieces.forEach(function (piece) {
       piece.hidden = piece.getAttribute("data-piece") !== id;
@@ -68,11 +130,8 @@
     trayButtons.forEach(function (button) {
       button.setAttribute("aria-current", button.getAttribute("data-piece-target") === id ? "true" : "false");
     });
-    if (resetLens !== false) {
-      // Item 14: always reset lens view to Naked Eye when switching cards.
-      // A team device keeps its own team's lens on, so the other team's clues never flash up.
-      setLens(teamLens || "none");
-    }
+    // D6 fix: preserve the user's chosen lens state when switching cards (never snap back to teamLens)
+    syncAllPieces();
     try { sessionStorage.setItem("ww-box-piece", id); } catch (err) {}
   }
 
@@ -96,9 +155,9 @@
     if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
   }
 
-  trayButtons.forEach(function (button) {
+  allPieceTriggers.forEach(function (button) {
     button.addEventListener("click", function () {
-      showPiece(button.getAttribute("data-piece-target"), true);
+      showPiece(button.getAttribute("data-piece-target"));
     });
   });
 
@@ -109,6 +168,13 @@
   });
 
   pieces.forEach(function (piece) {
+    var cardToggle = piece.querySelector("[data-card-lens-toggle]");
+    if (cardToggle) {
+      cardToggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        toggleCardLens(piece);
+      });
+    }
     var flip = piece.querySelector("[data-flip]");
     if (flip) {
       flip.addEventListener("click", function () {
@@ -181,7 +247,7 @@
   try { envelopeOpen = sessionStorage.getItem("ww-box-envelope") === "open"; } catch (err) {}
   setEnvelope(envelopeOpen);
 
-  // Support optional #piece hash or ?piece= deep link
+  // Support optional ?piece= deep link
   var urlParams = new URLSearchParams(location.search);
   var requested = urlParams.get("piece");
   var startPiece = requested || "briefing";
@@ -189,6 +255,9 @@
     try { startPiece = sessionStorage.getItem("ww-box-piece") || "briefing"; } catch (err) {}
   }
   teamLens = teamFromUrl();
-  showPiece(startPiece, true);
-  if (teamLens) setLens(teamLens);
+  var savedLens = null;
+  try { savedLens = sessionStorage.getItem("ww-box-lens"); } catch (err) {}
+  var initialLens = teamLens || (savedLens === "dog" || savedLens === "cat" || savedLens === "none" ? savedLens : "none");
+  setLens(initialLens);
+  showPiece(startPiece);
 })();

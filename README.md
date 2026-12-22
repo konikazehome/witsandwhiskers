@@ -17,7 +17,7 @@ No build step. HTML, CSS, and a little JavaScript. Host the repository root as-i
 | `/c1/` | Case 1 Companion Hub |
 | `/c1/soundtrack/` | Box-lid QR · ambient soundtrack |
 | `/c1/exhibit-5/` | Exhibit 5 · Pig Barn Mozart Night Recording |
-| `/c1/exhibit-6/` | Exhibit 6 · Mitch's 10 Fence Posts Moonlight Clip |
+| `/c1/exhibit-6/` | Exhibit 6 · Miles's 10 Fence Posts Moonlight Clip |
 
 Links and assets use relative paths, so the same files work at `witsandwhiskers.com`, a Cloudflare Pages preview, GitHub Pages, or a local server.
 

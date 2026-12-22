@@ -805,10 +805,4 @@ body.box-page {
   background: #1b2a24;
 }
 
-/* Team Dog / Team Cat screens: the physical glasses and sealed envelope belong to the retail box only */
-html:not(.retail-box) [data-piece-target="glasses"],
-html:not(.retail-box) [data-piece-target="envelope"],
-html:not(.retail-box) [data-piece="glasses"],
-html:not(.retail-box) [data-piece="envelope"] {
-  display: none !important;
-}
+/* Physical glasses and sealed envelope remain accessible in all box views */
