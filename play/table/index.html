@@ -1197,20 +1197,21 @@
       height: 100%;
       pointer-events: none;
     }
-    .live-scene-svg .ld-dog { opacity: 0.72; transition: opacity 0.2s ease; }
-    .live-scene-svg .ld-cat { opacity: 0.72; transition: opacity 0.2s ease; }
-    .live-scene-svg .live-camo { opacity: 0.44; transition: opacity 0.2s ease; }
-    .live-scene-svg .ld-dog-stroke { stroke: #39e5f5; fill: none; filter: drop-shadow(0 0 4px rgba(10,30,36,0.9)); }
-    .live-scene-svg .ld-dog-fill { fill: #39e5f5; }
-    .live-scene-svg .ld-cat-fill { fill: #ff6b6b; filter: drop-shadow(0 0 8px rgba(255,95,95,0.95)); }
+    /* Additive light physics on dark backlit screen: Red lens passes RED light (Dog), Cyan lens passes CYAN light (Cat) */
+    .live-scene-svg .ld-dog { opacity: 0.42; transition: opacity 0.2s ease; }
+    .live-scene-svg .ld-cat { opacity: 0.42; transition: opacity 0.2s ease; }
+    .live-scene-svg .live-camo { opacity: 0.62; transition: opacity 0.2s ease; }
+    .live-scene-svg .ld-dog-stroke { stroke: #ff3b3b; fill: none; filter: drop-shadow(0 0 5px rgba(255,59,59,0.75)); }
+    .live-scene-svg .ld-dog-fill { fill: #ff3b3b; }
+    .live-scene-svg .ld-cat-fill { fill: #26d9e8; filter: drop-shadow(0 0 8px rgba(38,217,232,0.85)); }
     .live-card[data-live-mode="dog"] .live-scene-svg .ld-cat,
     .live-card[data-live-mode="dog"] .live-scene-svg .live-camo { opacity: 0 !important; visibility: hidden !important; }
     .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog { opacity: 1 !important; visibility: visible !important; }
-    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-stroke { stroke: #7ef9ff !important; stroke-width: 7px; }
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-stroke { stroke: #ff5c5c !important; stroke-width: 7px; filter: drop-shadow(0 0 8px rgba(255,70,70,0.95)); }
     .live-card[data-live-mode="cat"] .live-scene-svg .ld-dog,
     .live-card[data-live-mode="cat"] .live-scene-svg .live-camo { opacity: 0 !important; visibility: hidden !important; }
     .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat { opacity: 1 !important; visibility: visible !important; }
-    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-fill { fill: #ffb347 !important; filter: drop-shadow(0 0 12px rgba(255,180,60,1)); }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-fill { fill: #39f0ff !important; filter: drop-shadow(0 0 12px rgba(57,240,255,1)); }
 
     .live-pins {
       position: absolute;
@@ -1501,12 +1502,13 @@
     .slip-optic {
       position: relative;
       display: grid;
+      align-items: center;
       border-radius: 6px;
-      border: 1.2px solid #8a7553;
+      border: 1.5px solid #8a7553;
       background: #ebe3d1;
-      padding: 14px 14px;
+      padding: 22px 20px;
       overflow: hidden;
-      min-height: 68px;
+      min-height: 98px;
     }
     .slip-box[data-slip-mode="dog"] .slip-optic { background: #f4ccc5; }
     .slip-box[data-slip-mode="cat"] .slip-optic { background: #c5ebef; }
@@ -1515,9 +1517,10 @@
       position: relative;
       z-index: 1;
       font-family: 'Nunito Sans', system-ui, sans-serif;
-      font-size: clamp(14px, 3.8vw, 17px);
+      font-size: clamp(18px, 4.8vw, 24px);
       font-weight: 800;
-      line-height: 1.52;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
       user-select: none;
       -webkit-user-select: none;
       pointer-events: none;
@@ -1637,6 +1640,19 @@
     .pt-fb-status { min-height: 1.3em; font-weight: 700; font-size: 14px; margin: 8px 0 0 !important; color: #a7f3d0; }
     .pt-fb-status.is-err { color: #ffb4a8; }
     .pt-fb-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .pt-player-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+      margin: 14px auto 0; padding: 7px 12px; border-radius: 10px;
+      background: rgba(244, 232, 208, 0.08); border: 1px solid rgba(198, 161, 91, 0.35);
+      font-size: 12.5px; color: #e7d9bf; max-width: 100%;
+    }
+    .pt-player-bar[hidden] { display: none; }
+    .pt-player-bar strong { color: #f6ebd6; word-break: break-all; }
+    .pt-switch-btn {
+      background: transparent; border: 1px solid rgba(228, 201, 138, 0.55); color: #f0cf88;
+      border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .pt-switch-btn:hover { background: rgba(228, 201, 138, 0.14); }
 </style>
 </head>
 <body>
@@ -1678,6 +1694,11 @@
         </div>
       </div>
 
+      <div id="pt-player-bar" class="pt-player-bar" hidden>
+        <span>Playing as <strong id="pt-player-email"></strong></span>
+        <button type="button" id="pt-switch-player" class="pt-switch-btn">Switch player</button>
+      </div>
+
       <div class="start-footer">
         <a href="../box/">Box &amp; Cards</a>
         <a href="../">All Play Modes</a>
@@ -1709,7 +1730,7 @@
         <div id="live-stage" class="live-scene-wrap" data-live-mode="both">
           <div class="live-decoder-head">
             <span>Miles's Fence-Post Live View · South Island Sheep Farm</span>
-            <span class="live-decoder-sub">Red Lens (Dog) = Cyan trails · Cyan Lens (Cat) = Red night glows</span>
+            <span class="live-decoder-sub">Dark scene: Red light = Dog · Cyan light = Cat · Pale band: Subtractive ink</span>
           </div>
           <div class="live-painting-box">
             <img class="live-painting-img" src="../../assets/img/live-farm-night.webp" alt="Moonlit watercolor illustration of the South Island sheep farm viewed from the south fence posts" width="1120" height="630">
@@ -1871,7 +1892,7 @@
         </div>
         <button id="ne-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
-      <p class="beat-setup">A kiwi egg is nearly the size of an emperor penguin's egg (~125 mm, ~450 g) — 65% yolk so chicks hatch feathered and independent. The father incubates it for ~80 days at 35.5°C.</p>
+      <p class="beat-setup">A kiwi egg is nearly the size of an emperor penguin's egg (~125 mm, ~450 g — about 20% of the mother's body weight) — 65% yolk so chicks hatch feathered and independent. The father incubates it for ~80 days at 35.5°C.</p>
       <div class="plate-imgs">
         <img src="../box/assets/exhibit7_nest_egg_start.jpg" alt="Close comparison of hen, kiwi, and emperor penguin eggs">
         <img src="../box/assets/exhibit7_nest_egg_end.jpg" alt="Full scale lineup of hen, emperor penguin, emu, kiwi, and Sam the stoat">
@@ -2003,7 +2024,7 @@
         ],
         reactions: [
           { who: "Miles narrows his green eyes:", text: "Porch stories are easy to tell! Check both halves aloud: Team Dog checks scent boundaries on Exhibit 1 & 6, while Team Cat checks continuous 10:30–11:30 PM lights." },
-          { who: "Lexi paws Exhibit 6:", text: "Hana's trail goes uphill with zero return while her white ridge beam moves steadily; Callum's dock scent never passes the fence while his cove lantern stays anchored." }
+          { who: "Lexi paws Exhibit 6:", text: "Check Exhibit 1 and Exhibit 6 together: Team Dog checks who had no return from East Ridge before midnight and dock-only cove scents; Team Cat checks which two lights stayed steady 10:30–11:30 PM." }
         ],
         resolved: "Both alibis verified! Hana stayed on East Ridge (uphill scent + continuous ridge beam) and Callum stayed aboard his boat (dock-only scent + steady cove lantern). That leaves Martin Keller and Sam the Stoat."
       },
@@ -2017,7 +2038,7 @@
         question: "Combine Exhibit 4 and Exhibit 7: what was found at the hollow tōtara nest, and whose case stood there?",
         options: [
           { id: "ok", text: "Intact moss & wool-oil scent — Case A (Martin Keller)", correct: true, dogOk: true, catOk: true },
-          { id: "d1", text: "Torn moss & wool-oil scent — Case A (Callum's cooler)", correct: false, dogOk: true, catOk: false },
+          { id: "d1", text: "Torn moss & wool-oil scent — Case A (Ranger Hana)", correct: false, dogOk: true, catOk: false },
           { id: "d2", text: "Intact moss & pine-sap scent — Case B (Ranger Hana)", correct: false, dogOk: false, catOk: true },
           { id: "d3", text: "Intact moss & blue-cod scent — Case C (Martin Keller)", correct: false, dogOk: false, catOk: false }
         ],
@@ -2179,6 +2200,14 @@
     function ptNeedsEmail() {
       return !!PT && !PT.getEmail();
     }
+    function syncPlayerBar() {
+      var bar = document.getElementById("pt-player-bar");
+      var emEl = document.getElementById("pt-player-email");
+      if (!bar || !emEl || !PT) return;
+      var em = PT.getEmail();
+      if (em) { emEl.textContent = em; bar.hidden = false; }
+      else { emEl.textContent = ""; bar.hidden = true; }
+    }
     function ptShowEmailPrompt(afterPromptStart) {
       var ov = document.getElementById("pt-email-overlay");
       if (!ov) return;
@@ -2210,8 +2239,21 @@
         var ok = PT ? PT.setEmail(inp.value) : "";
         if (!ok) { err.textContent = "Please enter a valid email address."; inp.focus(); return; }
         err.textContent = "";
+        syncPlayerBar();
         ptHideEmailPrompt();
       });
+      var swBtn = document.getElementById("pt-switch-player");
+      if (swBtn) {
+        swBtn.addEventListener("click", function () {
+          if (PT) PT.clearEmail();
+          ptStartSentFor = "";
+          syncPlayerBar();
+          var inp = document.getElementById("pt-email-input");
+          if (inp) inp.value = "";
+          ptShowEmailPrompt(true);
+        });
+      }
+      syncPlayerBar();
 
     })();
 

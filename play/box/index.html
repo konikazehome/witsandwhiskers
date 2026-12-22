@@ -223,6 +223,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
 .pt-email-err{min-height:1.2em;color:#b42318 !important;font-weight:700;font-size:.88rem !important;margin:8px 0 0 !important}
 .pt-email-actions{display:flex;gap:10px;align-items:center;margin-top:14px}
 .pt-email-btn{padding:10px 18px;border-radius:999px;border:0;background:#1a4d3e;color:#faf4e8;font:inherit;font-weight:800;cursor:pointer}
+.pt-player-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 12px;padding:7px 12px;border-radius:10px;background:rgba(244,232,208,.08);border:1px solid rgba(198,161,91,.35);font-size:12.5px;color:#e7d9bf}
+.pt-player-bar[hidden]{display:none}
+.pt-player-bar strong{color:#f6ebd6;word-break:break-all}
+.pt-switch-btn{background:transparent;border:1px solid rgba(228,201,138,.55);color:#f0cf88;border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.pt-switch-btn:hover{background:rgba(228,201,138,.14)}
 .optic-camo-svg {
   position: absolute;
   inset: 0;
@@ -547,6 +552,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <main class="box-shell" id="main">
 <h1 class="visually-hidden">Case 1: The Silent Night — Box &amp; Cards</h1>
 <div class="team-banner" data-team-badge="" hidden=""></div>
+<div id="pt-player-bar" class="pt-player-bar" hidden=""><span>Playing as <strong id="pt-player-email"></strong></span><button type="button" id="pt-switch-player" class="pt-switch-btn">Switch player</button></div>
 <p class="play-rule">Every physical card for <strong>Case 1: The Silent Night</strong> sits in this box. Under Naked Eye, red and cyan ink are camouflaged together. Put on your physical viewer glasses—or tap the <strong>glasses icon</strong> on any card—to decode your team's layer.</p>
 
 <div class="box-layout">
@@ -582,7 +588,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <section class="case-card">
   <div class="card-stamp">Case 1 · South Island, New Zealand</div>
   <h2>The Silent Night</h2>
-  <p><strong>Night shift briefing:</strong> The farmer is asleep inside the farmhouse. Down in the bush edge, a rare South Island brown kiwi egg has vanished from the Hollow Tōtara nest — and little <strong>Lexi</strong>, the youngest dog in Mr. Guinness's troupe, dashed off after the trail and has not come back.</p>
+  <p><strong>Night shift briefing:</strong> Around 1:00 AM, Ranger Hana checked the Hollow Tōtara burrow on her way back down from East Ridge and found the rare South Island brown kiwi egg missing. She briefly woke the farmer to question everyone on the porch, then both humans went back inside to sleep until daylight — while little <strong>Lexi</strong>, the youngest dog in Mr. Guinness's troupe, dashed off into the dark after the trail and has not come back.</p>
   <p>Four suspects were on or near the sheep farm tonight, each with an alibi to check: wildlife photographer <strong>Martin Keller</strong> (claims he stayed inside his guest room), <strong>DOC (Department of Conservation) Ranger Hana</strong> (claims she was checking stoat traps on East Ridge), water-taxi skipper <strong>Callum</strong> (claims he stayed aboard his boat in the cove), and bush-edge prowler <strong>Sam the Stoat</strong> (claims he stayed by the chicken coop).</p>
   <p><strong>How the two teams work together:</strong></p>
   <ul>
@@ -950,7 +956,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
   <div class="card-stamp">Exhibit 6 · Overheard around 1:00 AM by Miles</div>
   <h2>Exhibit 6: Late-Night Porch Interviews</h2>
-  <p>Around 1:00 AM, right after the empty burrow was noticed, Ranger Hana and the farmer briefly questioned everyone on the porch while Miles listened from the windowsill. The humans went back inside to wait for daylight — compare each claim against both teams' night checks below.</p>
+  <p>Around 1:00 AM, right after Ranger Hana returned from East Ridge and discovered the empty burrow, she woke the farmer to briefly question everyone on the porch while Miles listened from the windowsill. Both humans then went back inside to sleep until daylight — compare each claim against both teams' night checks below.</p>
   <table class="supper-table">
     <thead><tr><th>Visitor</th><th>Late-night porch claim (Table Hub video)</th><th>Dossier</th></tr></thead>
     <tbody>
@@ -966,7 +972,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-key">Red Lens = Scent Boundaries · Cyan Lens = Continuous Lights</span>
   </div>
   <div class="optic-stack" data-optic-id="ex6">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Uphill scent check: Hana's boots go up East Ridge only (zero return trail).</p><p>Dock scent check: Callum's diesel & kelp stops at the jetty (never inland).</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Uphill scent check: Hana's boots climb East Ridge (no return before midnight).</p><p>Dock scent check: Callum's diesel & kelp stops at the jetty (never inland).</p></div>
     <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>East Ridge sightline: white headlamp beam moved steadily 10:30–11:30 PM.</p><p>Cove sightline: warm amber boat cabin lantern stayed anchored all night.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
@@ -1018,7 +1024,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <h2>Kiwi Egg Field Sheet &amp; Gear Cases</h2>
   <figure class="nest-egg-art">
     <img src="assets/exhibit7_nest_egg_end.jpg" alt="True-to-scale egg comparison of hen, kiwi, emperor penguin, emu, and Sam the stoat"/>
-    <figcaption>A kiwi egg is huge — up to 20% of the mother's body weight — and must stay near <strong>35.5°C</strong>.</figcaption>
+    <figcaption>A kiwi egg is huge — ~450 g (about 20% of the mother's body weight) — and must stay near <strong>35.5°C</strong>.</figcaption>
   </figure>
   <div class="ne-grid">
     <div class="ne-box">
@@ -1174,7 +1180,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
   </div>
   <div class="optic-stack" data-optic-id="hana">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Uphill boot scent climbs straight up East Ridge with zero return tracks.</p><p>No smoked-beef or warm wool-oil scent anywhere on her ridge field pack.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Uphill boot scent climbs East Ridge with no return tracks until after midnight.</p><p>No smoked-beef or warm wool-oil scent anywhere on her ridge field pack.</p></div>
     <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Uses a square pine-lined DOC transport crate; headlamp on East Ridge 10:30–11:30.</p><p>Never spotted near the hollow tōtara grove or the Shearing Shed all night.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
@@ -1299,7 +1305,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Stoats tear moss with sharp claws and crack shells open on the spot — they cannot carry an intact 450 g kiwi egg.</li>
+    <li>Stoats tear moss with sharp claws and crack shells open on the spot — they cannot carry an intact ~450 g kiwi egg (about 20% of the mother's body weight).</li>
     <li>Claims his paws are clean and he only raided scraps near the chicken coop.</li>
   </ul>
   <div class="field-sketch">
@@ -1479,17 +1485,39 @@ body.lens-cat .box-tray button[aria-current="true"] {
     </div>
   </form>
 </div>
-<script src="../../assets/js/telemetry.js?v=pt5"></script>
+<script src="../../assets/js/telemetry.js?v=pt6"></script>
 <script>
 (function(){
   var PT = window.WWGTelemetry;
   var ov = document.getElementById("pt-email-overlay");
   var form = document.getElementById("pt-email-form");
+  var bar = document.getElementById("pt-player-bar");
+  var emEl = document.getElementById("pt-player-email");
+  var swBtn = document.getElementById("pt-switch-player");
   if (!PT || !ov || !form) return;
-  if (!PT.getEmail()) {
+  function syncBar() {
+    var em = PT.getEmail();
+    if (bar && emEl) {
+      if (em) { emEl.textContent = em; bar.hidden = false; }
+      else { emEl.textContent = ""; bar.hidden = true; }
+    }
+  }
+  function openPrompt() {
     ov.hidden = false;
     var inp = document.getElementById("pt-email-input");
-    setTimeout(function(){ try { inp.focus({ preventScroll: true }); } catch(e){} }, 30);
+    if (inp) {
+      inp.value = "";
+      setTimeout(function(){ try { inp.focus({ preventScroll: true }); } catch(e){} }, 30);
+    }
+  }
+  syncBar();
+  if (!PT.getEmail()) openPrompt();
+  if (swBtn) {
+    swBtn.addEventListener("click", function(){
+      PT.clearEmail();
+      syncBar();
+      openPrompt();
+    });
   }
   form.addEventListener("submit", function(e){
     e.preventDefault();
@@ -1499,6 +1527,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     if (!v) { err.textContent = "Please enter a valid email address."; inp.focus(); return; }
     err.textContent = "";
     ov.hidden = true;
+    syncBar();
     PT.send("box_open", { page: "box" });
   });
 })();

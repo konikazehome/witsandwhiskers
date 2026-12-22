@@ -54,6 +54,16 @@
     lsDel(SKIP_KEY);
     return e;
   }
+  function clearEmail() {
+    lsDel(EMAIL_KEY);
+    lsDel(SKIP_KEY);
+    lsDel(SID_KEY);
+    lsDel(SID_START_KEY);
+    try {
+      document.cookie = EMAIL_KEY + "=; Path=/; Max-Age=0; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "");
+    } catch (e) {}
+  }
   function skipped() { return lsGet(SKIP_KEY) === "1"; }
   function markSkipped() { lsSet(SKIP_KEY, "1"); }
 
@@ -115,6 +125,7 @@
     validEmail: validEmail,
     getEmail: getEmail,
     setEmail: setEmail,
+    clearEmail: clearEmail,
     skipped: skipped,
     markSkipped: markSkipped,
     getSessionId: getSessionId,
