@@ -310,6 +310,50 @@
       .accuse .stage-actions { margin-top: 12px; }
       .whisper { margin-top: 6px; }
     }
+
+    /* ---------- Opening video ---------- */
+    .opening {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; padding: 18px;
+      background: #000;
+      animation: fadein 0.6s ease both;
+    }
+    .opening video {
+      width: min(100%, 1280px, calc((100dvh - 120px) * 16 / 9));
+      max-height: calc(100dvh - 120px);
+      aspect-ratio: 16 / 9;
+      background: #000;
+      outline: none;
+    }
+    .opening-actions { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .opening-continue {
+      padding: 12px 34px;
+      font-family: var(--serif); font-size: 16px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--amber); border: 1px solid var(--amber-soft); border-radius: 999px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .opening-continue:hover { background: rgba(217, 168, 92, 0.12); color: #f1c98a; }
+    .opening-replay {
+      padding: 10px 18px;
+      font-family: var(--serif); font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .replay-briefing {
+      margin-left: 18px;
+      font-family: var(--serif); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-dim); padding: 4px 6px;
+    }
+    .replay-briefing:hover { color: var(--amber); }
+    .team-red { color: #e0604f; }
+    .team-blue { color: #4fb8e6; }
+    @media (max-width: 700px) {
+      .accuse .opts { grid-template-columns: 1fr; }
+      .opening { gap: 14px; padding: 12px; }
+      .opening-continue { padding: 11px 18px; font-size: 14px; letter-spacing: 0.12em; white-space: nowrap; }
+      .opening-replay { letter-spacing: 0.12em; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
     }
@@ -328,12 +372,22 @@
     </div>
   </section>
 
+  <!-- Opening video -->
+  <section class="opening" id="opening" aria-label="Case 1 opening video" hidden>
+    <video id="opening-video" controls playsinline preload="auto" src="../../assets/video/case1_intro_final.mp4"></video>
+    <div class="opening-actions">
+      <button class="opening-replay" id="opening-replay" type="button" hidden>↻ Watch again</button>
+      <button class="opening-continue" id="opening-continue" type="button">Continue to Investigation →</button>
+    </div>
+  </section>
+
   <!-- Hub -->
   <main class="hub" id="hub" hidden>
     <header class="hub-title">
       <p class="eyebrow">Case 1</p>
       <h2>The Silent Night</h2>
       <div class="hub-rule"></div>
+      <button class="replay-briefing" id="replay-briefing" type="button">▶ Play Opening Briefing</button>
     </header>
 
     <div class="stages">
@@ -342,27 +396,28 @@
 
         <section class="stage" data-stage="1" aria-labelledby="s1-title">
           <p class="stage-num">I</p>
-          <h3 id="s1-title">First Sweep</h3>
-          <p class="lead">Dawn on the South Island farm. The totara grove is silent, the kiwi egg is gone, and Lexi slipped out into the dark.</p>
+          <h3 id="s1-title">Get Your Bearings</h3>
+          <p class="lead">The kiwi egg is gone from the tōtara grove, and Lexi slipped out into the dark. Here's how to start.</p>
           <ol>
-            <li>Open the Farm &amp; Totara Grove map together.</li>
-            <li>Find the Totara Grove, the Farmer's House, the Shearing Shed, and Mitch's south fence.</li>
-            <li>Keep the glasses off for now, and name only what both teams can see.</li>
+            <li><span class="team-red">Team Dog</span> plays on one screen (Red). <span class="team-blue">Team Cat</span> plays on the other screen (Blue).</li>
+            <li>Start with the <strong>Briefing Letter</strong> and the <strong>Farm Map</strong> on each team's screen.</li>
+            <li>Look over the map together and find the Tōtara Grove, the Farmhouse, the Shearing Shed, and the cove.</li>
           </ol>
           <div class="stage-actions">
-            <button class="advance" type="button" data-complete="1">Complete First Sweep</button>
+            <button class="advance" type="button" data-complete="1">Start Investigating</button>
           </div>
         </section>
 
         <section class="stage" data-stage="2" aria-labelledby="s2-title" hidden>
           <p class="stage-num">II</p>
-          <h3 id="s2-title">Cross-Team Evidence</h3>
-          <p class="lead">The veranda kept its own record of the night.</p>
+          <h3 id="s2-title">Investigate</h3>
+          <p class="lead">Each team sees clues the other team can't. Talk to each other and compare what you find.</p>
           <ul>
-            <li>Open the Veranda archive and watch together.</li>
-            <li>Team Dog, tell what the veranda log and the ground remember.</li>
-            <li>Team Cat, tell what the grove and the hollow log beside the empty nest remember.</li>
-            <li>Describe what you see. Do not show it.</li>
+            <li>Work through the exhibits on your own team's screen.</li>
+            <li>Watch the Veranda Cam clips in the archive, together.</li>
+            <li><span class="team-red">Team Dog</span>, tell Team Cat what the scents and tracks on the ground show.</li>
+            <li><span class="team-blue">Team Cat</span>, tell Team Dog what you can see from the fence posts in the dark.</li>
+            <li>Compare clues across the exhibits, and check each suspect's motive and alibi.</li>
           </ul>
           <div class="stage-actions">
             <button class="advance" type="button" data-complete="2">Continue</button>
@@ -372,33 +427,24 @@
         <section class="stage" data-stage="3" aria-labelledby="s3-title" hidden>
           <p class="stage-num">III</p>
           <h3 id="s3-title">Final Accusation</h3>
-          <p class="lead">The table agrees, then locks it in.</p>
+          <p class="lead">Team Dog and Team Cat, huddle together at this screen. Agree on who took the egg and how they did it.</p>
           <form class="accuse" id="accuse" autocomplete="off">
             <fieldset>
               <legend>Who took the kiwi egg?</legend>
               <div class="opts">
-                <label><input type="radio" name="who" value="stoats"><span class="dot"></span>Sam and the stoats</label>
-                <label><input type="radio" name="who" value="leo"><span class="dot"></span>Leo the red barn cat</label>
+                <label><input type="radio" name="who" value="martin"><span class="dot"></span>Martin Keller, the visiting photographer</label>
                 <label><input type="radio" name="who" value="hana"><span class="dot"></span>DOC Ranger Hana</label>
-                <label><input type="radio" name="who" value="martin"><span class="dot"></span>Martin Keller</label>
+                <label><input type="radio" name="who" value="callum"><span class="dot"></span>Callum, the water-taxi skipper</label>
+                <label><input type="radio" name="who" value="stoats"><span class="dot"></span>Sam the Stoat</label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>Where is the kiwi egg?</legend>
+              <legend>How did they pull it off? Pick the key clue.</legend>
               <div class="opts">
-                <label><input type="radio" name="where" value="ditch"><span class="dot"></span>Hidden in the West Gate ditch</label>
-                <label><input type="radio" name="where" value="shed"><span class="dot"></span>In the Shearing Shed, warm in a wool-lined camera case</label>
-                <label><input type="radio" name="where" value="nest"><span class="dot"></span>Still in the grove nest</label>
-                <label><input type="radio" name="where" value="veranda"><span class="dot"></span>Left on the veranda</label>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>How did the walker pass the veranda?</legend>
-              <div class="opts">
-                <label><input type="radio" name="how" value="bark"><span class="dot"></span>Guinness barked and chased a stranger off</label>
-                <label><input type="radio" name="how" value="fence"><span class="dot"></span>Stoats crossed the South Fence</label>
-                <label><input type="radio" name="how" value="silent"><span class="dot"></span>Guinness knew the walker and stayed silent at 11:05 PM</label>
-                <label><input type="radio" name="how" value="ferry"><span class="dot"></span>Someone arrived on the evening ferry</label>
+                <label><input type="radio" name="how" value="silent"><span class="dot"></span>He fed Mr. Guinness smoked beef strips at 4:00 PM, so Mr. Guinness stayed silent at 11:05 PM, and hid the egg in his heated, wool-lined camera case</label>
+                <label><input type="radio" name="how" value="ranger"><span class="dot"></span>The ranger quietly moved the egg herself to keep it safe from stoats</label>
+                <label><input type="radio" name="how" value="boat"><span class="dot"></span>The skipper rowed ashore from the cove and carried the egg back to his boat</label>
+                <label><input type="radio" name="how" value="stoat"><span class="dot"></span>A stoat dragged the egg out of the nest and into the bush</label>
               </div>
             </fieldset>
             <div class="stage-actions">
@@ -456,8 +502,9 @@
     <article class="epilogue" id="epilogue" hidden>
       <p class="eyebrow">Case 1 · The Silent Night</p>
       <h2>Case Closed</h2>
-      <p>Before dawn, the teams open the Shearing Shed. Lexi, the small Shih Tzu from Guinness's dog troupe, is curled up safe beside Martin's warm wool-lined camera case, keeping the stolen kiwi egg warm on the shed floor beside the wool bales. The egg goes back to the grove, still safe.</p>
-      <p>At 5:30 AM, DOC Ranger Hana meets the water-taxi at the jetty and stops Martin Keller before he leaves. Leo is vindicated: he was defending the West Gate, not hunting kiwi. Sam and the stoats were never in the compound.</p>
+      <p>Before dawn, the teams open the Shearing Shed. Lexi, the small Shih Tzu from Mr. Guinness's dog troupe, is curled up safe beside Martin's warm wool-lined camera case, keeping the stolen kiwi egg warm on the shed floor beside the wool bales. The egg goes back to the grove, still safe.</p>
+      <p>At 5:30 AM, DOC Ranger Hana meets the water-taxi at the jetty and stops Martin Keller before he leaves. Ranger Hana was on the east ridge, Callum never left his boat in the cove, and Sam and the stoats were never in the compound.</p>
+      <p>And <em>The Silent Night</em>? The biggest clue all night was the bark Mr. Guinness <em>didn't</em> give. He barked at a possum at 9:40 PM, but at 11:05 PM he wagged his tail and stayed quiet, because the walker was Martin, the friend who had fed him smoked beef strips that afternoon.</p>
       <p class="tail">Mr. Guinness thumps his tail once, as if to say the veranda is his again.</p>
       <button class="again" type="button" id="reveal-again">↻ Watch again</button>
     </article>
@@ -561,7 +608,7 @@
 
     /* ---------- Accusation ---------- */
     var form = $("#accuse"), lockin = $("#lockin"), whisper = $("#whisper");
-    var answers = { who: "martin", where: "shed", how: "silent" };
+    var answers = { who: "martin", how: "silent" };
     function accuseReady() {
       return Object.keys(answers).every(function (k) { return form.querySelector('input[name="' + k + '"]:checked'); });
     }
@@ -641,12 +688,47 @@
     revealVideo.addEventListener("ended", showEpilogue);
     $("#reveal-again").addEventListener("click", playReveal);
 
-    /* ---------- Begin ---------- */
-    $("#begin").addEventListener("click", function () {
-      goFullscreen();
-      splash.classList.add("is-leaving");
-      setTimeout(function () { splash.hidden = true; }, 1100);
-      cornerTR.hidden = false; cornerBL.hidden = false;
+    /* ---------- Opening video ---------- */
+    var opening = $("#opening"), openingVideo = $("#opening-video");
+    var openingReplay = $("#opening-replay"), openingContinue = $("#opening-continue");
+    var openingFromHub = false;
+
+    function playOpening(fromHub) {
+      openingFromHub = !!fromHub;
+      if (fromHub) night.pause();
+      opening.hidden = false;
+      cornerBL.hidden = true;
+      openingReplay.hidden = true;
+      openingContinue.textContent = fromHub ? "Back to the Investigation →" : "Continue to Investigation →";
+      openingVideo.muted = false;
+      openingVideo.volume = 1;
+      openingVideo.currentTime = 0;
+      var p = openingVideo.play();
+      if (p && p.catch) p.catch(function () {});
+      openingContinue.focus({ preventScroll: true });
+    }
+    function leaveOpening() {
+      openingVideo.pause();
+      opening.hidden = true;
+      cornerBL.hidden = false;
+      if (openingFromHub) {
+        if (!state.closed && night.paused) startNight();
+        return;
+      }
+      enterHub();
+    }
+    openingVideo.addEventListener("ended", function () {
+      openingReplay.hidden = false;
+    });
+    openingReplay.addEventListener("click", function () {
+      openingReplay.hidden = true;
+      openingVideo.currentTime = 0;
+      openingVideo.play().catch(function () {});
+    });
+    openingContinue.addEventListener("click", leaveOpening);
+    $("#replay-briefing").addEventListener("click", function () { playOpening(true); });
+
+    function enterHub() {
       if (state.closed) {
         hub.hidden = false;
         render();
@@ -657,6 +739,15 @@
       hub.hidden = false;
       render();
       requestAnimationFrame(function () { hub.classList.add("is-visible"); });
+    }
+
+    /* ---------- Begin ---------- */
+    $("#begin").addEventListener("click", function () {
+      goFullscreen();
+      splash.classList.add("is-leaving");
+      setTimeout(function () { splash.hidden = true; }, 1100);
+      cornerTR.hidden = false; cornerBL.hidden = false;
+      playOpening(false);
     });
 
     $("#fs-toggle").addEventListener("click", toggleFullscreen);
