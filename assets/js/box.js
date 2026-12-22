@@ -6,7 +6,7 @@
   var allPieceTriggers = Array.prototype.slice.call(document.querySelectorAll("[data-piece-target]"));
   var lensButtons = Array.prototype.slice.call(document.querySelectorAll("[data-lens-btn]"));
   var currentLens = "none";
-  var teamLens = null; // "dog" or "cat" when opened from the Play hub team picker
+  var teamLens = null;
   var teamBadge = document.querySelector("[data-team-badge]");
 
   function teamFromUrl() {
@@ -25,7 +25,7 @@
     var name = teamLens === "dog" ? "Team Dog · Red Lens" : "Team Cat · Cyan Lens";
     var sees = teamLens === "dog"
       ? "cyan ink: scents, tracks, and Mr. Guinness's veranda rule"
-      : "red ink: moonlight, lights, and shapes";
+      : "red ink: moonlight, lights, and observations";
     var status = currentLens === teamLens
       ? "Your lens preview is active. Tap the glasses icon on any card to toggle that card independently."
       : (currentLens === "none"
@@ -43,9 +43,9 @@
 
   function syncPieceLensUI(piece) {
     var eff = effectiveLensForPiece(piece);
-    piece.classList.toggle("card-lens-none", eff === "none");
-    piece.classList.toggle("card-lens-dog", eff === "dog");
-    piece.classList.toggle("card-lens-cat", eff === "cat");
+    piece.setAttribute("data-effective-lens", eff);
+    piece.classList.remove("card-lens-none", "card-lens-dog", "card-lens-cat");
+    piece.classList.add("card-lens-" + eff);
 
     piece.querySelectorAll(".layer-dog").forEach(function (el) {
       el.setAttribute("aria-hidden", eff === "cat" ? "true" : "false");
@@ -81,11 +81,9 @@
     if (mode !== "dog" && mode !== "cat") mode = "none";
     currentLens = mode;
     document.body.setAttribute("data-lens", mode);
-    document.body.classList.toggle("lens-none", mode === "none");
-    document.body.classList.toggle("lens-dog", mode === "dog");
-    document.body.classList.toggle("lens-cat", mode === "cat");
+    document.body.classList.remove("lens-none", "lens-dog", "lens-cat");
+    document.body.classList.add("lens-" + mode);
 
-    // Clear per-card overrides when user picks a global preview bar mode so the bar responds predictably
     pieces.forEach(function (piece) {
       piece.removeAttribute("data-card-lens");
     });
@@ -111,10 +109,8 @@
     var eff = effectiveLensForPiece(piece);
     var next;
     if (teamLens) {
-      // In a team-specific view, toggle cleanly between this team's lens and Naked Eye on this card
       next = eff === teamLens ? "none" : teamLens;
     } else {
-      // In shared preview mode, cycle Naked Eye -> Red Lens (Dog) -> Cyan Lens (Cat) -> Naked Eye
       next = eff === "none" ? "dog" : eff === "dog" ? "cat" : "none";
     }
     piece.setAttribute("data-card-lens", next);
@@ -130,7 +126,6 @@
     trayButtons.forEach(function (button) {
       button.setAttribute("aria-current", button.getAttribute("data-piece-target") === id ? "true" : "false");
     });
-    // D6 fix: preserve the user's chosen lens state when switching cards (never snap back to teamLens)
     syncAllPieces();
     try { sessionStorage.setItem("ww-box-piece", id); } catch (err) {}
   }

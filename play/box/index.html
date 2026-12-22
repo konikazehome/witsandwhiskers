@@ -6,54 +6,52 @@
 <title>Box &amp; Cards · Case 1 — Wits &amp; Whiskers</title>
 <meta name="description" content="Every physical piece for Case 1: The Silent Night, with camouflaged overprinted Red Lens (Team Dog) and Cyan Lens (Team Cat) field sketches."/>
 <meta name="theme-color" content="#0b221e"/>
-<link href="../../favicon.ico?v=leader" rel="icon" sizes="any"/>
-<link href="../../favicon.png?v=leader" rel="icon" type="image/png"/>
-<link href="../../apple-touch-icon.png?v=leader" rel="apple-touch-icon"/>
+<link href="../../favicon.ico" rel="icon" sizes="any"/>
+<link href="../../favicon.png" rel="icon" type="image/png"/>
+<link href="../../apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../../assets/css/site.css" rel="stylesheet"/>
-<link href="../../assets/css/play.css" rel="stylesheet"/>
-<link href="../../assets/css/box.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/site.css?v=pt4" rel="stylesheet"/>
+<link href="../../assets/css/play.css?v=pt4" rel="stylesheet"/>
+<link href="../../assets/css/box.css?v=pt4" rel="stylesheet"/>
 <style>
-/* ===== Box & Camouflaged Overprinted Red/Cyan Field-Sketch System ===== */
+/* ===== Box & Camouflaged Overprinted Red/Cyan Optical System (PT4) ===== */
 .box-page .lens-bar {
   position: sticky;
   top: 0;
   z-index: 40;
   background: rgba(11, 34, 30, 0.96);
-  border-bottom: 1px solid rgba(198, 161, 91, 0.35);
   backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.35);
+  padding: 0.45rem 0;
 }
 .lens-bar-inner.box-bar-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.55rem 0;
+  gap: 0.45rem 0.9rem;
 }
 .lens-controls {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
   align-items: center;
+  gap: 0.4rem;
 }
 .lens-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  min-height: 38px;
-  padding: 0.32rem 0.82rem;
+  padding: 0.38rem 0.78rem;
   border-radius: 999px;
-  border: 1.5px solid rgba(244, 232, 208, 0.28);
+  border: 1.5px solid rgba(244, 232, 208, 0.32);
   background: rgba(255, 255, 255, 0.06);
   color: #f4e8d0;
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .lens-btn:hover { background: rgba(255, 255, 255, 0.13); }
 .lens-btn[aria-pressed="true"][data-lens-btn="none"] {
@@ -63,45 +61,45 @@
 }
 .lens-btn[aria-pressed="true"][data-lens-btn="dog"] {
   background: #c93b2b;
-  border-color: #ff7a6b;
+  border-color: #ff9c90;
   color: #fff;
 }
 .lens-btn[aria-pressed="true"][data-lens-btn="cat"] {
   background: #179eb0;
-  border-color: #6ce8f7;
+  border-color: #8eeef8;
   color: #041d21;
 }
 .lens-bar-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #e6d3ae;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-right: 0.25rem;
+  color: #e6d3ae;
+  margin-right: 0.2rem;
 }
-.lens-glasses-hero { width: 34px; height: 15px; flex: none; display: block; }
-.lens-glasses-svg { width: 24px; height: 11px; flex: none; display: block; }
+.lens-glasses-hero { width: 32px; height: 14px; flex: none; display: block; }
+.lens-glasses-svg { width: 22px; height: 10px; flex: none; display: block; }
 .lens-btn[aria-pressed="true"][data-lens-btn="none"] .lens-frame { stroke: #16241f; }
 .lens-btn[aria-pressed="true"][data-lens-btn="dog"] .lens-frame { stroke: #fff; }
 .lens-btn[aria-pressed="true"][data-lens-btn="cat"] .lens-frame { stroke: #041d21; }
 .lens-hint { margin: 0; font-size: 0.78rem; color: #d7c19a; font-weight: 700; }
 
-/* Per-Card Glasses Toggle Icon (Konstantin's restored on-card glasses control) */
+/* Per-Card Glasses Toggle Icon */
 .card-glasses {
   position: absolute;
-  top: 0.85rem;
-  right: 0.9rem;
+  top: 0.8rem;
+  right: 0.85rem;
   z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.4rem;
   width: auto !important;
   height: auto !important;
   min-height: 36px;
-  padding: 0.32rem 0.75rem !important;
+  padding: 0.3rem 0.72rem !important;
   white-space: nowrap;
   border-radius: 999px;
   border: 1.5px solid rgba(109, 90, 56, 0.55);
@@ -112,10 +110,9 @@
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
-.card-glasses:hover { transform: translateY(-1px); border-color: #241c13; }
-.card-glasses-svg { width: 28px; height: 13px; flex: none; display: block; }
+.card-glasses:hover { border-color: #241c13; }
+.card-glasses-svg { width: 26px; height: 12px; flex: none; display: block; }
 .card-glasses[data-active-lens="dog"] {
   background: #c93b2b !important;
   border-color: #9e271a !important;
@@ -144,15 +141,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   border-color: rgba(94, 218, 232, 0.8);
 }
 
-/* D1 fix: never hide glasses or envelope pieces in any box view */
+/* Never hide glasses or envelope pieces */
 .box-tray button[data-piece-target="glasses"],
-.box-tray button[data-piece-target="envelope"] {
-  display: grid !important;
-}
+.box-tray button[data-piece-target="envelope"] { display: grid !important; }
 .box-piece[data-piece="glasses"]:not([hidden]),
-.box-piece[data-piece="envelope"]:not([hidden]) {
-  display: block !important;
-}
+.box-piece[data-piece="envelope"]:not([hidden]) { display: block !important; }
 
 /* Pale Cream Overprinted Field-Sketch Zone */
 .field-sketch,
@@ -163,7 +156,6 @@ body.lens-cat .box-tray button[aria-current="true"] {
   border: 1.5px solid #8a7553;
   border-radius: 8px;
   color: #241c13;
-  transition: background-color 0.18s ease;
   overflow: hidden;
 }
 .map-sketch { margin-top: 0.55rem; padding: 0.55rem; }
@@ -172,7 +164,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.35rem 0.8rem;
+  gap: 0.3rem 0.75rem;
   padding-bottom: 0.35rem;
   margin-bottom: 0.45rem;
   border-bottom: 1px dashed rgba(109, 90, 56, 0.45);
@@ -187,76 +179,154 @@ body.lens-cat .box-tray button[aria-current="true"] {
   -webkit-user-select: none;
 }
 
-/* True Optical Overprint + Camouflage Mesh (Naked Eye) */
+/* Stacked HTML Optical Overprint Box (>= 13px on 390px mobile, dense camo ON TOP of both inks) */
+.optic-stack {
+  position: relative;
+  display: grid;
+  border-radius: 6px;
+  border: 1.2px solid #8a7553;
+  background: #ebe3d1;
+  overflow: hidden;
+  padding: 0.7rem 0.8rem;
+  min-height: 92px;
+}
+.optic-layer {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  font-size: clamp(13.5px, 3.6vw, 15.5px);
+  line-height: 1.48;
+  font-weight: 800;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.optic-layer p { margin: 0 0 0.35rem; }
+.optic-layer p:last-child { margin-bottom: 0; }
+.optic-layer.layer-dog { color: #26c9d9; opacity: 0.76; }
+.optic-layer.layer-cat { color: #ff6262; opacity: 0.72; }
+.optic-camo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.96;
+}
+
+/* SVG optical layers (Exhibit 1 Farm Map) — matched low-contrast red & cyan under top camo */
 .layer-shared { color: #241c13; }
 .camo-layer {
   mix-blend-mode: multiply;
   pointer-events: none;
-  transition: opacity 0.16s ease;
 }
 .layer-dog, .layer-cat {
   mix-blend-mode: multiply;
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
-  transition: opacity 0.16s ease;
 }
-.dog-stroke { stroke: #00D4E8; fill: none; }
-.dog-fill { fill: #00D4E8; }
+.dog-stroke { stroke: #26c9d9; fill: none; }
+.dog-fill { fill: #26c9d9; }
 .dog-text {
-  fill: #00D4E8;
+  fill: #26c9d9;
+  opacity: 0.78;
   font-family: 'Nunito Sans', system-ui, sans-serif;
   font-weight: 800;
   user-select: none;
   -webkit-user-select: none;
 }
-.cat-stroke { stroke: #F01818; fill: none; }
-.cat-fill { fill: #F01818; }
+.cat-stroke { stroke: #ff6262; fill: none; }
+.cat-fill { fill: #ff6262; }
 .cat-text {
-  fill: #F01818;
+  fill: #ff6262;
+  opacity: 0.74;
   font-family: 'Nunito Sans', system-ui, sans-serif;
   font-weight: 800;
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Per-Card Red Lens (Team Dog): red ink & camouflage vanish, cyan ink turns crisp dark ink */
+/* Per-Card Red Lens (Team Dog): red ink & camo VANISH INSTANTLY, cyan ink snaps to crisp dark ink */
 .box-piece.card-lens-dog .field-sketch,
-.box-piece.card-lens-dog .map-sketch {
+.box-piece.card-lens-dog .map-sketch,
+.box-piece[data-effective-lens="dog"] .field-sketch,
+.box-piece[data-effective-lens="dog"] .map-sketch {
   background: #f6d5cf;
 }
+.box-piece.card-lens-dog .optic-stack,
+.box-piece[data-effective-lens="dog"] .optic-stack {
+  background: #f4ccc5;
+}
 .box-piece.card-lens-dog .layer-cat,
-.box-piece.card-lens-dog .camo-layer {
-  opacity: 0;
-  visibility: hidden;
+.box-piece.card-lens-dog .camo-layer,
+.box-piece[data-effective-lens="dog"] .layer-cat,
+.box-piece[data-effective-lens="dog"] .camo-layer {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
-.box-piece.card-lens-dog .layer-dog {
-  mix-blend-mode: normal;
-  opacity: 1;
+.box-piece.card-lens-dog .layer-dog,
+.box-piece[data-effective-lens="dog"] .layer-dog {
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #14100b !important;
 }
-.box-piece.card-lens-dog .dog-stroke { stroke: #1a1111; }
-.box-piece.card-lens-dog .dog-fill { fill: #1a1111; }
-.box-piece.card-lens-dog .dog-text { fill: #1a1111; }
+.box-piece.card-lens-dog .dog-stroke,
+.box-piece[data-effective-lens="dog"] .dog-stroke { stroke: #14100b !important; }
+.box-piece.card-lens-dog .dog-fill,
+.box-piece[data-effective-lens="dog"] .dog-fill { fill: #14100b !important; }
+.box-piece.card-lens-dog .dog-text,
+.box-piece[data-effective-lens="dog"] .dog-text { fill: #14100b !important; opacity: 1 !important; }
 
-/* Per-Card Cyan Lens (Team Cat): cyan ink & camouflage vanish, red ink turns crisp dark ink */
+/* Per-Card Cyan Lens (Team Cat): cyan ink & camo VANISH INSTANTLY, red ink snaps to crisp dark ink */
 .box-piece.card-lens-cat .field-sketch,
-.box-piece.card-lens-cat .map-sketch {
+.box-piece.card-lens-cat .map-sketch,
+.box-piece[data-effective-lens="cat"] .field-sketch,
+.box-piece[data-effective-lens="cat"] .map-sketch {
   background: #ceeff2;
 }
+.box-piece.card-lens-cat .optic-stack,
+.box-piece[data-effective-lens="cat"] .optic-stack {
+  background: #c5ebef;
+}
 .box-piece.card-lens-cat .layer-dog,
-.box-piece.card-lens-cat .camo-layer {
-  opacity: 0;
-  visibility: hidden;
+.box-piece.card-lens-cat .camo-layer,
+.box-piece[data-effective-lens="cat"] .layer-dog,
+.box-piece[data-effective-lens="cat"] .camo-layer {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
-.box-piece.card-lens-cat .layer-cat {
-  mix-blend-mode: normal;
-  opacity: 1;
+.box-piece.card-lens-cat .layer-cat,
+.box-piece[data-effective-lens="cat"] .layer-cat {
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #0e1e22 !important;
 }
-.box-piece.card-lens-cat .cat-stroke { stroke: #0e1e22; }
-.box-piece.card-lens-cat .cat-fill { fill: #0e1e22; }
-.box-piece.card-lens-cat .cat-text { fill: #0e1e22; }
+.box-piece.card-lens-cat .cat-stroke,
+.box-piece[data-effective-lens="cat"] .cat-stroke { stroke: #0e1e22 !important; }
+.box-piece.card-lens-cat .cat-fill,
+.box-piece[data-effective-lens="cat"] .cat-fill { fill: #0e1e22 !important; }
+.box-piece.card-lens-cat .cat-text,
+.box-piece[data-effective-lens="cat"] .cat-text { fill: #0e1e22 !important; opacity: 1 !important; }
 
-/* Card layout & typography (D8: compact, generous text, no empty half-card) */
+/* Alternating-word buyer slip in Envelope */
+.slip-word-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  font-size: clamp(14px, 3.8vw, 17px);
+  line-height: 1.5;
+  font-weight: 800;
+}
+.slip-word-line .w-blank { visibility: hidden; }
+
+/* Card layout & typography */
 .case-card { position: relative; min-width: 0; }
 .case-card h2 { padding-right: 7.5rem; }
 .card-art-frame { margin: 0.65rem 0 0.75rem; }
@@ -305,7 +375,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 }
 .btn-subtle:hover { background: rgba(138, 117, 83, 0.14); color: #241c13; }
 
-/* Exhibit 6 Supper Matrix */
+/* Exhibit 6 Dawn Interviews Matrix */
 .supper-table { width: 100%; border-collapse: collapse; margin: 0.7rem 0; font-size: 0.88rem; }
 .supper-table th, .supper-table td { padding: 0.48rem 0.55rem; border-bottom: 1px solid rgba(138, 117, 83, 0.35); text-align: left; vertical-align: top; }
 .supper-table th { font-weight: 800; color: #5c4a2e; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -339,12 +409,24 @@ body.lens-cat .box-tray button[aria-current="true"] {
 }
 .audio-pill a { font-weight: 800; color: #0b4c42; text-decoration: underline; }
 
-/* Viewer Glasses & Envelope */
+/* Viewer Glasses, Real Animal Science & Envelope */
 .glasses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin: 0.85rem 0; }
 .glasses-pair { padding: 0.85rem; border-radius: 8px; border: 1.5px solid #8a7553; background: #fffdf8; }
 .glasses-swatch { height: 42px; border-radius: 6px; margin-bottom: 0.55rem; border: 1px solid rgba(0,0,0,0.18); }
 .swatch-red { background: linear-gradient(135deg, #d93829, #a61c11); }
 .swatch-cyan { background: linear-gradient(135deg, #27c8db, #0e7c8b); }
+.science-box {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(46, 93, 75, 0.1), rgba(198, 161, 91, 0.14));
+  border: 1.5px solid rgba(46, 93, 75, 0.4);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.science-box h3 { margin: 0 0 0.45rem; font-size: 1rem; color: #1b4335; }
+.science-box ul { margin: 0.35rem 0 0.45rem; padding-left: 1.15rem; }
+.science-box li { margin-bottom: 0.3rem; }
 .envelope-sealed { padding: 1.25rem; text-align: center; border-radius: 10px; background: linear-gradient(135deg, #efe2c6, #e2cfa8); border: 2px dashed #8a7553; margin: 0.85rem 0; }
 .envelope-open { padding: 1rem 1.1rem; border-radius: 10px; background: #fffdf8; border: 2px solid #8a7553; margin: 0.85rem 0; }
 .envelope-open h3 { margin-top: 0; color: #2e5d4b; }
@@ -366,7 +448,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 .team-banner[data-team="cat"] { background: rgba(23, 158, 176, 0.22); border-color: rgba(94, 218, 232, 0.7); }
 .team-banner strong { font-weight: 800; }
 
-@media (max-width: 560px) {
+/* M8 FIX: Compact sticky lens bar on 390px mobile portrait (< 60px tall!) */
+@media (max-width: 600px) {
+  .box-page .lens-bar { padding: 0.32rem 0; }
+  .lens-bar-brand, .lens-hint { display: none !important; }
+  .lens-bar-inner.box-bar-inner { gap: 0.25rem; justify-content: center; }
+  .lens-controls { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
+  .lens-btn { justify-content: center; padding: 0.36rem 0.3rem; font-size: 0.72rem; gap: 0.25rem; white-space: nowrap; }
+  .lens-glasses-svg { width: 16px; height: 8px; }
   .dossier-head { grid-template-columns: 78px 1fr; }
   .dossier-portrait { width: 78px; height: 78px; }
   .timeline-row { grid-template-columns: 4.9rem 1fr; }
@@ -424,7 +513,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
       <rect class="lens-frame" x="26" y="4" width="16" height="12" rx="4" fill="#c93b2b" stroke="#f4e8d0" stroke-width="2"/>
       <path class="lens-frame" d="M18 9c1.5-2 6.5-2 8 0" stroke="#f4e8d0" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    Team Dog · Red Lens
+    Dog · Red
   </button>
   <button class="lens-btn" type="button" data-lens-btn="cat" aria-pressed="false">
     <svg class="lens-glasses-svg" viewBox="0 0 44 20" fill="none" aria-hidden="true">
@@ -432,7 +521,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
       <rect class="lens-frame" x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" stroke="#f4e8d0" stroke-width="2"/>
       <path class="lens-frame" d="M18 9c1.5-2 6.5-2 8 0" stroke="#f4e8d0" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    Team Cat · Cyan Lens
+    Cat · Cyan
   </button>
 </div>
 <p class="lens-hint">Simulation preview bar · Or tap the glasses icon on any card to decode just that card.</p>
@@ -454,13 +543,13 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <button data-piece-target="exhibit-3" type="button"><strong>Exhibit 3 · Porch Night Recorder</strong><span>Veranda Mic-02</span></button>
 <button data-piece-target="exhibit-4" type="button"><strong>Exhibit 4 · Hollow Tōtara Nest</strong><span>Evidence card</span></button>
 <button data-piece-target="exhibit-5" type="button"><strong>Exhibit 5 · Moonlight Fence View</strong><span>Miles's fence posts</span></button>
-<button data-piece-target="exhibit-6" type="button"><strong>Exhibit 6 · Supper Alibis Matrix</strong><span>Overheard by Miles</span></button>
+<button data-piece-target="exhibit-6" type="button"><strong>Exhibit 6 · Dawn Porch Interviews</strong><span>Overheard by Miles</span></button>
 <button data-piece-target="nest-egg" type="button"><strong>Exhibit 7 · Operation Nest Egg</strong><span>DOC field sheet</span></button>
 <button data-piece-target="martin" type="button"><strong>Martin Keller</strong><span>Suspect dossier 1</span></button>
 <button data-piece-target="hana" type="button"><strong>DOC Ranger Hana</strong><span>Suspect dossier 2</span></button>
 <button data-piece-target="callum" type="button"><strong>Callum</strong><span>Suspect dossier 3</span></button>
 <button data-piece-target="sam" type="button"><strong>Sam the Stoat</strong><span>Suspect dossier 4</span></button>
-<button data-piece-target="glasses" type="button"><strong>Physical Viewer Glasses</strong><span>Red &amp; Cyan lenses</span></button>
+<button data-piece-target="glasses" type="button"><strong>Physical Viewer Glasses</strong><span>Red &amp; Cyan + Science</span></button>
 <button data-piece-target="envelope" type="button"><strong>Case Closed Envelope</strong><span>Wax-sealed · Buyer slip</span></button>
 </aside>
 
@@ -475,12 +564,16 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-stage" data-flip-surface="">
 <div class="flip-face flip-front">
 <section class="case-card">
-  <div class="card-stamp">Case 1 briefing · Shared</div>
-  <h2>Case 1: The Silent Night</h2>
-  <p class="card-lead">On this sheep farm on the South Island of New Zealand, the father kiwi's egg is gone, and Lexi — the smallest, most spirited dog in Mr. Guinness's troupe — slipped out into the dark. Nobody is hurt. A kiwi is New Zealand's rare flightless bird, and the father keeps the giant egg warm.</p>
-  <p><strong>You are the farm's night shift.</strong> Mr. Guinness leads <strong>Team Dog · Red Lens</strong> to read cyan ink (scents, tracks, and his veranda rule). Miles leads <strong>Team Cat · Cyan Lens</strong> from the ten south fence posts to read red ink (moonlight, lights, and shapes). The four suspect statements on the Table Hub are <strong>what each visitor told the farmer at supper</strong>, overheard by Miles from the windowsill before the humans went to bed.</p>
-  <p>Who was on the farm tonight: <strong>Martin Keller</strong>, a visiting wildlife photographer staying in the Farmer's House; <strong>DOC Ranger Hana</strong>, checking the kiwi burrow for Operation Nest Egg; <strong>Callum</strong>, the water-taxi skipper moored in the cove; and <strong>Sam the Stoat</strong>, working the bush edge. Rare kiwi eggs fetch up to $30,000 from illegal private collectors. Work together — neither team can solve a single step alone.</p>
-  <p><a class="hub-link-btn" href="../table/">Open Shared Table Hub →</a></p>
+  <div class="card-stamp">Case 1 · South Island, New Zealand</div>
+  <h2>The Silent Night</h2>
+  <p><strong>Night shift briefing:</strong> The farmer is asleep inside the farmhouse. Down in the bush edge, a rare South Island brown kiwi egg has vanished from the Hollow Tōtara nest — and little <strong>Lexi</strong>, the youngest dog in Mr. Guinness's troupe, dashed off after the trail and has not come back.</p>
+  <p>Four visitors were on or near the sheep farm tonight: wildlife photographer <strong>Martin Keller</strong>, <strong>DOC (Department of Conservation) Ranger Hana</strong> (who was out on East Ridge running a night kiwi call count), water-taxi skipper <strong>Callum</strong> anchored in the cove, and bush-edge prowler <strong>Sam the Stoat</strong>.</p>
+  <p><strong>How the two teams work together:</strong></p>
+  <ul>
+    <li><strong>Team Dog · Red Lens</strong> reads the <em>cyan ink</em> — Mr. Guinness's nose, scent trails, and veranda watch rules.</li>
+    <li><strong>Team Cat · Cyan Lens</strong> reads the <em>red ink</em> — Miles's night vision, lights, sightlines, and dawn observations.</li>
+  </ul>
+  <p>Neither team has the whole truth on its own. Talk aloud, compare what each lens reveals, and solve the case before the 5:30 AM water taxi leaves the jetty.</p>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -488,15 +581,15 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <img alt="Wits &amp; Whiskers emblem" class="linen-emblem" height="88" src="../../assets/img/emblem-128.jpg?v=leader" width="88"/>
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
-<p class="linen-number">Briefing Letter</p>
-<p class="linen-kind">Shared case setup</p>
+<p class="linen-number">Briefing</p>
+<p class="linen-kind">Case 1 Briefing Letter</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 2. EXHIBIT 1: SHEEP FARM MAP ==================== -->
+<!-- ==================== 2. EXHIBIT 1: SHEEP FARM MAP (560x400 compact viewBox, >=12px at 390px, camo ON TOP) ==================== -->
 <article class="box-piece" data-piece="exhibit-1" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Exhibit 1 · Sheep Farm Map</p>
@@ -507,229 +600,65 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
   <div class="card-stamp">Exhibit 1 · Fold-out map</div>
-  <h2>Exhibit 1: Sheep Farm Map</h2>
-  <p>North is at the top. The Tōtara Grove is north of the fence, the Farmer's House is west, the Shearing Shed is southwest on the path toward the jetty, and Miles's ten fence posts line the south paddock. Tap the glasses icon above to decode your team's layer.</p>
+  <h2>Sheep Farm Map</h2>
+  <p>The South Island coastal sheep farm from the veranda to the cove jetty. Put on your glasses to reveal scent boundaries (Team Dog) or night lights (Team Cat).</p>
   <div class="map-sketch">
     <div class="sketch-head">
-      <span class="sketch-title">Fold-out farm map · Overprinted clues</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Cyan ink · Team Cat (Cyan Lens) = Red ink</span>
+      <span class="sketch-title">Farm Map · Camouflaged Dual-Lens Overlay</span>
+      <span class="sketch-key">Red Lens = Scents · Cyan Lens = Night Lights</span>
     </div>
-    <svg class="farm-map-svg" viewBox="0 0 900 620" role="img" aria-label="Sheep farm fold-out map with overprinted Team Dog scent trails and Team Cat moonlight sightlines">
+    <svg class="farm-map-svg" viewBox="0 0 560 400" role="img" aria-label="South Island sheep farm map with camouflaged Team Dog scent trails and Team Cat night lights">
       <defs>
-      <pattern id="camo-mesh-ex1" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-            <!-- SHARED BLACK BASE MAP -->
+        <pattern id="camo-map-ex1" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.72"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.8" opacity="0.74"/>
+          <path d="M3 0 L17 20 M17 0 L3 20" stroke="#ff5e5e" stroke-width="1.1" opacity="0.54"/>
+          <path d="M11 0 L25 20 M25 0 L11 20" stroke="#26c9d9" stroke-width="1.1" opacity="0.56"/>
+        </pattern>
+      </defs>
+      <!-- Shared black ink base map -->
       <g class="layer-shared">
-        <!-- Border & cardinal edges -->
-        <rect x="10" y="10" width="900" height="660" rx="8" fill="none" stroke="#6d5a38" stroke-width="1.5"/>
-        <text x="24" y="340" fill="#5c4a2e" font-size="11" font-weight="800" letter-spacing="3" transform="rotate(-90 24 340)" text-anchor="middle">WEST</text>
-        <text x="898" y="340" fill="#5c4a2e" font-size="11" font-weight="800" letter-spacing="3" transform="rotate(90 898 340)" text-anchor="middle">EAST</text>
-
-        <!-- Compass Rose -->
-        <g transform="translate(852 58)">
-          <circle cx="0" cy="0" r="24" fill="none" stroke="#241c13" stroke-width="1.2"/>
-          <polygon points="0,-20 5,0 0,6 -5,0" fill="#241c13"/>
-          <polygon points="0,20 4,2 0,-2 -4,2" fill="none" stroke="#241c13" stroke-width="1"/>
-          <line x1="-18" y1="0" x2="18" y2="0" stroke="#241c13" stroke-width="1"/>
-          <text x="0" y="-27" text-anchor="middle" font-size="11" font-weight="800" fill="#241c13">N</text>
-          <text x="0" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#5c4a2e">S</text>
-          <text x="30" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#5c4a2e">E</text>
-          <text x="-30" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#5c4a2e">W</text>
-        </g>
-
-        <!-- Totara Grove (North) -->
-        <path d="M185,158 C185,55 265,24 380,24 C495,24 565,58 565,158 Z" fill="rgba(109,90,56,0.07)" stroke="#6d5a38" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <text x="275" y="48" font-size="13" font-weight="800" fill="#241c13">Tōtara Grove</text>
-        <!-- Stylized trees -->
-        <g fill="none" stroke="#4a3a22" stroke-width="1.3">
-          <circle cx="230" cy="88" r="14"/><circle cx="258" cy="76" r="12"/>
-          <circle cx="305" cy="82" r="15"/><circle cx="445" cy="74" r="14"/>
-          <circle cx="495" cy="96" r="16"/><circle cx="530" cy="118" r="13"/>
-          <circle cx="222" cy="128" r="12"/><circle cx="470" cy="128" r="12"/>
-        </g>
-        <!-- Hollow Totara with pencilled circle (Item 13) -->
-        <circle cx="370" cy="104" r="14" fill="#e6dcc6" stroke="#241c13" stroke-width="2"/>
-        <path d="M365,109 Q370,96 375,109" fill="#241c13"/>
-        <ellipse cx="370" cy="104" rx="28" ry="24" fill="none" stroke="#3c352b" stroke-width="2.1" stroke-dasharray="7 3" transform="rotate(-8 370 104)"/>
-        <text x="370" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Hollow Tōtara (nest)</text>
-
-        <!-- Hot Spring (Northwest) -->
-        <ellipse cx="102" cy="106" rx="34" ry="22" fill="rgba(109,90,56,0.08)" stroke="#241c13" stroke-width="1.5"/>
-        <path d="M84,104 Q93,98 102,104 T120,104 M88,113 Q97,108 106,113 T120,113" fill="none" stroke="#5c4a2e" stroke-width="1.1"/>
-        <text x="102" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Hot Spring</text>
-
-        <!-- The Stage (Northeast, outside fence) -->
-        <rect x="605" y="58" width="76" height="40" rx="4" fill="#ede4d0" stroke="#241c13" stroke-width="1.6"/>
-        <path d="M615,72 H671" stroke="#5c4a2e" stroke-width="1.1" stroke-dasharray="3 2"/>
-        <text x="643" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">The Stage</text>
-
-        <!-- Compound Fence (x=140..665, y=182..475) -->
-        <rect x="140" y="182" width="525" height="293" fill="none" stroke="#241c13" stroke-width="2"/>
-        <!-- Gates -->
-        <g stroke="#241c13" stroke-width="2.5">
-          <!-- North Gate -->
-          <line x1="352" y1="182" x2="388" y2="182" stroke="#F3EDE0" stroke-width="5"/>
-          <line x1="352" y1="176" x2="352" y2="188"/><line x1="388" y1="176" x2="388" y2="188"/>
-          <!-- West Gate -->
-          <line x1="140" y1="330" x2="140" y2="362" stroke="#F3EDE0" stroke-width="5"/>
-          <line x1="134" y1="330" x2="146" y2="330"/><line x1="134" y1="362" x2="146" y2="362"/>
-          <!-- Southwest Gate -->
-          <line x1="212" y1="475" x2="246" y2="475" stroke="#F3EDE0" stroke-width="5"/>
-          <line x1="212" y1="469" x2="212" y2="481"/><line x1="246" y1="469" x2="246" y2="481"/>
-          <!-- Northeast Gate -->
-          <line x1="665" y1="212" x2="665" y2="244" stroke="#F3EDE0" stroke-width="5"/>
-          <line x1="659" y1="212" x2="671" y2="212"/><line x1="659" y1="244" x2="671" y2="244"/>
-          <!-- Southeast Gate -->
-          <line x1="665" y1="406" x2="665" y2="438" stroke="#F3EDE0" stroke-width="5"/>
-          <line x1="659" y1="406" x2="671" y2="406"/><line x1="659" y1="438" x2="671" y2="438"/>
-        </g>
-        <text x="370" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#5c4a2e">North Gate</text>
-        <text x="128" y="349" text-anchor="end" font-size="10" font-weight="700" fill="#5c4a2e">West Gate</text>
-        <text x="229" y="492" text-anchor="middle" font-size="10" font-weight="700" fill="#5c4a2e">SW Gate</text>
-        <text x="656" y="205" text-anchor="end" font-size="10" font-weight="700" fill="#5c4a2e">NE Gate</text>
-        <text x="656" y="400" text-anchor="end" font-size="10" font-weight="700" fill="#5c4a2e">SE Gate</text>
-
-        <!-- Miles's 10 fence posts along south fence -->
-        <g fill="#241c13">
-          <circle cx="290" cy="475" r="3.5"/><circle cx="326" cy="475" r="3.5"/><circle cx="362" cy="475" r="3.5"/>
-          <circle cx="398" cy="475" r="3.5"/><circle cx="434" cy="475" r="3.5"/><circle cx="470" cy="475" r="3.5"/>
-          <circle cx="506" cy="475" r="3.5"/><circle cx="542" cy="475" r="3.5"/><circle cx="578" cy="475" r="3.5"/>
-          <circle cx="614" cy="475" r="3.5"/>
-        </g>
-        <text x="452" y="494" text-anchor="middle" font-size="11" font-weight="800" fill="#241c13">Miles's 10 fence posts</text>
-
-        <!-- Farmer's House & Veranda (West) -->
-        <rect x="162" y="218" width="94" height="76" rx="3" fill="#e6dcc6" stroke="#241c13" stroke-width="1.8"/>
-        <rect x="256" y="226" width="16" height="60" fill="#f3ede0" stroke="#241c13" stroke-width="1.4"/>
-        <text x="209" y="252" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">Farmer's</text>
-        <text x="209" y="267" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">House</text>
-        <text x="264" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5c4a2e">Veranda</text>
-
-        <!-- Food Barn (Center) -->
-        <rect x="425" y="282" width="96" height="62" rx="3" fill="#e6dcc6" stroke="#241c13" stroke-width="1.8"/>
-        <text x="473" y="317" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Food Barn</text>
-
-        <!-- Shearing Shed (Southwest) -->
-        <rect x="170" y="382" width="108" height="64" rx="3" fill="#e6dcc6" stroke="#241c13" stroke-width="1.8"/>
-        <!-- Shed window & door -->
-        <rect x="250" y="394" width="16" height="16" fill="#fffdf6" stroke="#241c13" stroke-width="1.2"/>
-        <line x1="278" y1="414" x2="278" y2="434" stroke="#241c13" stroke-width="3"/>
-        <text x="218" y="418" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">Shearing</text>
-        <text x="218" y="432" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">Shed</text>
-
-        <!-- Pig Barn (Northeast, outside fence) -->
-        <rect x="692" y="198" width="88" height="58" rx="3" fill="#e6dcc6" stroke="#241c13" stroke-width="1.8"/>
-        <text x="736" y="224" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">Pig Barn</text>
-        <text x="736" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5c4a2e">♪ Mozart</text>
-
-        <!-- Sheep Barn (Southeast, outside fence) -->
-        <rect x="692" y="388" width="88" height="54" rx="3" fill="#e6dcc6" stroke="#241c13" stroke-width="1.8"/>
-        <text x="736" y="419" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">Sheep Barn</text>
-
-        <!-- East Ridge (East edge) -->
-        <path d="M812,115 Q836,195 818,285 Q806,335 832,375" fill="none" stroke="#6d5a38" stroke-width="1.5"/>
-        <path d="M838,108 Q864,195 846,290 Q836,335 858,375" fill="none" stroke="#6d5a38" stroke-width="1.2"/>
-        <path d="M824,330 Q840,245 834,132" fill="none" stroke="#4a3a22" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <text x="852" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">East Ridge</text>
-
-        <!-- Cove & Jetty (East/Southeast, matching Live View) -->
-        <path d="M778,468 C796,492 786,542 764,585 C756,605 768,638 806,655 L895,655 L895,455 C852,452 806,456 778,468 Z" fill="rgba(109,90,56,0.09)" stroke="#241c13" stroke-width="1.6"/>
-        <rect x="768" y="506" width="44" height="10" fill="#d9cbb0" stroke="#241c13" stroke-width="1.4"/>
-        <!-- Boat in Cove -->
-        <path d="M830,545 L868,545 L876,556 L824,556 Z" fill="#ede4d0" stroke="#241c13" stroke-width="1.5"/>
-        <rect x="842" y="537" width="14" height="8" fill="#ede4d0" stroke="#241c13" stroke-width="1.2"/>
-        <text x="838" y="482" text-anchor="middle" font-size="11.5" font-weight="800" fill="#241c13">Cove &amp; Jetty</text>
-
-        <!-- Lower Paddock Fence + Chicken Coop + Compost Heap -->
-        <line x1="140" y1="548" x2="665" y2="548" stroke="#241c13" stroke-width="1.6" stroke-dasharray="8 4"/>
-        <text x="530" y="564" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5c4a2e">Lower paddock fence</text>
-        <rect x="195" y="556" width="76" height="36" rx="3" fill="#e6dcc6" stroke="#241c13" stroke-width="1.5"/>
-        <text x="233" y="578" text-anchor="middle" font-size="10.5" font-weight="800" fill="#241c13">Chicken Coop</text>
-        <ellipse cx="368" cy="574" rx="38" ry="16" fill="#e6dcc6" stroke="#241c13" stroke-width="1.5"/>
-        <text x="368" y="578" text-anchor="middle" font-size="10" font-weight="800" fill="#241c13">Compost Heap</text>
-
-        <!-- Single clean Map Key (Item 9 — no overlapping headings!) -->
-        <rect x="28" y="612" width="636" height="46" rx="6" fill="rgba(255,252,245,0.65)" stroke="#8a7553" stroke-width="1.2"/>
-        <text x="42" y="639" font-size="11.5" font-weight="800" fill="#241c13">Map key:</text>
-        <line x1="110" y1="635" x2="140" y2="635" stroke="#241c13" stroke-width="2"/>
-        <text x="147" y="639" font-size="10.5" font-weight="700" fill="#4a3a22">Fence</text>
-        <rect x="198" y="627" width="18" height="14" fill="#e6dcc6" stroke="#241c13" stroke-width="1.4"/>
-        <text x="223" y="639" font-size="10.5" font-weight="700" fill="#4a3a22">Building</text>
-        <ellipse cx="290" cy="634" rx="11" ry="8" fill="none" stroke="#3c352b" stroke-width="1.8" stroke-dasharray="4 2"/>
-        <text x="307" y="639" font-size="10.5" font-weight="700" fill="#4a3a22">Nest circle</text>
-        <line x1="382" y1="635" x2="412" y2="635" stroke="#4a3a22" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <text x="419" y="639" font-size="10.5" font-weight="700" fill="#4a3a22">Ridge track</text>
-        <rect x="498" y="627" width="18" height="14" fill="rgba(109,90,56,0.14)" stroke="#241c13" stroke-width="1.2"/>
-        <text x="523" y="639" font-size="10.5" font-weight="700" fill="#4a3a22">Water / Cove</text>
+        <rect x="6" y="6" width="548" height="388" rx="8" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.5"/>
+        <!-- Cove water bottom right -->
+        <path d="M350 394 Q395 330 465 322 L554 316 L554 394 Z" fill="#d9e0db" stroke="#6d5a38" stroke-width="1.2"/>
+        <!-- Buildings -->
+        <rect x="215" y="135" width="110" height="44" rx="4" fill="#dfcfb1" stroke="#241c13" stroke-width="1.8"/>
+        <text x="270" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Farmhouse</text>
+        <rect x="28" y="218" width="112" height="42" rx="4" fill="#dfcfb1" stroke="#241c13" stroke-width="1.8"/>
+        <text x="84" y="244" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Shearing Shed</text>
+        <rect x="176" y="268" width="96" height="38" rx="4" fill="#dfcfb1" stroke="#241c13" stroke-width="1.8"/>
+        <text x="224" y="292" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Food Barn</text>
+        <rect x="302" y="250" width="88" height="38" rx="4" fill="#dfcfb1" stroke="#241c13" stroke-width="1.8"/>
+        <text x="346" y="274" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Pig Barn</text>
+        <!-- Landmarks -->
+        <circle cx="88" cy="76" r="24" fill="#d4dbc9" stroke="#241c13" stroke-width="1.6"/>
+        <text x="88" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Tōtara Grove</text>
+        <text x="458" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">East Ridge</text>
+        <text x="458" y="366" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Cove &amp; Jetty</text>
+        <line x1="112" y1="92" x2="155" y2="195" stroke="#6d5a38" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="155" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#5c4a2e">West Gate</text>
       </g>
-
-      <!-- TEAM DOG HIDDEN LAYER (Pure Cyan #00FFFF — read through Red Lens) -->
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="16" y="16" width="868" height="588" rx="5" fill="url(#camo-mesh-ex1)"/>
-    </g>
-      <!-- TEAM DOG OVERPRINT LAYER (Pure Cyan #00D4E8) — D9 spaced cleanly without collisions -->
+      <!-- Team Dog cyan ink (scents & tracks, large >=22px SVG font so >=12px at 390px) -->
       <g class="layer-dog">
-        <!-- Warm egg + wool-oil scent from Hollow Tōtara to West Gate, splitting in the breeze -->
-        <path class="dog-stroke" d="M405,128 C412,188 414,240 412,292 C356,308 320,318 288,334" stroke-width="4.5" stroke-linecap="round"/>
-        <path class="dog-stroke" d="M288,334 C252,366 218,396 196,422" stroke-width="3.6" stroke-dasharray="10 7" stroke-linecap="round"/>
-        <path class="dog-stroke" d="M288,334 C314,358 340,378 364,394" stroke-width="3.6" stroke-dasharray="10 7" stroke-linecap="round"/>
-        <circle class="dog-fill" cx="288" cy="334" r="6"/>
-        <text class="dog-text" x="430" y="218" font-size="13.5">Lexi's trail: egg + wool oil</text>
-        <text class="dog-text" x="430" y="236" font-size="13">Wind splits scent at West Gate</text>
-        <text class="dog-text" x="50" y="458" font-size="13">Fork A: Shearing Shed</text>
-        <text class="dog-text" x="305" y="438" font-size="13">Fork B: Food Barn (checked 1st)</text>
-
-        <!-- Hana's uphill-only trail -->
-        <path class="dog-stroke" d="M746,272 Q776,225 812,174" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-        <text class="dog-text" x="615" y="182" font-size="13">Hana: uphill only, 0 return</text>
-
-        <!-- Callum's scent ends at cove dock -->
-        <path class="dog-stroke" d="M792,505 L828,530" stroke-width="3.5" stroke-dasharray="5 5"/>
-        <text class="dog-text" x="572" y="576" font-size="13">Callum: diesel/kelp ends at dock</text>
-
-        <!-- Sam's musk by coop & compost -->
-        <path class="dog-stroke" d="M510,418 Q550,414 590,418" stroke-width="3.2" stroke-dasharray="5 5"/>
-        <text class="dog-text" x="485" y="456" font-size="13">Sam musk: coop &amp; compost only</text>
+        <path class="dog-stroke" d="M88 96 Q128 148 155 196 M155 196 L94 218 M155 196 L210 268" stroke-width="3.5" stroke-dasharray="7 5"/>
+        <path class="dog-stroke" d="M368 122 Q418 86 472 68" stroke-width="3.2" stroke-dasharray="6 4"/>
+        <text class="dog-text" x="348" y="114" font-size="22">Hana: uphill only</text>
+        <text class="dog-text" x="24" y="346" font-size="22">West Gate: Shed / Food</text>
+        <text class="dog-text" x="312" y="336" font-size="22">Callum: dock only</text>
       </g>
-
-      <!-- TEAM CAT OVERPRINT LAYER (Pure Red #F01818) — D9 spaced cleanly without collisions -->
+      <!-- Team Cat red ink (night lights, large >=22px SVG font so >=12px at 390px) -->
       <g class="layer-cat">
-        <!-- Dashed sightlines from Miles's 10 fence posts -->
-        <line class="cat-stroke" x1="452" y1="478" x2="178" y2="410" stroke-width="2" stroke-dasharray="6 6"/>
-        <line class="cat-stroke" x1="452" y1="478" x2="652" y2="306" stroke-width="2" stroke-dasharray="6 6"/>
-        <line class="cat-stroke" x1="452" y1="478" x2="824" y2="210" stroke-width="2" stroke-dasharray="6 6"/>
-        <line class="cat-stroke" x1="452" y1="478" x2="848" y2="540" stroke-width="2" stroke-dasharray="6 6"/>
-
-        <!-- Warm amber glow #1: Shearing Shed (amber LED) -->
-        <circle class="cat-stroke" cx="176" cy="408" r="18" stroke-width="2.5"/>
-        <circle class="cat-fill" cx="176" cy="408" r="6"/>
-        <text class="cat-text" x="50" y="378" font-size="13">Amber LED glow: Shearing Shed</text>
-
-        <!-- Warm amber glow #2: Pig Barn (heat lamps) -->
-        <circle class="cat-stroke" cx="654" cy="306" r="18" stroke-width="2.5"/>
-        <circle class="cat-fill" cx="654" cy="306" r="6"/>
-        <text class="cat-text" x="595" y="274" font-size="13">Warm heat-lamp glow: Pig Barn</text>
-
-        <!-- White headlamp steady on East Ridge 10:30-11:30 PM -->
-        <g class="cat-stroke" stroke-width="2.2">
-          <circle cx="826" cy="276" r="5"/><circle cx="835" cy="222" r="5"/><circle cx="834" cy="168" r="5"/>
-          <path d="M826,276 L835,222 L834,168" stroke-dasharray="3 4"/>
-        </g>
-        <text class="cat-text" x="615" y="138" font-size="13">East Ridge lamp: 10:30–11:30 PM</text>
-
-        <!-- Steady amber boat lantern in cove 10:30-11:30 PM -->
-        <circle class="cat-fill" cx="849" cy="540" r="5.5"/>
-        <circle class="cat-stroke" cx="849" cy="540" r="12" stroke-width="2"/>
-        <text class="cat-text" x="572" y="514" font-size="13">Boat lantern steady: 10:30–11:30</text>
+        <circle class="cat-fill" cx="84" cy="239" r="12" opacity="0.55"/>
+        <circle class="cat-fill" cx="346" cy="269" r="12" opacity="0.55"/>
+        <circle class="cat-fill" cx="458" cy="78" r="9" opacity="0.7"/>
+        <circle class="cat-fill" cx="454" cy="336" r="9" opacity="0.7"/>
+        <text class="cat-text" x="348" y="114" font-size="22">Ridge beam 10:30-11:30</text>
+        <text class="cat-text" x="24" y="346" font-size="22">2 glows: Shed &amp; Pig</text>
+        <text class="cat-text" x="312" y="336" font-size="22">Cove lantern steady</text>
+      </g>
+      <!-- Dense Camouflage Mesh ON TOP OF BOTH INK LAYERS -->
+      <g class="camo-layer" aria-hidden="true">
+        <rect x="10" y="10" width="540" height="380" rx="6" fill="url(#camo-map-ex1)"/>
       </g>
     </svg>
   </div>
@@ -741,14 +670,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Exhibit 1</p>
-<p class="linen-kind">Farm &amp; Tōtara Grove Fold-Out Map</p>
+<p class="linen-kind">Sheep Farm Map</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 3. EXHIBIT 2: SHARED NIGHT TIMELINE (FIXED: LENS BAND AT TOP!) ==================== -->
+<!-- ==================== 3. EXHIBIT 2: SHARED NIGHT TIMELINE ==================== -->
 <article class="box-piece" data-piece="exhibit-2" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Exhibit 2 · Shared Night Timeline</p>
@@ -759,72 +688,46 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
   <div class="card-stamp">Exhibit 2 · Dual-lens timeline</div>
-  <h2>Exhibit 2: Shared Night Timeline</h2>
+  <h2>Shared Night Timeline</h2>
   <p>Put on your glasses (or tap the glasses icon above) to read your team's half of the night timeline, then combine notes in the shared table below.</p>
-
-  <!-- Prominent overprinted timeline lens band RIGHT AT TOP so glasses reveal works immediately -->
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Overprinted Night Timeline · Look with your lens</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Scents · Team Cat (Cyan Lens) = Lights</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 226" role="img" aria-label="Overprinted night timeline with camouflaged Team Dog scent log and Team Cat light log">
+  <div class="sketch-head">
+    <span class="sketch-title">Overprinted Night Timeline · Camouflaged Dual-Lens Band</span>
+    <span class="sketch-key">Team Dog (Red Lens) = Cyan · Team Cat (Cyan Lens) = Red</span>
+  </div>
+  <div class="optic-stack" data-optic-id="ex2">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Veranda rule: Mr. Guinness stays silent for anyone who fed him smoked beef.</p><p>10:30–11:30 PM: Hana's scent goes uphill only; Callum's ends at the cove dock.</p><p>11:12 PM: Kiwi distress whistle from the tōtara grove; warm wool-oil scent.</p><p>11:18 PM: Heavy rusted drop-latch clicks halfway shut at the Shearing Shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>4:00 PM Porch Cam: Visitor with a round dark case feeds treats on the porch.</p><p>10:50 PM: Farmer flips the Shearing Shed power switch off before going to bed.</p><p>10:30–11:30 PM: Steady headlamp on East Ridge; steady amber lantern in cove.</p><p>11:20 PM: Two dark buildings still show a tiny warm amber glow from the fence.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-ex2" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="142" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <line x1="40" y1="186" x2="680" y2="186" stroke="#241c13" stroke-width="2.2"/>
-        <g fill="#241c13" font-size="12.5" font-weight="800" text-anchor="middle">
-          <circle cx="80" cy="186" r="4.5"/><text x="80" y="210">9:40 PM</text>
-          <circle cx="220" cy="186" r="4.5"/><text x="220" y="210">10:30 PM</text>
-          <circle cx="360" cy="186" r="4.5"/><text x="360" y="210">10:50 PM</text>
-          <circle cx="500" cy="186" r="4.5"/><text x="500" y="210">11:05 PM</text>
-          <circle cx="640" cy="186" r="4.5"/><text x="640" y="210">11:30 PM</text>
-        </g>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="134" rx="5" fill="url(#camo-mesh-ex2)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="38" y="46" font-size="15.5">DOG SCENT LOG · VERANDA &amp; PADDOCK TRAIL</text>
-        <text class="dog-text" x="38" y="76" font-size="15">09:40 PM · Strange possum musk — 4 barks</text>
-        <text class="dog-text" x="38" y="106" font-size="15">11:05 PM · Familiar beef scent — 0 barks</text>
-        <text class="dog-text" x="38" y="136" font-size="15">11:12 PM · Warm egg + wool trail leaves </text>
-        <circle class="dog-fill" cx="80" cy="168" r="5"/><circle class="dog-fill" cx="500" cy="168" r="5"/>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="38" y="48" font-size="15.5">CAT LIGHT LOG · RIDGE, COVE &amp; SHED WATCH</text>
-        <text class="cat-text" x="38" y="78" font-size="15">10:30 PM · White headlamp on East Ridge </text>
-        <text class="cat-text" x="38" y="108" font-size="15">10:50 PM · Shearing Shed mains click off</text>
-        <text class="cat-text" x="38" y="138" font-size="15">11:30 PM · Cove boat lantern stays steady</text>
-        <circle class="cat-fill" cx="220" cy="168" r="5"/><circle class="cat-fill" cx="360" cy="168" r="5"/><circle class="cat-fill" cx="640" cy="168" r="5"/>
-      </g>
+        <pattern id="camo-ex2" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex2)"/>
     </svg>
   </div>
-
+</div>
   <div class="timeline-form" aria-label="Shared night timeline notes">
-    <div class="timeline-row"><label class="timeline-time" for="tl-400">4:00 PM</label><input id="tl-400" class="timeline-input" type="text" data-timeline-slot="4:00 PM" placeholder="Afternoon porch cam note…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-930">9:30 PM</label><input id="tl-930" class="timeline-input" type="text" data-timeline-slot="9:30 PM" placeholder="Evening notes…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-940">9:40 PM</label><input id="tl-940" class="timeline-input" type="text" data-timeline-slot="9:40 PM" placeholder="Veranda rail event…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-1030">10:30 PM</label><input id="tl-1030" class="timeline-input" type="text" data-timeline-slot="10:30 PM" placeholder="Lights &amp; scents…"/></div>
-    <div class="timeline-row"><span class="timeline-time">10:50 PM</span><p class="timeline-fixed">Farmer flips the Shearing Shed power switch off before turning in for bed.</p></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-1105">11:05 PM</label><input id="tl-1105" class="timeline-input" type="text" data-timeline-slot="11:05 PM" placeholder="Veranda &amp; compound…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-1112">11:12 PM</label><input id="tl-1112" class="timeline-input" type="text" data-timeline-slot="11:12 PM" placeholder="Grove &amp; shed sounds…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-1130">11:30 PM</label><input id="tl-1130" class="timeline-input" type="text" data-timeline-slot="11:30 PM" placeholder="East Ridge &amp; cove…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-530">5:30 AM</label><input id="tl-530" class="timeline-input" type="text" data-timeline-slot="5:30 AM" placeholder="Dawn water taxi…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-1600">4:00 PM</label><input id="tl-1600" class="timeline-input" type="text" data-timeline-slot="4:00 PM" placeholder="Afternoon veranda note…"/></div>
+    <div class="timeline-row"><span class="timeline-time">9:30 PM</span><p class="timeline-fixed">Porch Night Recorder (Veranda Mic-02) begins recording.</p></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2140">9:40 PM</label><input id="tl-2140" class="timeline-input" type="text" data-timeline-slot="9:40 PM" placeholder="Veranda camera clip…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2250">10:50 PM</label><input id="tl-2250" class="timeline-input" type="text" data-timeline-slot="10:50 PM" placeholder="Shed power switch…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2305">11:05 PM</label><input id="tl-2305" class="timeline-input" type="text" data-timeline-slot="11:05 PM" placeholder="Quiet veranda clip…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2312">11:12 PM</label><input id="tl-2312" class="timeline-input" type="text" data-timeline-slot="11:12 PM" placeholder="Tōtara grove sound…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2318">11:18 PM</label><input id="tl-2318" class="timeline-input" type="text" data-timeline-slot="11:18 PM" placeholder="Shearing Shed sound…"/></div>
+    <div class="timeline-row"><span class="timeline-time">5:30 AM</span><p class="timeline-fixed">Water taxi scheduled to depart from the cove jetty.</p></div>
   </div>
   <div class="timeline-actions">
-    <button class="btn-subtle" type="button" data-timeline-clear="">Clear timeline notes</button>
+    <button class="btn-subtle" data-timeline-clear="" type="button">Clear timeline notes</button>
   </div>
 </section>
 </div>
@@ -844,82 +747,54 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <!-- ==================== 4. EXHIBIT 3: PORCH NIGHT RECORDER (VERANDA MIC-02) ==================== -->
 <article class="box-piece" data-piece="exhibit-3" hidden="">
 <div class="piece-tools">
-  <p class="piece-name">Exhibit 3 · Porch Night Recorder (Veranda Mic-02)</p>
+  <p class="piece-name">Exhibit 3 · Porch Night Recorder</p>
   <button aria-pressed="false" class="flip-btn" data-flip="" type="button">Flip to back</button>
 </div>
 <div class="flip-stage" data-flip-surface="">
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Exhibit 3 · Acoustic Evidence Strip</div>
-  <h2>Exhibit 3: Porch Night Recorder (Veranda Mic-02)</h2>
-  <p>The farmhouse porch recorder runs from <strong>9:30 PM</strong> through midnight. Listen together for the exact sound sequence at 11:12 PM, then decode the camouflaged overprint below — plus the separate 4:00 PM Porch Cam Snapshot.</p>
+  <div class="card-stamp">Exhibit 3 · Veranda Mic-02 &amp; Porch Cam</div>
+  <h2>Porch Night Recorder &amp; Porch Cam</h2>
+  <p>The farmhouse veranda carries two devices: the <strong>Porch Night Recorder (Veranda Mic-02)</strong> (recording from 9:30 PM onward) and the <strong>Afternoon Porch Cam</strong> snapshot from 4:00 PM.</p>
   <div class="audio-pill">
-    <span><strong>Porch Night Recorder (Veranda Mic-02)</strong> · 33-second night capture (starts 9:30 PM)</span>
-    <audio class="audio-inline" controls="" preload="none" src="../../assets/audio/exhibit-3-night-recording.mp3">Your browser does not support audio playback.</audio>
+    <span><strong>Porch Night Recorder (Veranda Mic-02)</strong> · 9:30 PM–11:25 PM highlights</span>
+    <a href="../table/?audio=night">Open in Table Hub →</a>
+    <audio class="audio-inline" controls="" preload="metadata" src="../../assets/audio/exhibit-3-night-recording.mp3">Your browser does not support audio playback.</audio>
   </div>
   <details class="transcript-box">
     <summary>Audio transcript (for muted / caption play)</summary>
-    <p><strong>9:30 PM:</strong> Soft Mozart strings drift from the Pig Barn. · <strong>9:40 PM:</strong> Four sharp barks from Mr. Guinness at the possum on the veranda rail. · <strong>10:50 PM:</strong> Heavy breaker thump from the Shearing Shed mains switch. · <strong>11:05 PM:</strong> Slow boots pass the veranda; zero barks, one quiet dog sigh. · <strong>11:12 PM:</strong> High kiwi alarm whistle from the grove, followed immediately by a sharp <strong>metal latch click</strong> and a heavy <strong>shed bolt scrape</strong> near the yard.</p>
+    <p><strong>9:40 PM:</strong> Possum scrambles on the veranda rail; Mr. Guinness barks fiercely.<br/>
+    <strong>10:50 PM:</strong> Farmer flips the Shearing Shed power switch off.<br/>
+    <strong>11:12 PM:</strong> Sharp kiwi distress whistle carries from the hollow tōtara grove.<br/>
+    <strong>11:18 PM:</strong> Six minutes later, a heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>
   </details>
-
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Veranda Mic-02 Trace + 4:00 PM Porch Cam Snapshot</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Watchdog rule · Team Cat (Cyan Lens) = Night tape &amp; 4:00 PM cam</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 356" role="img" aria-label="Porch Night Recorder waveform and camouflaged overprinted Dog and Cat logs">
+  <div class="sketch-head">
+    <span class="sketch-title">Veranda Watch Log · Camouflaged Dual-Lens Notes</span>
+    <span class="sketch-key">Red Lens = Mr. Guinness's Rule & Audio · Cyan Lens = 4:00 PM Porch Cam</span>
+  </div>
+  <div class="optic-stack" data-optic-id="ex3">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Watch rule: Mr. Guinness stays silent at night only for someone who fed him smoked beef.</p><p>11:12 PM audio: Kiwi distress whistle from the tōtara grove (zero barking on porch).</p><p>11:18 PM audio: Heavy rusted drop-latch clicks halfway shut at the Shearing Shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>4:00 PM Afternoon Porch Cam: Visitor carrying a round dark case feeds Guinness treats.</p><p>10:50 PM log: Farmer switches off the Shearing Shed power switch before bed.</p><p>11:18 PM sightline: Shed stays dark from outside except for one tiny warm amber dot.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-ex3" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="114" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <text x="32" y="34" font-size="11.5" font-weight="800" fill="#5c4a2e" letter-spacing="0.06em">PORCH NIGHT RECORDER (VERANDA MIC-02) · STARTS 9:30 PM</text>
-        <line x1="32" y1="80" x2="688" y2="80" stroke="#8a7553" stroke-width="1" stroke-dasharray="3 4"/>
-        <path d="M32,80 L58,80 L66,73 L74,86 L84,78 L112,80 L122,48 L130,108 L138,52 L146,104 L154,60 L162,96 L172,80 L256,80 L264,58 L270,100 L276,78 L340,80 L350,76 L360,84 L370,80 L452,80 L460,54 L468,104 L478,64 L488,92 L500,80 L688,80" fill="none" stroke="#241c13" stroke-width="2" stroke-linejoin="round"/>
-        <g fill="#241c13" font-size="11" font-weight="800" text-anchor="middle">
-          <text x="70" y="121">9:30 PM</text>
-          <text x="142" y="121">9:40 PM</text>
-          <text x="268" y="121">10:50 PM</text>
-          <text x="355" y="121">11:05 PM</text>
-          <text x="472" y="121">11:12 PM</text>
-          <text x="612" y="121">11:20 PM</text>
-        </g>
-        <!-- Overprinted camouflaged band -->
-        <rect x="20" y="142" width="680" height="198" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="146" width="672" height="190" rx="5" fill="url(#camo-mesh-ex3)"/>
-    </g>
-      <g class="layer-dog">
-        <circle class="dog-stroke" cx="142" cy="80" r="18" stroke-width="2.4" stroke-dasharray="4 3"/>
-        <circle class="dog-stroke" cx="355" cy="80" r="14" stroke-width="2.4"/>
-        <text class="dog-text" x="36" y="176" font-size="15.5">MR. GUINNESS · VERANDA WATCHDOG RULE   </text>
-        <text class="dog-text" x="36" y="208" font-size="15">Rule: stays silent ONLY for a friend who</text>
-        <text class="dog-text" x="36" y="236" font-size="15">fed him smoked beef earlier that day.   </text>
-        <text class="dog-text" x="36" y="272" font-size="15">9:40 PM · Possum on rail: 4 loud barks. </text>
-        <text class="dog-text" x="36" y="302" font-size="15">11:05 PM · Boots pass: 0 barks, 1 sigh. </text>
-      </g>
-      <g class="layer-cat">
-        <circle class="cat-stroke" cx="268" cy="80" r="16" stroke-width="2.4" stroke-dasharray="4 3"/>
-        <circle class="cat-stroke" cx="472" cy="80" r="18" stroke-width="2.4" stroke-dasharray="4 3"/>
-        <text class="cat-text" x="36" y="178" font-size="15.5">AFTERNOON PORCH CAM SNAPSHOT · 4:00 PM </text>
-        <text class="cat-text" x="36" y="210" font-size="15">4:00 PM · Visitor with a round dark case</text>
-        <text class="cat-text" x="36" y="238" font-size="15">tosses strips to Guinness on veranda.   </text>
-        <text class="cat-text" x="36" y="274" font-size="15">10:50 PM · Shed power breaker clicks off</text>
-        <text class="cat-text" x="36" y="304" font-size="15">11:12 PM · Whistle, latch click &amp; bolt. </text>
-      </g>
+        <pattern id="camo-ex3" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex3)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -928,7 +803,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Exhibit 3</p>
-<p class="linen-kind">Porch Night Recorder (Veranda Mic-02)</p>
+<p class="linen-kind">Porch Night Recorder</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
@@ -946,53 +821,38 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
   <div class="card-stamp">Exhibit 4 · Collected at dawn</div>
-  <h2>Exhibit 4: Hollow Tōtara Nest</h2>
+  <h2>Hollow Tōtara Nest</h2>
+  <p>The empty kiwi burrow beneath the ancient tōtara tree. Remember: a male brown kiwi sits on one huge egg at <strong>35.5°C</strong> until dawn. Put on your glasses to inspect the burrow.</p>
   <figure class="card-art-frame">
-    <img src="assets/exhibit4_hollow_totara.jpg" alt="Moonlit hollow tōtara tree with an empty kiwi nest and dark mud beside the roots"/>
-    <figcaption>The hollow tōtara root nest at dawn — empty. (Lexi's note: "How big is a kiwi egg? Almost as big as my head!")</figcaption>
+    <img src="assets/exhibit4_hollow_totara.jpg" alt="Hollow tōtara tree kiwi burrow at night"/>
+    <figcaption>Lexi's side note: "I sniffed the root mud once and sneezed — it smelled like warm wool and snacks, NOT a stoat!"</figcaption>
   </figure>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Nest floor field sketch · Overprinted evidence</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Scents · Team Cat (Cyan Lens) = Shapes &amp; moss</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 218" role="img" aria-label="Hollow Totara Nest overprinted Dog scent and Cat shape clues">
+  <div class="sketch-head">
+    <span class="sketch-title">Burrow Inspection · Camouflaged Dual-Lens Notes</span>
+    <span class="sketch-key">Red Lens = Scent Sample · Cyan Lens = Burrow Rim Check</span>
+  </div>
+  <div class="optic-stack" data-optic-id="ex4">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Damp soil beside the burrow smells strongly of smoked beef and warm wool oil.</p><p>Zero stoat musk anywhere inside the hollow root or along the entrance leaves.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Moss rim around the kiwi burrow is completely intact — zero claw tears at all.</p><p>No broken eggshell fragments anywhere in the nest; the egg was lifted out whole.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-ex4" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="190" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <ellipse cx="112" cy="108" rx="68" ry="48" fill="none" stroke="#5c4a2e" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="112" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Hollow root mud</text>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="196" y="22" width="496" height="174" rx="5" fill="url(#camo-mesh-ex4)"/>
-    </g>
-      <g class="layer-dog">
-        <path class="dog-stroke" d="M84,96 Q112,74 140,96 Q112,118 84,96 Z" stroke-width="3"/>
-        <text class="dog-text" x="212" y="64" font-size="15.5">DOG SCENT CHECK · HOLLOW ROOT MUD      </text>
-        <text class="dog-text" x="212" y="102" font-size="15">Mud press smells of smoked beef and    </text>
-        <text class="dog-text" x="212" y="130" font-size="15">warm wool oil from a lined case.       </text>
-        <text class="dog-text" x="212" y="166" font-size="15">Zero stoat musk anywhere in the hollow.</text>
-      </g>
-      <g class="layer-cat">
-        <circle class="cat-stroke" cx="112" cy="108" r="30" stroke-width="3.2"/>
-        <text class="cat-text" x="212" y="66" font-size="15.5">CAT SHAPE CHECK · HOLLOW ROOT MUD      </text>
-        <text class="cat-text" x="212" y="104" font-size="15">Smooth curved ring pressed into mud;   </text>
-        <text class="cat-text" x="212" y="132" font-size="15">moss rim around burrow is fully intact.</text>
-        <text class="cat-text" x="212" y="168" font-size="15">No claw tears and no broken egg shells.</text>
-      </g>
+        <pattern id="camo-ex4" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex4)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1011,7 +871,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <!-- ==================== 6. EXHIBIT 5: MOONLIGHT VIEW FROM MILES'S FENCE POSTS ==================== -->
 <article class="box-piece" data-piece="exhibit-5" hidden="">
 <div class="piece-tools">
-  <p class="piece-name">Exhibit 5 · Moonlight View from Miles's Fence Posts</p>
+  <p class="piece-name">Exhibit 5 · Moonlight Fence View</p>
   <button aria-pressed="false" class="flip-btn" data-flip="" type="button">Flip to back</button>
 </div>
 <div class="flip-stage" data-flip-surface="">
@@ -1019,57 +879,34 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
   <div class="card-stamp">Exhibit 5 · South fence view</div>
-  <h2>Exhibit 5: Moonlight View from Miles's Fence Posts</h2>
-  <p>Miles watched the farm from the ten south fence posts after the farmer flipped the Shearing Shed breaker off at 10:50 PM. Decode your team's layer to narrow down where Lexi and the egg are hidden.</p>
+  <h2>Miles's Moonlight Fence View</h2>
+  <p>Miles watched the farm from the ten south fence posts after the farmer flipped the Shearing Shed power switch off at 10:50 PM. Decode your team's layer — then talk aloud to the other team to narrow down the single hiding spot.</p>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">South fence panoramic sketch · Overprinted clues</span>
-      <span class="sketch-key">Team Dog (Red Lens) = West Gate fork · Team Cat (Cyan Lens) = Two amber glows</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 264" role="img" aria-label="Moonlight view from Miles's fence posts with camouflaged Dog fork and Cat glow clues">
+  <div class="sketch-head">
+    <span class="sketch-title">South Fence Observations · Camouflaged Dual-Lens Notes</span>
+    <span class="sketch-key">Red Lens = Wind-Split Scent Fork · Cyan Lens = Night Glows</span>
+  </div>
+  <div class="optic-stack" data-optic-id="ex5">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Night breeze split Lexi's scent trail evenly at the West Gate fork.</p><p>Team Dog's two possible buildings: Shearing Shed OR Food Barn.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>After the 10:50 PM power switch, two dark buildings show a warm amber glow.</p><p>Team Cat's two possible buildings: Shearing Shed OR Pig Barn.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-ex5" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="84" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <!-- Simple building silhouettes -->
-        <rect x="54" y="42" width="120" height="44" fill="none" stroke="#241c13" stroke-width="2"/>
-        <text x="114" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Shearing Shed</text>
-        <rect x="296" y="44" width="120" height="42" fill="none" stroke="#241c13" stroke-width="2"/>
-        <text x="356" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Food Barn</text>
-        <rect x="536" y="42" width="120" height="44" fill="none" stroke="#241c13" stroke-width="2"/>
-        <text x="596" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#241c13">Pig Barn</text>
-        <rect x="20" y="110" width="680" height="140" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="114" width="672" height="132" rx="5" fill="url(#camo-mesh-ex5)"/>
-    </g>
-      <g class="layer-dog">
-        <path class="dog-stroke" d="M235,96 L114,88 M235,96 L356,88" stroke-width="3.2" stroke-dasharray="6 4"/>
-        <text class="dog-text" x="36" y="144" font-size="15.5">DOG TRAIL · WEST GATE BREEZE SPLIT     </text>
-        <text class="dog-text" x="36" y="176" font-size="15">Night wind split the warm wool scent at</text>
-        <text class="dog-text" x="36" y="204" font-size="15">West Gate: Lexi checked Food Barn first</text>
-        <text class="dog-text" x="36" y="232" font-size="15">then doubled back toward Shearing Shed.</text>
-      </g>
-      <g class="layer-cat">
-        <circle class="cat-stroke" cx="114" cy="64" r="24" stroke-width="2.6"/>
-        <circle class="cat-stroke" cx="596" cy="64" r="24" stroke-width="2.6"/>
-        <text class="cat-text" x="36" y="146" font-size="15.5">CAT WATCH · TWO WARM AMBER GLOWS       </text>
-        <text class="cat-text" x="36" y="178" font-size="15">After 10:50 PM two buildings show glow:</text>
-        <text class="cat-text" x="36" y="206" font-size="15">Pig Barn (heat lamps) and Shearing Shed</text>
-        <text class="cat-text" x="36" y="234" font-size="15">(tiny amber power LED in cracked lid). </text>
-      </g>
+        <pattern id="camo-ex5" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex5)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1078,73 +915,61 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Exhibit 5</p>
-<p class="linen-kind">Moonlight View from Miles's Fence Posts</p>
+<p class="linen-kind">Moonlight Fence View</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 6b. EXHIBIT 6: SUPPER ALIBIS MATRIX (D10 FIX — REAL EVIDENCE CARD) ==================== -->
+<!-- ==================== 7. EXHIBIT 6: DAWN PORCH INTERVIEWS MATRIX ==================== -->
 <article class="box-piece" data-piece="exhibit-6" hidden="">
 <div class="piece-tools">
-  <p class="piece-name">Exhibit 6 · Supper Alibis Matrix</p>
+  <p class="piece-name">Exhibit 6 · Dawn Porch Interviews</p>
   <button aria-pressed="false" class="flip-btn" data-flip="" type="button">Flip to back</button>
 </div>
 <div class="flip-stage" data-flip-surface="">
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Exhibit 6 · Overheard at supper by Miles</div>
-  <h2>Exhibit 6: Supper Alibis Matrix</h2>
-  <p>Before the humans went to sleep, Miles sat on the kitchen windowsill and memorized what each visitor told the farmer at supper. Compare their supper claims against both teams' night checks, then open any dossier below.</p>
+  <div class="card-stamp">Exhibit 6 · Overheard at dawn by Miles</div>
+  <h2>Exhibit 6: Dawn Porch Interviews</h2>
+  <p>At first light, Ranger Hana and the farmer questioned everyone on the porch while Miles listened from the windowsill. Claims alone prove nothing — compare each story against both teams' night checks below.</p>
   <table class="supper-table">
-    <thead>
-      <tr><th>Visitor</th><th>Supper claim (Table Hub video)</th><th>Dossier</th></tr>
-    </thead>
+    <thead><tr><th>Visitor</th><th>Dawn porch claim (Table Hub video)</th><th>Dossier</th></tr></thead>
     <tbody>
-      <tr><td><strong>Martin Keller</strong></td><td>Stayed inside guest room all night after 4:00 PM.</td><td><button class="btn-subtle" data-piece-target="martin" type="button">Open →</button></td></tr>
-      <tr><td><strong>DOC Ranger Hana</strong></td><td>Walked East Ridge with headlamp past 11:00 PM.</td><td><button class="btn-subtle" data-piece-target="hana" type="button">Open →</button></td></tr>
-      <tr><td><strong>Callum</strong></td><td>Stayed moored by his boat cabin in the cove.</td><td><button class="btn-subtle" data-piece-target="callum" type="button">Open →</button></td></tr>
-      <tr><td><strong>Sam the Stoat</strong></td><td>Only sniffed compost heap &amp; chicken coop.</td><td><button class="btn-subtle" data-piece-target="sam" type="button">Open →</button></td></tr>
+      <tr><td><strong>Martin Keller</strong></td><td>Claims he stayed inside his guest room all night.</td><td><button class="btn-subtle" data-piece-target="martin" type="button">Open</button></td></tr>
+      <tr><td><strong>DOC Ranger Hana</strong></td><td>Claims she checked stoat traps on East Ridge past 11:00 PM.</td><td><button class="btn-subtle" data-piece-target="hana" type="button">Open</button></td></tr>
+      <tr><td><strong>Callum</strong></td><td>Claims he stayed aboard his water-taxi cabin in the cove all night.</td><td><button class="btn-subtle" data-piece-target="callum" type="button">Open</button></td></tr>
+      <tr><td><strong>Sam the Stoat</strong></td><td>Claims he only raided scraps by the chicken coop and compost.</td><td><button class="btn-subtle" data-piece-target="sam" type="button">Open</button></td></tr>
     </tbody>
   </table>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Night-shift cross-check · Overprinted notes</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Scent check · Team Cat (Cyan Lens) = Sight check</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 156" role="img" aria-label="Supper alibi cross-check overprinted notes">
+  <div class="sketch-head">
+    <span class="sketch-title">Alibi Cross-Check · Camouflaged Dual-Lens Verification</span>
+    <span class="sketch-key">Red Lens = Scent Boundaries · Cyan Lens = Continuous Lights</span>
+  </div>
+  <div class="optic-stack" data-optic-id="ex6">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Hana's boot scent goes uphill on East Ridge only (zero return before dawn).</p><p>Callum's diesel & kelp scent ends at the cove dock (never passes the fence).</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Hana's white headlamp beam moved steadily across East Ridge 10:30–11:30 PM.</p><p>Callum's warm amber boat lantern stayed anchored in the cove all night.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-ex6" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="128" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="120" rx="5" fill="url(#camo-mesh-ex6)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="36" y="52" font-size="15.5">DOG CROSS-CHECK · WHO STAYED PUT?      </text>
-        <text class="dog-text" x="36" y="84" font-size="15">Hana's trail goes uphill with 0 return;</text>
-        <text class="dog-text" x="36" y="114" font-size="15">Callum's dock scent never passes fence.</text>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="36" y="54" font-size="15.5">CAT CROSS-CHECK · WHO STAYED VISIBLE?  </text>
-        <text class="cat-text" x="36" y="86" font-size="15">Hana's ridge beam moves 10:30–11:30 PM;</text>
-        <text class="cat-text" x="36" y="116" font-size="15">Callum's cove lantern never leaves boat</text>
-      </g>
+        <pattern id="camo-ex6" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex6)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1153,96 +978,72 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Exhibit 6</p>
-<p class="linen-kind">Supper Alibis Matrix</p>
+<p class="linen-kind">Dawn Porch Interviews</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 7. EXHIBIT 7: OPERATION NEST EGG FIELD SHEET (A3 FIX: CASE A / B / C ONLY!) ==================== -->
+<!-- ==================== 8. EXHIBIT 7: OPERATION NEST EGG ==================== -->
 <article class="box-piece" data-piece="nest-egg" hidden="">
 <div class="piece-tools">
-  <p class="piece-name">Exhibit 7 · DOC Operation Nest Egg Field Sheet</p>
+  <p class="piece-name">Exhibit 7 · Operation Nest Egg</p>
   <button aria-pressed="false" class="flip-btn" data-flip="" type="button">Flip to back</button>
 </div>
 <div class="flip-stage" data-flip-surface="">
 <div class="flip-face flip-front">
 <section class="case-card nest-egg-sheet">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Exhibit 7 · DOC field sheet</div>
   <div class="ne-head">
-    <span>Department of Conservation (DOC) · Kiwi Recovery</span>
+    <span>DOC (Department of Conservation) · Operation Nest Egg</span>
     <span>Ranger: Hana</span>
   </div>
-  <h2>Exhibit 7: Operation Nest Egg Field Sheet</h2>
-  <p><strong>Operation Nest Egg</strong> lifts endangered kiwi eggs into insulated transport crates to hatch safe from stoats. A kiwi egg must stay near <strong>35.5°C</strong> or the chick will not survive.</p>
-
+  <h2>Kiwi Egg Field Sheet &amp; Gear Cases</h2>
   <figure class="nest-egg-art">
     <img src="assets/exhibit7_nest_egg_end.jpg" alt="True-to-scale egg comparison of hen, kiwi, emperor penguin, emu, and Sam the stoat"/>
-    <figcaption>Egg-size lineup · Hen · Kiwi (~5 in, ~1 lb) · Emperor Penguin · Emu</figcaption>
+    <figcaption>A kiwi egg is huge — up to 20% of the mother's body weight — and must stay near <strong>35.5°C</strong>.</figcaption>
   </figure>
-
   <div class="ne-grid">
     <div class="ne-box">
-      <h3>Incubation rule</h3>
-      <p>Keep egg steady near <strong>35.5°C</strong>. After 10:50 PM the Shearing Shed has no mains power.</p>
+      <h3>Three Visitors' Gear Cases</h3>
+      <ul>
+        <li><strong>Case A:</strong> Sealed field case logged on the farm.</li>
+        <li><strong>Case B:</strong> Sealed field case logged on the farm.</li>
+        <li><strong>Case C:</strong> Sealed field case logged on the farm.</li>
+      </ul>
     </div>
     <div class="ne-box">
-      <h3>Field cases on farm tonight</h3>
-      <p>Three insulated containers are logged below as <strong>Case A</strong>, <strong>Case B</strong>, and <strong>Case C</strong>. Combine both lenses to match scent, shape, and owner.</p>
+      <h3>How to Match the Thief's Case</h3>
+      <p>Team Dog checks which case smells like the hollow tōtara nest. Team Cat checks which visitor owns each case. Speak aloud to combine both halves!</p>
     </div>
   </div>
-
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Three Containers (Case A · Case B · Case C)</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Container scent · Team Cat (Cyan Lens) = Rim shape &amp; owner</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 268" role="img" aria-label="Three unlabeled containers Case A, Case B, and Case C with camouflaged Dog scent and Cat shape clues">
+  <div class="sketch-head">
+    <span class="sketch-title">Gear Case Comparison · Camouflaged Dual-Lens Notes</span>
+    <span class="sketch-key">Red Lens = Scent Match (No Names) · Cyan Lens = Owners (No Scents)</span>
+  </div>
+  <div class="optic-stack" data-optic-id="ex7">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Case A smells of smoked beef and warm wool oil — exact match to the nest soil.</p><p>Case B smells of clean pine sap; Case C smells of blue cod and sea salt.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Case A belongs to Martin Keller (round wool-lined wildlife camera case).</p><p>Case B belongs to Ranger Hana (DOC crate); Case C belongs to Callum (cooler).</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-ex7" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <!-- Shared black ink: SHAPES AND LETTERS ONLY (A3 fix: no 'Camera case' or owner names!) -->
-        <rect x="20" y="14" width="212" height="100" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <circle cx="126" cy="54" r="24" fill="none" stroke="#241c13" stroke-width="2.4"/>
-        <text x="126" y="102" text-anchor="middle" font-size="13.5" font-weight="800" fill="#241c13">Case A</text>
-
-        <rect x="254" y="14" width="212" height="100" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <rect x="330" y="34" width="60" height="40" fill="none" stroke="#241c13" stroke-width="2.4"/>
-        <text x="360" y="102" text-anchor="middle" font-size="13.5" font-weight="800" fill="#241c13">Case B</text>
-
-        <rect x="488" y="14" width="212" height="100" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        <rect x="556" y="38" width="76" height="32" rx="4" fill="none" stroke="#241c13" stroke-width="2.4"/>
-        <text x="594" y="102" text-anchor="middle" font-size="13.5" font-weight="800" fill="#241c13">Case C</text>
-
-        <rect x="20" y="126" width="680" height="128" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="130" width="672" height="120" rx="5" fill="url(#camo-mesh-ex7)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="36" y="160" font-size="15">Case A: smells of smoked beef &amp; wool oil</text>
-        <text class="dog-text" x="36" y="194" font-size="15">Case B: smells of pine &amp; DOC wash soap. </text>
-        <text class="dog-text" x="36" y="228" font-size="15">Case C: smells of blue cod, kelp, diesel</text>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="36" y="162" font-size="15">Case A: smooth round rim · Martin's bag </text>
-        <text class="cat-text" x="36" y="196" font-size="15">Case B: square clasps · Hana's DOC crate</text>
-        <text class="cat-text" x="36" y="230" font-size="15">Case C: flat cooler rim · Callum's boat </text>
-      </g>
+        <pattern id="camo-ex7" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex7)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1251,14 +1052,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Exhibit 7</p>
-<p class="linen-kind">Operation Nest Egg Field Sheet</p>
+<p class="linen-kind">Operation Nest Egg</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 8. DOSSIER 1: MARTIN KELLER (A1, A5, C1, C3, C8, C10 FIXED) ==================== -->
+<!-- ==================== 9. DOSSIER 1: MARTIN KELLER ==================== -->
 <article class="box-piece" data-piece="martin" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Dossier 1 · Martin Keller</p>
@@ -1268,58 +1069,48 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Suspect dossier · 1 of 4</div>
+  <div class="card-stamp">Suspect Dossier 1</div>
   <h2>Martin Keller · Wildlife photographer</h2>
   <div class="dossier-head">
     <img class="dossier-portrait" src="assets/suspect_martin.jpg" alt="Martin Keller, wildlife photographer"/>
     <div class="dossier-meta">
-      <p class="dossier-role">Staying two nights in the Farmer's House guest room</p>
+      <p class="dossier-role">Staying in the farmhouse guest room · Booked on the 5:30 AM water taxi</p>
       <div class="dossier-qr-row">
         <img src="assets/qr-suspect-martin.svg" alt="QR code for Martin Keller statement"/>
-        <a class="hub-link-btn" href="../table/">Hear supper statement on Table Hub →</a>
+        <a class="hub-link-btn" href="../table/?suspect=martin">Watch dawn interview on Table Hub →</a>
       </div>
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Arrived yesterday with heavy photography bags; booked on the 5:30 AM dawn water taxi.</li>
-    <li>Told the farmer at supper he stayed inside his guest room all night.</li>
+    <li>Carries a padded camera case and a battery lens warmer for cold South Island nights.</li>
+    <li>Told Ranger Hana and the farmer at dawn that he stayed inside his guest room all night.</li>
   </ul>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Martin Keller · Overprinted field notes</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Scents &amp; tracks · Team Cat (Cyan Lens) = Gear &amp; shed note</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 186" role="img" aria-label="Martin Keller camouflaged overprinted Dog and Cat clues">
+  <div class="sketch-head">
+    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
+    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+  </div>
+  <div class="optic-stack" data-optic-id="martin">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Guest-room doorway has fresh outdoor mud scent — boots walked past the veranda.</p><p>Wool jacket carries smoked-beef crumbs matching the veranda treats.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Battery lens warmer inside Case A glows with a tiny amber power-on LED.</p><p>Dropped a black camera lens cap right beside the Shearing Shed sill.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-martin" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="158" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="150" rx="5" fill="url(#camo-mesh-martin)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="36" y="54" font-size="15">Jacket smells of smoked beef &amp; wool oil.</text>
-        <text class="dog-text" x="36" y="94" font-size="15">Boot trail: veranda to grove, then shed </text>
-        <text class="dog-text" x="36" y="134" font-size="15">(avoids house where Guinness sleeps).   </text>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="36" y="56" font-size="15">Carries wool-lined Case A with a warmer </text>
-        <text class="cat-text" x="36" y="96" font-size="15">that has a tiny amber power-on LED lamp.</text>
-        <text class="cat-text" x="36" y="136" font-size="15">Dropped a 58 mm lens cap by shed door.  </text>
-      </g>
+        <pattern id="camo-martin" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-martin)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1328,14 +1119,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Dossier 1</p>
-<p class="linen-kind">Martin Keller · Wildlife photographer</p>
+<p class="linen-kind">Martin Keller</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 9. DOSSIER 2: DOC RANGER HANA (C9 FIXED) ==================== -->
+<!-- ==================== 10. DOSSIER 2: DOC RANGER HANA ==================== -->
 <article class="box-piece" data-piece="hana" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Dossier 2 · DOC Ranger Hana</p>
@@ -1345,56 +1136,48 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Suspect dossier · 2 of 4</div>
+  <div class="card-stamp">Suspect Dossier 2</div>
   <h2>DOC Ranger Hana · Conservation ranger</h2>
   <div class="dossier-head">
     <img class="dossier-portrait" src="assets/suspect_hana.jpg" alt="DOC Ranger Hana, conservation ranger"/>
     <div class="dossier-meta">
-      <p class="dossier-role">Department of Conservation · Operation Nest Egg</p>
+      <p class="dossier-role">DOC (Department of Conservation) · Operation Nest Egg field ranger</p>
       <div class="dossier-qr-row">
         <img src="assets/qr-suspect-hana.svg" alt="QR code for DOC Ranger Hana statement"/>
-        <a class="hub-link-btn" href="../table/">Hear supper statement on Table Hub →</a>
+        <a class="hub-link-btn" href="../table/?suspect=hana">Watch dawn interview on Table Hub →</a>
       </div>
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Brought an insulated Operation Nest Egg transport crate and argued to lift the egg safely.</li>
-    <li>Told the farmer at supper she was checking stoat traps on East Ridge past 11:00 PM.</li>
+    <li>Uses a square wooden DOC transport crate lined with clean pine shavings.</li>
+    <li>Told the farmer at dawn she was checking stoat traps on East Ridge past 11:00 PM.</li>
   </ul>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">DOC Ranger Hana · Overprinted field notes</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Trail check · Team Cat (Cyan Lens) = Ridge beam</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 156" role="img" aria-label="DOC Ranger Hana camouflaged overprinted Dog and Cat clues">
+  <div class="sketch-head">
+    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
+    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+  </div>
+  <div class="optic-stack" data-optic-id="hana">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Boot scent climbs straight up East Ridge with zero return tracks before dawn.</p><p>Zero smoked-beef or warm wool-oil scent anywhere on her field pack.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Continuous white headlamp beam moved along East Ridge from 10:30 to 11:30 PM.</p><p>Never spotted near the hollow tōtara grove or the Shearing Shed.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-hana" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="128" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="120" rx="5" fill="url(#camo-mesh-hana)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="36" y="58" font-size="15">Uphill boot scent toward East Ridge at  </text>
-        <text class="dog-text" x="36" y="98" font-size="15">10:30 PM with zero return tracks down.  </text>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="36" y="60" font-size="15">White headlamp beam moves continuously  </text>
-        <text class="cat-text" x="36" y="100" font-size="15">along East Ridge from 10:30 to 11:30 PM.</text>
-      </g>
+        <pattern id="camo-hana" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-hana)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1403,14 +1186,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Dossier 2</p>
-<p class="linen-kind">DOC Ranger Hana · Conservation ranger</p>
+<p class="linen-kind">DOC Ranger Hana</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 10. DOSSIER 3: CALLUM (C9 FIXED) ==================== -->
+<!-- ==================== 11. DOSSIER 3: CALLUM ==================== -->
 <article class="box-piece" data-piece="callum" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Dossier 3 · Callum</p>
@@ -1420,56 +1203,48 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Suspect dossier · 3 of 4</div>
+  <div class="card-stamp">Suspect Dossier 3</div>
   <h2>Callum · Water-taxi skipper</h2>
   <div class="dossier-head">
     <img class="dossier-portrait" src="assets/suspect_callum.jpg" alt="Callum, water-taxi skipper"/>
     <div class="dossier-meta">
-      <p class="dossier-role">Moored at the cove jetty · Scheduled 5:30 AM dawn run</p>
+      <p class="dossier-role">Anchored in the cove · Runs the 5:30 AM water taxi</p>
       <div class="dossier-qr-row">
         <img src="assets/qr-suspect-callum.svg" alt="QR code for Callum statement"/>
-        <a class="hub-link-btn" href="../table/">Hear supper statement on Table Hub →</a>
+        <a class="hub-link-btn" href="../table/?suspect=callum">Watch dawn interview on Table Hub →</a>
       </div>
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Loaded a sealed chilly-bin of blue cod at dusk; runs the 5:30 AM water taxi.</li>
-    <li>Told the farmer at supper he stayed by his boat cabin all night.</li>
+    <li>Loaded a sealed chilly-bin (cooler) of blue cod at dusk; hired to haul "fragile camera gear" at 5:30 AM.</li>
+    <li>Told Ranger Hana and the farmer at dawn that he stayed aboard his boat cabin all night.</li>
   </ul>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Callum · Overprinted field notes</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Dock scent · Team Cat (Cyan Lens) = Boat lantern</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 156" role="img" aria-label="Callum camouflaged overprinted Dog and Cat clues">
+  <div class="sketch-head">
+    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
+    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+  </div>
+  <div class="optic-stack" data-optic-id="callum">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Strong diesel, blue-cod, and sea-kelp scent stops right at the cove dock.</p><p>Boot tracks never cross the lower pasture fence toward the farm.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Warm amber boat cabin lantern stayed anchored in the cove all night long.</p><p>No dinghy or figure came ashore between 10:30 PM and midnight.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-callum" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="128" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="120" rx="5" fill="url(#camo-mesh-callum)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="36" y="58" font-size="15">Diesel, kelp &amp; blue-cod scent stops at  </text>
-        <text class="dog-text" x="36" y="98" font-size="15">the cove dock — never crosses the fence.</text>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="36" y="60" font-size="15">Steady amber cabin lantern stays moored </text>
-        <text class="cat-text" x="36" y="100" font-size="15">on the cove boat from 10:30 to 11:30 PM.</text>
-      </g>
+        <pattern id="camo-callum" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-callum)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1478,14 +1253,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Dossier 3</p>
-<p class="linen-kind">Callum · Water-taxi skipper</p>
+<p class="linen-kind">Callum</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 11. DOSSIER 4: SAM THE STOAT ==================== -->
+<!-- ==================== 12. DOSSIER 4: SAM THE STOAT ==================== -->
 <article class="box-piece" data-piece="sam" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Dossier 4 · Sam the Stoat</p>
@@ -1495,56 +1270,48 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Suspect dossier · 4 of 4</div>
+  <div class="card-stamp">Suspect Dossier 4</div>
   <h2>Sam the Stoat · Bush-edge prowler</h2>
   <div class="dossier-head">
     <img class="dossier-portrait" src="assets/suspect_sam.jpg" alt="Sam the Stoat, bush-edge prowler"/>
     <div class="dossier-meta">
-      <p class="dossier-role">Bold bush-edge stoat · First one blamed when an egg vanishes</p>
+      <p class="dossier-role">Local pest · Usually first suspect whenever a kiwi egg goes missing</p>
       <div class="dossier-qr-row">
         <img src="assets/qr-suspect-sam.svg" alt="QR code for Sam the Stoat statement"/>
-        <a class="hub-link-btn" href="../table/">Hear supper statement on Table Hub →</a>
+        <a class="hub-link-btn" href="../table/?suspect=sam">Watch dawn interview on Table Hub →</a>
       </div>
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Admitted sniffing the compost heap and peeking at the chicken coop by the lower fence.</li>
-    <li>Swears he stayed clear of the Hollow Tōtara tonight.</li>
+    <li>Stoats tear moss with sharp claws and crack shells open on the spot — they cannot carry an intact 450 g kiwi egg.</li>
+    <li>Claims his paws are clean and he only raided scraps near the chicken coop.</li>
   </ul>
   <div class="field-sketch">
-    <div class="sketch-head">
-      <span class="sketch-title">Sam the Stoat · Overprinted field notes</span>
-      <span class="sketch-key">Team Dog (Red Lens) = Musk trail · Team Cat (Cyan Lens) = Claw &amp; shell signs</span>
-    </div>
-    <svg class="sketch-svg" viewBox="0 0 720 156" role="img" aria-label="Sam the Stoat camouflaged overprinted Dog and Cat clues">
+  <div class="sketch-head">
+    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
+    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+  </div>
+  <div class="optic-stack" data-optic-id="sam">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Sharp stoat musk circles the chicken coop and compost pile only.</p><p>Zero stoat scent near the hollow tōtara burrow or the Shearing Shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Quick darting shadow spotted near the chicken coop around 11:00 PM.</p><p>Too small to lift an intact kiwi egg or close a heavy rusted drop-latch.</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
-      <pattern id="camo-mesh-sam" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-      <g class="layer-shared">
-        <rect x="20" y="14" width="680" height="128" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-      </g>
-      <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="120" rx="5" fill="url(#camo-mesh-sam)"/>
-    </g>
-      <g class="layer-dog">
-        <text class="dog-text" x="36" y="58" font-size="15">Strong stoat musk at compost heap and   </text>
-        <text class="dog-text" x="36" y="98" font-size="15">chicken coop; absent from Tōtara Grove. </text>
-      </g>
-      <g class="layer-cat">
-        <text class="cat-text" x="36" y="60" font-size="15">Stoat claws tear moss and crack shells; </text>
-        <text class="cat-text" x="36" y="100" font-size="15">broken hen shells lie only by the coop. </text>
-      </g>
+        <pattern id="camo-sam" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-sam)"/>
     </svg>
   </div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -1553,36 +1320,45 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Dossier 4</p>
-<p class="linen-kind">Sam the Stoat · Bush-edge prowler</p>
+<p class="linen-kind">Sam the Stoat</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 12. PHYSICAL VIEWER GLASSES (D1 FIXED) ==================== -->
+<!-- ==================== 13. PHYSICAL VIEWER GLASSES + REAL ANIMAL VISION SCIENCE ==================== -->
 <article class="box-piece" data-piece="glasses" hidden="">
 <div class="piece-tools">
-  <p class="piece-name">Physical Viewer Glasses</p>
+  <p class="piece-name">Physical Viewer Glasses · Real Science</p>
   <button aria-pressed="false" class="flip-btn" data-flip="" type="button">Flip to back</button>
 </div>
 <div class="flip-stage" data-flip-surface="">
 <div class="flip-face flip-front">
 <section class="case-card">
-  <div class="card-stamp">Physical pieces · Always included</div>
+  <div class="card-stamp">Box Piece · Red &amp; Cyan Optics</div>
   <h2>Physical Viewer Glasses</h2>
-  <p>Both teams look at the same camouflaged field sketch side by side. Each physical lens hides its own color and turns the opposite ink crisp and dark.</p>
+  <p>Both teams look at the exact same camouflaged card side by side. Each colored lens filters out its own color of light and turns the opposite ink crisp and dark.</p>
   <div class="glasses-grid">
     <div class="glasses-pair">
       <div class="glasses-swatch swatch-red" aria-hidden="true"></div>
       <h3>Team Dog · Red Lens</h3>
-      <p>Reads <strong>cyan ink</strong>: Mr. Guinness's veranda rule, scent trails, and Lexi's path.</p>
+      <p>Reads <strong>cyan ink</strong>: Mr. Guinness's veranda rule, scent trails, and audio clues.</p>
     </div>
     <div class="glasses-pair">
       <div class="glasses-swatch swatch-cyan" aria-hidden="true"></div>
       <h3>Team Cat · Cyan Lens</h3>
-      <p>Reads <strong>red ink</strong>: Miles's moonlight sightlines, lamps, shapes, and the 4:00 PM porch cam.</p>
+      <p>Reads <strong>red ink</strong>: Miles's moonlight sightlines, lamps, and dawn observations.</p>
     </div>
+  </div>
+  <div class="science-box">
+    <h3>The Real Science: How Dogs &amp; Cats Actually See (and Why These Lenses Work)</h3>
+    <p>In this game, red and cyan lenses simulate two different animal worlds using <strong>light wavelengths</strong>: visible light travels in waves, and a red filter lets long red wavelengths pass straight through (making red ink vanish into the bright background) while blocking shorter cyan wavelengths (making cyan ink look dark black). A cyan filter does the exact opposite!</p>
+    <ul>
+      <li><strong>How real dogs perceive the world:</strong> Dogs have two types of color cones (seeing blues and yellows rather than reds and greens), but their real superpower is their nose — up to <strong>300 million scent receptors</strong> (compared to ~5 million in humans), and they smell in <em>stereo</em>, using each nostril independently to tell which direction a trail turns!</li>
+      <li><strong>How real cats see in the dark:</strong> Behind a cat's retina sits a shiny mirror-like layer called the <strong>tapetum lucidum</strong> (that's why cat eyes glow in headlights). It bounces dim moonlight through the eye a second time, giving Miles <strong>6 to 8 times</strong> better night vision than a human — turning a tiny amber LED into a clear beacon.</li>
+    </ul>
+    <p><em>Coming in Case 2:</em> Dogs and cats also <strong>hear</strong> different sound frequencies — humans hear up to ~20 kHz, dogs up to ~45 kHz, and cats all the way up to <strong>64 kHz</strong> with 32 muscles in each ear!</p>
   </div>
 </section>
 </div>
@@ -1592,14 +1368,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <p class="linen-series">Wits &amp; Whiskers</p>
 <div aria-hidden="true" class="linen-crest"><span>Case 1</span><strong>The Silent Night</strong></div>
 <p class="linen-number">Glasses</p>
-<p class="linen-kind">Red &amp; Cyan Viewer Glasses</p>
+<p class="linen-kind">Red & Cyan Viewer Glasses</p>
 <p class="linen-foot">Printed linen card back · Case 1 box</p>
 </div>
 </div>
 </div>
 </article>
 
-<!-- ==================== 13. CASE CLOSED ENVELOPE (D1 FIXED + ALTERNATING-WORD BUYER SLIP + C1-C11 RESOLVED) ==================== -->
+<!-- ==================== 14. CASE CLOSED ENVELOPE ==================== -->
 <article class="box-piece" data-piece="envelope" hidden="">
 <div class="piece-tools">
   <p class="piece-name">Case Closed Envelope</p>
@@ -1618,46 +1394,36 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <div class="envelope-open" data-envelope-open="" hidden="">
     <h3>Found Inside Case A: The Alternating-Word Buyer Slip</h3>
     <p>Tucked under the foam lining of Martin's camera case inside the Shearing Shed. Neither team can read it alone — read it aloud together, <strong>alternating one word each</strong> (Red Lens reads odd words, Cyan Lens reads even words)!</p>
-
     <div class="field-sketch">
-      <div class="sketch-head">
-        <span class="sketch-title">Alternating-Word Buyer Slip · Read aloud together</span>
-        <span class="sketch-key">Team Dog (Red Lens) = Odd words · Team Cat (Cyan Lens) = Even words</span>
-      </div>
-      <svg class="sketch-svg" viewBox="0 0 720 156" role="img" aria-label="Alternating-word buyer slip with odd words in cyan and even words in red under camouflage">
-        <defs>
-      <pattern id="camo-mesh-slip" width="32" height="24" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.35" opacity="0.62"/>
-        <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.35" opacity="0.68"/>
-        <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.45"/>
-        <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.48"/>
-        <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-        <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.6"/>
-        <circle cx="16" cy="4" r="1.1" fill="#00D4E8" opacity="0.5"/>
-        <circle cx="28" cy="21" r="1.1" fill="#F01818" opacity="0.5"/>
-      </pattern>
-    </defs>
-        <g class="layer-shared">
-          <rect x="20" y="14" width="680" height="128" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/>
-        </g>
-        <g class="camo-layer" aria-hidden="true">
-      <rect x="24" y="18" width="672" height="120" rx="5" fill="url(#camo-mesh-slip)"/>
-    </g>
-        <g class="layer-dog">
-          <text class="dog-text" x="38" y="64" font-size="18">Meet   ____   jetty  ____   Keep   ___</text>
-          <text class="dog-text" x="38" y="110" font-size="18">at   ______   $30,000  ____   paid  __  delivery.</text>
-        </g>
-        <g class="layer-cat">
-          <text class="cat-text" x="38" y="64" font-size="18">____   5:30   _____  boat.  ____   egg</text>
-          <text class="cat-text" x="38" y="110" font-size="18">__   35.5°C.  _______  cash   ____  on  —Buyer   </text>
-        </g>
-      </svg>
-    </div>
-
+  <div class="sketch-head">
+    <span class="sketch-title">Alternating-Word Buyer Slip · Read Aloud Together</span>
+    <span class="sketch-key">Red Lens = Odd Words · Cyan Lens = Even Words</span>
+  </div>
+  <div class="optic-stack" data-optic-id="slip">
+    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Meet &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; jetty &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Keep &nbsp;&nbsp;&nbsp;&nbsp; at &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $30,000 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; paid &nbsp;&nbsp;&nbsp; delivery.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5:30 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; boat. &nbsp;&nbsp;&nbsp;&nbsp; egg &nbsp;&nbsp;&nbsp; 35.5°C. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cash &nbsp;&nbsp;&nbsp;&nbsp; on &nbsp;&nbsp;&nbsp; —Buyer</p></div>
+    <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
+      <defs>
+        <pattern id="camo-slip" width="26" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>
+          <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>
+          <path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.25" opacity="0.62"/>
+          <path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.25" opacity="0.64"/>
+          <path d="M0 3 L26 17 M0 17 L26 3" stroke="#ff5e5e" stroke-width="0.95" opacity="0.48"/>
+          <circle cx="6" cy="7" r="1.8" fill="#ff5e5e" opacity="0.68"/>
+          <circle cx="19" cy="13" r="1.8" fill="#26c9d9" opacity="0.70"/>
+          <circle cx="13" cy="3" r="1.4" fill="#26c9d9" opacity="0.62"/>
+          <circle cx="23" cy="17" r="1.4" fill="#ff5e5e" opacity="0.62"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="400" height="140" fill="url(#camo-slip)"/>
+    </svg>
+  </div>
+</div>
     <h3 style="margin-top:1rem;">Case Closed!</h3>
-    <p>Before dawn, Team Dog and Team Cat push open the Shearing Shed together. Little <strong>Lexi</strong> is curled up safe beside the kiwi egg inside Martin's cracked-open wool-lined <strong>Case A</strong>, keeping it warm beside the battery lens warmer's tiny amber power-on LED.</p>
-    <p><strong>Why the shed?</strong> Martin Keller dared not bring a kiwi egg into the Farmer's House where Mr. Guinness slept on the veranda — and the Shearing Shed sits right on the dark path down to the 5:30 AM jetty. He cracked the lid slightly for air and to watch the warmer's amber LED after the farmer flipped the shed breaker off at 10:50 PM. At 11:12 PM the Porch Night Recorder caught the kiwi whistle, the metal latch click, and the heavy shed bolt scraping shut.</p>
-    <p><strong>How the humans found out:</strong> At dawn, Lexi carried Martin's dropped 58 mm camera lens cap straight to <strong>DOC Ranger Hana</strong>'s boots while <strong>Mr. Guinness</strong> stood squarely across the jetty path. <strong>Callum</strong> — the unwitting 5:30 AM water-taxi courier who thought he was hauling fragile camera gear — immediately blocked the boat and helped Hana stop Martin. The kiwi egg went safely back to the Hollow Tōtara.</p>
+    <p>Before dawn, Team Dog and Team Cat hold both paws against the Shearing Shed door together to unseat the loose rusted drop-latch. Little <strong>Lexi</strong> (who squeezed under the warped sill) is curled up safe beside the kiwi egg inside Martin's cracked-open wool-lined <strong>Case A</strong>, keeping it warm beside the battery lens warmer's tiny amber power-on LED.</p>
+    <p><strong>Why the shed?</strong> Martin Keller dared not bring a kiwi egg into the Farmhouse where Mr. Guinness slept on the veranda — and the Shearing Shed sits right on the dark path down to the 5:30 AM jetty. At 11:12 PM the Porch Night Recorder caught the kiwi distress whistle from the tōtara grove; six minutes later at 11:18 PM it caught the shed's heavy rusted drop-latch clicking halfway shut. He cracked the lid slightly for air and to watch the warmer's amber LED after the farmer flipped the shed power switch off at 10:50 PM.</p>
+    <p><strong>How the humans found out:</strong> At dawn, Lexi carried Martin's dropped camera lens cap straight to <strong>DOC (Department of Conservation) Ranger Hana</strong>'s boots while <strong>Mr. Guinness</strong> stood squarely across the jetty path. <strong>Callum</strong> — the unwitting 5:30 AM water-taxi skipper who thought he was hauling fragile camera gear — immediately blocked the boat and helped Hana stop Martin. The kiwi egg went safely back to the Hollow Tōtara.</p>
     <button class="btn-subtle" data-reseal-envelope="" type="button">Reseal envelope</button>
   </div>
 </section>
@@ -1683,7 +1449,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <p class="wrong-computer"><a href="../table/">Open Shared Table Hub</a> · <a href="../">Back to Play</a></p>
 </footer>
 
-<script src="../../assets/js/site.js"></script>
-<script src="../../assets/js/box.js"></script>
+<script src="../../assets/js/site.js?v=pt4"></script>
+<script src="../../assets/js/box.js?v=pt4"></script>
 </body>
 </html>

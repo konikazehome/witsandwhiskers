@@ -1092,19 +1092,70 @@
       .video-discuss { padding: 6px 12px; font-size: 13px; }
     }
   
-    /* ===== Playtest 2 Overhaul: Optical Parchment Live Decoder, Two-Key Locks, Two-Paw Door, Verdicts, Epilogue ===== */
-    .live-decoder {
+    /* ===== Playtest 4 Overhaul: Unified Pale-Parchment Farm Scene, Joint Synthesis Locks, Colored Buyer Slip, M5/M6/M7/M8/P1 ===== */
+    /* M8 FIX: 390px Mobile Topbar & Beat Trail — zero clipping */
+    @media (max-width: 560px) {
+      .topbar { padding: max(6px, env(safe-area-inset-top)) 8px 6px; }
+      .topbar-inner { flex-wrap: wrap; gap: 6px; justify-content: space-between; }
+      .brand-mini { gap: 6px; }
+      .brand-mini img { width: 24px; height: 24px; }
+      .brand-title { font-size: 13px; }
+      .topbar-tools { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: nowrap; }
+      .paw-pill { padding: 4px 6px; font-size: 11px; white-space: nowrap; }
+      .tool-btn { padding: 5px 7px; font-size: 11px; white-space: nowrap; min-width: 0; }
+      .beat-trail { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; overflow: visible; }
+      .step-chip { padding: 5px 9px; font-size: 11.5px; text-align: center; white-space: nowrap; }
+      .beat-panel { padding: 14px 12px; }
+    }
+
+    /* M5 FIX: Statements Gallery Responsive Grid & High-Contrast Cards */
+    .suspect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .suspect-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(198, 161, 91, 0.45);
+      background: #162420;
+      color: #f4e8d0;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      min-width: 0;
+      font: inherit;
+    }
+    .suspect-card:hover { border-color: #f0cf88; background: #1e312b; }
+    .suspect-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+    .suspect-info {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .suspect-info strong { font-size: 14px; font-weight: 800; color: #f4e8d0; line-height: 1.25; }
+    .suspect-info span { font-size: 12px; color: #d7c7a9; line-height: 1.3; }
+
+    /* M9 FIX: Unified Pale-Parchment Illustrated Night-Farm SVG Scene */
+    .live-scene-wrap {
       background: #F3EDE0;
       color: #241c13;
-      border-top: 2px solid #8a7553;
       padding: 12px 14px 10px;
-      transition: background-color 0.18s ease;
     }
-    .live-stage[data-live-mode="dog"] + .live-decoder,
-    .live-card[data-live-mode="dog"] .live-decoder { background: #f6d5cf; }
-    .live-stage[data-live-mode="cat"] + .live-decoder,
-    .live-card[data-live-mode="cat"] .live-decoder { background: #ceeff2; }
-
+    .live-card[data-live-mode="dog"] .live-scene-wrap { background: #f6d5cf; }
+    .live-card[data-live-mode="cat"] .live-scene-wrap { background: #ceeff2; }
     .live-decoder-head {
       display: flex;
       flex-wrap: wrap;
@@ -1114,109 +1165,145 @@
       margin-bottom: 8px;
       padding-bottom: 6px;
       border-bottom: 1px dashed rgba(109, 90, 56, 0.45);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #241c13;
     }
-    .live-decoder-sub { font-size: 11.5px; font-weight: 700; color: #5c4a2e; }
-    .live-decoder-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
-    .live-decoder .live-camo,
-    .live-decoder .ld-dog,
-    .live-decoder .ld-cat { mix-blend-mode: multiply; transition: opacity 0.18s ease; pointer-events: none; }
-    .live-decoder .ld-dog-text { fill: #00D4E8; font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 800; }
-    .live-decoder .ld-dog-stroke { stroke: #00D4E8; fill: none; }
-    .live-decoder .ld-dog-fill { fill: #00D4E8; }
-    .live-decoder .ld-cat-text { fill: #F01818; font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 800; }
-    .live-decoder .ld-cat-stroke { stroke: #F01818; fill: none; }
-    .live-decoder .ld-cat-fill { fill: #F01818; }
-
-    .live-card[data-live-mode="dog"] .live-decoder .ld-cat,
-    .live-card[data-live-mode="dog"] .live-decoder .live-camo { opacity: 0; visibility: hidden; }
-    .live-card[data-live-mode="dog"] .live-decoder .ld-dog { mix-blend-mode: normal; opacity: 1; }
-    .live-card[data-live-mode="dog"] .live-decoder .ld-dog-text,
-    .live-card[data-live-mode="dog"] .live-decoder .ld-dog-fill { fill: #1a1111; }
-    .live-card[data-live-mode="dog"] .live-decoder .ld-dog-stroke { stroke: #1a1111; }
-
-    .live-card[data-live-mode="cat"] .live-decoder .ld-dog,
-    .live-card[data-live-mode="cat"] .live-decoder .live-camo { opacity: 0; visibility: hidden; }
-    .live-card[data-live-mode="cat"] .live-decoder .ld-cat { mix-blend-mode: normal; opacity: 1; }
-    .live-card[data-live-mode="cat"] .live-decoder .ld-cat-text,
-    .live-card[data-live-mode="cat"] .live-decoder .ld-cat-fill { fill: #0e1e22; }
-    .live-card[data-live-mode="cat"] .live-decoder .ld-cat-stroke { stroke: #0e1e22; }
-
-    /* Two-Key Lock Layout */
-    .two-key-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 14px 0;
-    }
-    @media (max-width: 720px) {
-      .two-key-grid { grid-template-columns: 1fr; }
-    }
-    .key-card {
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(198, 161, 91, 0.35);
-    }
-    .key-card.key-dog { border-color: rgba(235, 110, 96, 0.65); background: rgba(201, 59, 43, 0.08); }
-    .key-card.key-cat { border-color: rgba(94, 218, 232, 0.65); background: rgba(23, 158, 176, 0.08); }
-    .key-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .key-dog .key-badge { background: rgba(201, 59, 43, 0.28); color: #ffb4ab; }
-    .key-cat .key-badge { background: rgba(23, 158, 176, 0.28); color: #9ceef7; }
-    .key-question { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-    .key-options { display: grid; gap: 8px; }
-    .key-opt {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+    .live-decoder-sub { font-size: 12px; font-weight: 700; color: #5c4a2e; }
+    .live-scene-svg {
+      display: block;
       width: 100%;
-      text-align: left;
-      padding: 10px 11px;
-      border-radius: 9px;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      background: rgba(11, 20, 28, 0.55);
-      color: var(--ink);
-      font: inherit;
-      font-size: 13.5px;
-      line-height: 1.35;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      height: auto;
+      border-radius: 8px;
+      border: 1.5px solid #8a7553;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .key-opt:hover { border-color: rgba(198, 161, 91, 0.7); }
-    .key-opt.is-selected { border-color: #e6c173; background: rgba(198, 161, 91, 0.22); }
-    .key-opt.is-right { border-color: #52c48c; background: rgba(82, 196, 140, 0.18); }
-    .key-opt.is-wrong { border-color: #e5534b; background: rgba(229, 83, 75, 0.16); opacity: 0.75; }
-    .key-opt-letter {
-      flex: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
+    .live-scene-svg .live-camo,
+    .live-scene-svg .ld-dog,
+    .live-scene-svg .ld-cat { mix-blend-mode: multiply; pointer-events: none; }
+    .live-scene-svg .ld-dog-text { fill: #26c9d9; opacity: 0.78; font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 800; }
+    .live-scene-svg .ld-dog-stroke { stroke: #26c9d9; fill: none; }
+    .live-scene-svg .ld-dog-fill { fill: #26c9d9; }
+    .live-scene-svg .ld-cat-text { fill: #ff5e5e; opacity: 0.74; font-family: 'Nunito Sans', system-ui, sans-serif; font-weight: 800; }
+    .live-scene-svg .ld-cat-stroke { stroke: #ff5e5e; fill: none; }
+    .live-scene-svg .ld-cat-fill { fill: #ff5e5e; }
+
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-cat,
+    .live-card[data-live-mode="dog"] .live-scene-svg .live-camo { opacity: 0 !important; visibility: hidden !important; }
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog { mix-blend-mode: normal !important; opacity: 1 !important; visibility: visible !important; }
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-text { fill: #14100b !important; opacity: 1 !important; }
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-stroke { stroke: #14100b !important; }
+    .live-card[data-live-mode="dog"] .live-scene-svg .ld-dog-fill { fill: #14100b !important; }
+
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-dog,
+    .live-card[data-live-mode="cat"] .live-scene-svg .live-camo { opacity: 0 !important; visibility: hidden !important; }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat { mix-blend-mode: normal !important; opacity: 1 !important; visibility: visible !important; }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-text { fill: #0e1e22 !important; opacity: 1 !important; }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-stroke { stroke: #0e1e22 !important; }
+    .live-card[data-live-mode="cat"] .live-scene-svg .ld-cat-fill { fill: #0e1e22 !important; }
+
+    .live-bar {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: #101e1c;
+      border-top: 1px solid rgba(198, 161, 91, 0.35);
+    }
+    .live-toggle { display: flex; flex-wrap: wrap; gap: 6px; }
+    .live-toggle button {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(244, 232, 208, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4e8d0;
+      font: inherit;
       font-size: 12px;
       font-weight: 800;
-      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
     }
-    .two-key-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+    .live-toggle button[aria-pressed="true"][data-live-btn="both"] { background: #e6d3ae; border-color: #e6d3ae; color: #141c1a; }
+    .live-toggle button[aria-pressed="true"][data-live-btn="dog"] { background: #c93b2b; border-color: #ff9c90; color: #fff; }
+    .live-toggle button[aria-pressed="true"][data-live-btn="cat"] { background: #179eb0; border-color: #8eeef8; color: #041d21; }
 
-    /* Character Reaction Box (E7) */
+    /* Joint Synthesis Lock (M1/M2/M3) */
+    .exchange-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .exchange-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+    }
+    .exchange-dog { background: rgba(201, 59, 43, 0.14); border-color: rgba(235, 110, 96, 0.5); }
+    .exchange-cat { background: rgba(23, 158, 176, 0.14); border-color: rgba(94, 218, 232, 0.5); }
+    .exchange-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: #f0cf88;
+    }
+    .synth-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 28, 34, 0.72);
+      border: 1.5px solid rgba(198, 161, 91, 0.5);
+      margin-top: 10px;
+    }
+    .synth-q { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #f6ebd6; line-height: 1.4; }
+    .synth-options { display: grid; gap: 8px; }
+    .synth-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f4e8d0;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.38;
+    }
+    .synth-opt:hover { border-color: #f0cf88; background: rgba(198, 161, 91, 0.14); }
+    .synth-opt[aria-pressed="true"] {
+      border-color: #f0cf88;
+      background: rgba(198, 161, 91, 0.28);
+      color: #fff;
+    }
+    .synth-letter {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .synth-opt[aria-pressed="true"] .synth-letter { background: #c6a15b; color: #121b22; }
+    .lock-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
     .reaction-box {
       margin-top: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
-      background: rgba(198, 161, 91, 0.14);
+      background: rgba(198, 161, 91, 0.15);
       border: 1.5px solid rgba(198, 161, 91, 0.5);
       font-size: 14px;
       line-height: 1.45;
@@ -1224,44 +1311,59 @@
     }
     .reaction-who { font-weight: 800; color: #f0cf88; margin-right: 4px; }
 
-    /* Two-Paw Door (E3) */
+    /* P1 FIX: Simultaneous-Hold Two-Paw Door */
     .two-paw-panel {
       margin-top: 14px;
       padding: 18px;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(22, 34, 42, 0.9), rgba(12, 20, 26, 0.95));
+      background: linear-gradient(180deg, rgba(22, 34, 42, 0.94), rgba(12, 20, 26, 0.98));
       border: 2px solid #c6a15b;
       text-align: center;
     }
     .paw-pads {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 14px auto 8px;
+      gap: 12px;
+      margin: 14px auto 10px;
       max-width: 520px;
     }
     .paw-pad {
-      padding: 18px 12px;
+      padding: 16px 10px;
       border-radius: 14px;
       border: 2px dashed rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.05);
       color: var(--ink);
       font: inherit;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
-      touch-action: manipulation;
+      touch-action: none;
       user-select: none;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      -webkit-user-select: none;
     }
-    .paw-pad.paw-dog { border-color: rgba(235, 110, 96, 0.75); }
-    .paw-pad.paw-cat { border-color: rgba(94, 218, 232, 0.75); }
-    .paw-pad.is-active { transform: scale(0.97); border-style: solid; }
-    .paw-pad.paw-dog.is-active { background: rgba(201, 59, 43, 0.45); color: #fff; }
-    .paw-pad.paw-cat.is-active { background: rgba(23, 158, 176, 0.45); color: #fff; }
-    .paw-icon { display: block; font-size: 28px; margin-bottom: 4px; }
+    .paw-pad.paw-dog { border-color: rgba(235, 110, 96, 0.78); }
+    .paw-pad.paw-cat { border-color: rgba(94, 218, 232, 0.78); }
+    .paw-pad.is-holding { transform: scale(0.97); border-style: solid; }
+    .paw-pad.paw-dog.is-holding { background: rgba(201, 59, 43, 0.55); color: #fff; }
+    .paw-pad.paw-cat.is-holding { background: rgba(23, 158, 176, 0.55); color: #fff; }
+    .paw-icon { display: block; font-size: 26px; margin-bottom: 4px; }
+    .paw-hold-track {
+      max-width: 360px;
+      height: 10px;
+      margin: 10px auto 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .paw-hold-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #c93b2b, #c6a15b, #179eb0);
+      transition: width 0.06s linear;
+    }
+    .paw-status { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #f0cf88; }
 
-    /* Statement Verdict Buttons (D13) */
+    /* M7 FIX: Statement Verdict Buttons + Status Feedback */
     .verdict-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1283,6 +1385,15 @@
     .verdict-btn[aria-pressed="true"][data-verdict="holds"] { background: #2d8a5e; border-color: #6ee7b7; color: #fff; }
     .verdict-btn[aria-pressed="true"][data-verdict="contradicts"] { background: #c93b2b; border-color: #ff9e94; color: #fff; }
     .verdict-btn[aria-pressed="true"][data-verdict="unsure"] { background: #9b7a2f; border-color: #f0cf88; color: #fff; }
+    .verdict-status {
+      width: 100%;
+      text-align: center;
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #8ff0be;
+      min-height: 1.2em;
+    }
     .verdict-pill {
       display: inline-block;
       margin-top: 4px;
@@ -1290,12 +1401,13 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
+      width: fit-content;
     }
-    .verdict-pill.v-holds { background: rgba(45, 138, 94, 0.28); color: #8ff0be; }
-    .verdict-pill.v-contradicts { background: rgba(201, 59, 43, 0.3); color: #ffb4ab; }
-    .verdict-pill.v-unsure { background: rgba(198, 161, 91, 0.25); color: #f0cf88; }
+    .verdict-pill.v-holds { background: rgba(45, 138, 94, 0.32); color: #8ff0be; }
+    .verdict-pill.v-contradicts { background: rgba(201, 59, 43, 0.35); color: #ffb4ab; }
+    .verdict-pill.v-unsure { background: rgba(198, 161, 91, 0.3); color: #f0cf88; }
 
-    /* Alternating-Word Buyer Slip & Epilogue Card (E12) */
+    /* B3 FIX: Colored Alternating-Word Buyer Slip (NEVER black in Camo mode, >=14px on 390px!) */
     .slip-box {
       margin: 14px 0;
       padding: 12px 14px;
@@ -1306,20 +1418,53 @@
     }
     .slip-box[data-slip-mode="dog"] { background: #f6d5cf; }
     .slip-box[data-slip-mode="cat"] { background: #ceeff2; }
-    .slip-box[data-slip-mode="dog"] .ld-cat,
-    .slip-box[data-slip-mode="dog"] .live-camo { opacity: 0; visibility: hidden; }
-    .slip-box[data-slip-mode="dog"] .ld-dog { mix-blend-mode: normal; }
-    .slip-box[data-slip-mode="dog"] .ld-dog-text { fill: #1a1111; }
-    .slip-box[data-slip-mode="cat"] .ld-dog,
-    .slip-box[data-slip-mode="cat"] .live-camo { opacity: 0; visibility: hidden; }
-    .slip-box[data-slip-mode="cat"] .ld-cat { mix-blend-mode: normal; }
-    .slip-box[data-slip-mode="cat"] .ld-cat-text { fill: #0e1e22; }
     .slip-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .slip-btn {
-      padding: 4px 10px; border-radius: 999px; border: 1.5px solid #8a7553;
+      padding: 5px 10px; border-radius: 999px; border: 1.5px solid #8a7553;
       background: #fffdf8; color: #241c13; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .slip-btn[aria-pressed="true"] { background: #0b221e; color: #f4e8d0; border-color: #0b221e; }
+    .slip-optic {
+      position: relative;
+      border-radius: 6px;
+      border: 1.2px solid #8a7553;
+      background: #ebe3d1;
+      padding: 14px 14px;
+      overflow: hidden;
+    }
+    .slip-box[data-slip-mode="dog"] .slip-optic { background: #f4ccc5; }
+    .slip-box[data-slip-mode="cat"] .slip-optic { background: #c5ebef; }
+    .slip-words {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 9px;
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+      font-size: clamp(14px, 3.8vw, 17px);
+      font-weight: 800;
+      line-height: 1.5;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .slip-w-dog { color: rgb(30, 198, 214); opacity: 0.78; mix-blend-mode: multiply; }
+    .slip-w-cat { color: rgb(255, 88, 88); opacity: 0.74; mix-blend-mode: multiply; }
+    .slip-camo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.96;
+    }
+    .slip-box[data-slip-mode="dog"] .slip-w-cat,
+    .slip-box[data-slip-mode="dog"] .slip-camo { opacity: 0 !important; visibility: hidden !important; }
+    .slip-box[data-slip-mode="dog"] .slip-w-dog { color: rgb(20, 16, 11) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
+    .slip-box[data-slip-mode="cat"] .slip-w-dog,
+    .slip-box[data-slip-mode="cat"] .slip-camo { opacity: 0 !important; visibility: hidden !important; }
+    .slip-box[data-slip-mode="cat"] .slip-w-cat { color: rgb(14, 30, 34) !important; opacity: 1 !important; mix-blend-mode: normal !important; }
 
     .epilogue-card {
       margin-top: 16px;
@@ -1328,6 +1473,16 @@
       background: rgba(46, 93, 75, 0.22);
       border: 1.5px solid rgba(110, 231, 183, 0.45);
     }
+    .science-epilogue {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(198, 161, 91, 0.14);
+      border: 1.5px solid rgba(198, 161, 91, 0.45);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .science-epilogue h4 { margin: 0 0 6px; color: #f0cf88; font-size: 15px; }
     .chick-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .chick-input {
       flex: 1 1 180px; padding: 8px 12px; border-radius: 8px;
@@ -1336,8 +1491,6 @@
     }
     .chick-saved { font-weight: 800; color: #8ff0be; margin: 6px 0 0; font-size: 14px; }
 
-  
-    .live-toggle { flex-wrap: wrap; }
     .step-chip {
       padding: 6px 12px;
       border-radius: 999px;
@@ -1352,8 +1505,7 @@
     .step-chip:disabled { opacity: 0.42; cursor: not-allowed; }
     .step-chip.is-done { background: rgba(46, 138, 94, 0.25); border-color: rgba(110, 231, 183, 0.55); color: #a7f3d0; }
     .step-chip.is-current { background: #c6a15b; border-color: #f0cf88; color: #121b22; }
-
-  </style>
+</style>
 </head>
 <body>
 
@@ -1406,74 +1558,93 @@
     </header>
 
     <main class="hub-shell">
-      <!-- FULL-WIDTH LIVE VIEW (Simultaneous Pure Cyan Dog + Pure Red Cat Layers) -->
+      <!-- UNIFIED PALE-PARCHMENT ILLUSTRATED NIGHT-FARM LIVE VIEW (M9 + M8 >=12px at 390px) -->
       <section id="live-card" class="live-card" data-live-mode="both" aria-label="Miles's Live View from the South Fence Posts">
-        <div id="live-stage" class="live-stage" data-live-mode="both">
-          <video id="live-video" muted loop playsinline autoplay preload="auto" src="../../assets/video/mitch_live_plain.mp4" aria-label="South Fence Posts night view"></video>
-        </div>
-
-        <!-- B1/B2/B3/A4 FIX: High-contrast Pale Parchment Optical Decoder Panel (matches physical card optics!) -->
-        <div class="live-decoder" aria-label="Optical Live View Clue Panel">
+        <div id="live-stage" class="live-scene-wrap" data-live-mode="both">
           <div class="live-decoder-head">
-            <span>Miles's Fence-Post Optical Decoder · Same optics as physical cards</span>
-            <span class="live-decoder-sub">Team Dog (Red Lens) reads cyan ink · Team Cat (Cyan Lens) reads red ink</span>
+            <span>Miles's Fence-Post Live View · South Island Sheep Farm</span>
+            <span class="live-decoder-sub">Red Lens (Dog) = Cyan trails · Cyan Lens (Cat) = Red night glows</span>
           </div>
-          <svg class="live-decoder-svg" viewBox="0 0 760 206" role="img" aria-label="Camouflaged Live View optical clue panel showing Team Dog wind-split trail and Team Cat two amber glows">
+          <svg class="live-scene-svg" viewBox="0 0 540 340" role="img" aria-label="Illustrated night farm scene with camouflaged Team Dog scent trails and Team Cat amber glows">
             <defs>
-              <pattern id="live-camo-mesh" width="32" height="24" patternUnits="userSpaceOnUse">
-                <path d="M0 6 Q8 1 16 6 T32 6 M0 18 Q8 13 16 18 T32 18" fill="none" stroke="#F01818" stroke-width="1.4" opacity="0.64"/>
-                <path d="M0 12 Q8 17 16 12 T32 12 M0 24 Q8 19 16 24 T32 24" fill="none" stroke="#00D4E8" stroke-width="1.4" opacity="0.7"/>
-                <path d="M4 0 L20 24 M20 0 L4 24" stroke="#F01818" stroke-width="0.9" opacity="0.46"/>
-                <path d="M12 0 L28 24 M28 0 L12 24" stroke="#00D4E8" stroke-width="0.9" opacity="0.5"/>
-                <circle cx="8" cy="9" r="1.4" fill="#F01818" opacity="0.55"/>
-                <circle cx="24" cy="15" r="1.4" fill="#00D4E8" opacity="0.62"/>
+              <pattern id="live-camo-mesh" width="26" height="20" patternUnits="userSpaceOnUse">
+                <path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.72"/>
+                <path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.8" opacity="0.74"/>
+                <path d="M3 0 L17 20 M17 0 L3 20" stroke="#ff5e5e" stroke-width="1.15" opacity="0.54"/>
+                <path d="M11 0 L25 20 M25 0 L11 20" stroke="#26c9d9" stroke-width="1.15" opacity="0.56"/>
               </pattern>
             </defs>
+            <!-- Shared black-ink illustrated farm scene -->
             <g class="layer-shared">
-              <rect x="8" y="8" width="744" height="190" rx="8" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.3"/>
-              <!-- Crisp landmark reference strip (large text for 390px phone portrait B3) -->
-              <g fill="#241c13" font-size="14" font-weight="800" text-anchor="middle">
-                <text x="118" y="34">Shearing Shed</text>
-                <text x="292" y="34">Food Barn</text>
-                <text x="466" y="34">Pig Barn</text>
-                <text x="646" y="34">Ridge &amp; Cove</text>
-              </g>
-              <line x1="20" y1="46" x2="740" y2="46" stroke="#8a7553" stroke-width="1.1" stroke-dasharray="4 3"/>
+              <rect x="0" y="0" width="540" height="340" fill="#ebe3d1"/>
+              <!-- Rolling hills & East Ridge horizon -->
+              <path d="M0 112 Q130 74 265 98 T540 72 L540 340 L0 340 Z" fill="#e2d8c3" stroke="#8a7553" stroke-width="1.4"/>
+              <!-- Cove & Jetty -->
+              <path d="M365 340 Q405 282 468 274 L540 268 L540 340 Z" fill="#d3ddd7" stroke="#6d5a38" stroke-width="1.3"/>
+              <line x1="418" y1="288" x2="462" y2="304" stroke="#5c4a2e" stroke-width="4" stroke-linecap="round"/>
+              <!-- Tōtara Grove trees -->
+              <circle cx="62" cy="76" r="22" fill="#cfd8c4" stroke="#241c13" stroke-width="1.6"/>
+              <circle cx="84" cy="84" r="18" fill="#cfd8c4" stroke="#241c13" stroke-width="1.6"/>
+              <text x="76" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Tōtara Grove</text>
+              <!-- Farmhouse -->
+              <polygon points="212,118 264,94 316,118" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
+              <rect x="220" y="118" width="88" height="36" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
+              <text x="264" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Farmhouse</text>
+              <!-- Shearing Shed -->
+              <polygon points="24,196 76,174 128,196" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
+              <rect x="30" y="196" width="92" height="40" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
+              <rect x="64" y="208" width="20" height="16" fill="#ebe3d1" stroke="#241c13" stroke-width="1.3"/>
+              <text x="76" y="256" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Shearing Shed</text>
+              <!-- Food Barn -->
+              <polygon points="164,220 210,200 256,220" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
+              <rect x="170" y="220" width="80" height="36" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
+              <text x="210" y="274" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Food Barn</text>
+              <!-- Pig Barn -->
+              <polygon points="286,204 330,186 374,204" fill="#d4bf9d" stroke="#241c13" stroke-width="1.6"/>
+              <rect x="292" y="204" width="76" height="36" fill="#dfcfb1" stroke="#241c13" stroke-width="1.6"/>
+              <rect x="322" y="214" width="18" height="14" fill="#ebe3d1" stroke="#241c13" stroke-width="1.3"/>
+              <text x="330" y="258" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Pig Barn</text>
+              <!-- East Ridge & Cove labels -->
+              <text x="454" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">East Ridge</text>
+              <text x="466" y="328" text-anchor="middle" font-size="15" font-weight="800" fill="#241c13">Cove &amp; Jetty</text>
+              <!-- South fence posts foreground -->
+              <line x1="12" y1="316" x2="365" y2="316" stroke="#6d5a38" stroke-width="2"/>
+              <line x1="12" y1="328" x2="365" y2="328" stroke="#6d5a38" stroke-width="2"/>
             </g>
-            <g class="live-camo" aria-hidden="true">
-              <rect x="14" y="52" width="732" height="140" rx="6" fill="url(#live-camo-mesh)"/>
-            </g>
-            <!-- TEAM DOG OVERPRINT (Pure Cyan #00D4E8 on pale parchment — dark through physical Red Lens!) -->
+            <!-- TEAM DOG CYAN INK: Wind-split scent fork (Shearing Shed + Food Barn), Hana uphill, Callum dock -->
             <g class="ld-dog">
-              <text class="ld-dog-text" x="28" y="86" font-size="18.5">DOG SCENT · WEST GATE WIND SPLIT       </text>
-              <text class="ld-dog-text" x="28" y="122" font-size="17.5">Warm egg + wool oil forks to two doors:</text>
-              <text class="ld-dog-text" x="28" y="154" font-size="17.5">Shearing Shed &amp; Food Barn (Lexi 1st).  </text>
-              <text class="ld-dog-text" x="28" y="182" font-size="16">Hana: uphill only · Callum: stops dock.</text>
+              <path class="ld-dog-stroke" d="M78 100 Q116 142 142 168 M142 168 L94 196 M142 168 L194 218" stroke-width="4" stroke-dasharray="8 5"/>
+              <path class="ld-dog-stroke" d="M364 98 Q408 74 468 60" stroke-width="3.5" stroke-dasharray="6 4"/>
+              <text class="ld-dog-text" x="18" y="302" font-size="22">Fork: Shed or Food Barn</text>
+              <text class="ld-dog-text" x="322" y="114" font-size="22">Hana: uphill only</text>
+              <text class="ld-dog-text" x="330" y="294" font-size="22">Callum: dock only</text>
             </g>
-            <!-- TEAM CAT OVERPRINT (Pure Red #F01818 on pale parchment — dark through physical Cyan Lens!) -->
+            <!-- TEAM CAT RED INK: Two warm amber glows (Shearing Shed + Pig Barn), East Ridge headlamp, Cove lantern -->
             <g class="ld-cat">
-              <text class="ld-cat-text" x="28" y="88" font-size="18.5">CAT WATCH · TWO WARM AMBER GLOWS       </text>
-              <text class="ld-cat-text" x="28" y="124" font-size="17.5">After 10:50 PM two buildings show glow:</text>
-              <text class="ld-cat-text" x="28" y="156" font-size="17.5">Shearing Shed (LED) &amp; Pig Barn (lamps).</text>
-              <text class="ld-cat-text" x="28" y="184" font-size="16">East Ridge beam &amp; cove boat steady.    </text>
+              <circle class="ld-cat-fill" cx="74" cy="216" r="14" opacity="0.68"/>
+              <circle class="ld-cat-fill" cx="331" cy="221" r="14" opacity="0.68"/>
+              <circle class="ld-cat-fill" cx="446" cy="64" r="9" opacity="0.78"/>
+              <circle class="ld-cat-fill" cx="476" cy="296" r="9" opacity="0.78"/>
+              <text class="ld-cat-text" x="18" y="302" font-size="22">Glows: Shed or Pig Barn</text>
+              <text class="ld-cat-text" x="292" y="114" font-size="22">Ridge beam 10:30-11:30</text>
+              <text class="ld-cat-text" x="320" y="294" font-size="22">Cove lantern steady</text>
+            </g>
+            <!-- Dense Camouflage Mesh ON TOP OF BOTH LAYERS -->
+            <g class="live-camo" aria-hidden="true">
+              <rect x="0" y="0" width="540" height="340" fill="url(#live-camo-mesh)"/>
             </g>
           </svg>
         </div>
-
         <div class="live-bar">
-          <div class="live-meta">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>LIVE · South Fence Posts (Miles's Night Watch)</span>
+          <div class="live-toggle" role="group" aria-label="Live View Optical Preview">
+            <button type="button" data-live-btn="both" aria-pressed="true">Physical Glasses (Camo)</button>
+            <button type="button" data-live-btn="dog" aria-pressed="false">Team Dog · Red Lens</button>
+            <button type="button" data-live-btn="cat" aria-pressed="false">Team Cat · Cyan Lens</button>
           </div>
-          <div class="live-toggle" role="group" aria-label="Digital Lens Preview">
-            <button class="live-btn" type="button" data-live-btn="both" aria-pressed="true">Physical Glasses (Camo)</button>
-            <button class="live-btn" type="button" data-live-btn="dog" aria-pressed="false">Team Dog · Red Lens</button>
-            <button class="live-btn" type="button" data-live-btn="cat" aria-pressed="false">Team Cat · Cyan Lens</button>
-          </div>
+          <span class="live-decoder-sub" style="color:#d7c19a;">Spot the trail &amp; glows right on the farm</span>
         </div>
       </section>
 
-      <!-- BEAT TRAIL -->
       <nav id="beat-trail" class="beat-trail" aria-label="Case progress"></nav>
 
       <!-- ACTIVE BEAT PANEL -->
@@ -1503,7 +1674,7 @@
         <span>Does the evidence agree with this supper statement?</span>
         <button class="verdict-btn" type="button" data-verdict="holds" aria-pressed="false">Alibi Holds</button>
         <button class="verdict-btn" type="button" data-verdict="contradicts" aria-pressed="false">Contradicts</button>
-        <button class="verdict-btn" type="button" data-verdict="unsure" aria-pressed="false">Unsure</button>
+        <button class="verdict-btn" type="button" data-verdict="unsure" aria-pressed="false">Unsure</button><p id="vo-verdict-status" class="verdict-status" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -1513,8 +1684,8 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <p class="eyebrow">Overheard at Supper by Miles</p>
-          <h3 id="st-modal-title">What Each Visitor Told the Farmer at Supper</h3>
+          <p class="eyebrow">Overheard at Dawn by Miles</p>
+          <h3 id="st-modal-title">Dawn Porch Interviews — Overheard by Miles</h3>
         </div>
         <button id="st-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
@@ -1580,7 +1751,7 @@
   (function () {
     "use strict";
 
-    var STORAGE_KEY = "ww-table-hub-case1-v3";
+    var STORAGE_KEY = "ww-table-hub-case1-v4";
     var CC_SESSION_KEY = "ww-table-cc-on";
 
     var SUSPECTS = {
@@ -1653,180 +1824,157 @@
       }
     };
 
-    // ALL 5 STEPS USE TWO-KEY LOCKS (Key 1 = Team Dog Cyan Ink ONLY, Key 2 = Team Cat Red Ink ONLY)
+    // ALL 5 BEATS USE JOINT SYNTHESIS LOCKS (TRUE SPOKEN CROSS-TEAM EXCHANGE, SHUFFLED EVERY NEW GAME)
     var BEATS = {
       1: {
-        eyebrow: "Beat 1 of 4 · Two-Key Lock",
+        eyebrow: "Beat 1 of 4 · Joint Synthesis Lock",
         shortLabel: "1",
         title: "The Quiet Veranda",
-        setup: "Watch the 9:40 PM and 11:05 PM veranda clips, then check Exhibit 2 and Exhibit 3 (Porch Night Recorder & 4:00 PM Porch Cam Snapshot). Both teams must enter their key.",
-        dogKey: {
-          question: "What rule keeps Mr. Guinness silent at night?",
-          options: [
-            { key: "A", text: "Stays quiet for a friend who fed him" },
-            { key: "B", text: "Never barks while Mozart is playing" },
-            { key: "C", text: "Sleeps deeply after the 10:50 click" },
-            { key: "D", text: "Barks only at possums on the rail" }
-          ],
-          answer: "A"
-        },
-        catKey: {
-          question: "What did the 4:00 PM porch cam show the visitor carrying?",
-          options: [
-            { key: "A", text: "A round dark case on the veranda" },
-            { key: "B", text: "A square pine crate by the steps" },
-            { key: "C", text: "A blue-cod chilly-bin at the door" },
-            { key: "D", text: "A wire stoat trap near the rail" }
-          ],
-          answer: "A"
-        },
-        reactions: [
-          { who: "Mr. Guinness lets out a low sigh:", text: "Check Exhibit 3 under your own lens. Team Dog reads my veranda watch rule in cyan ink; Team Cat checks the 4:00 PM Porch Cam Snapshot in red ink." },
-          { who: "Miles flicks his tail on the fence post:", text: "Almost there! Team Dog: look for the smoked-beef rule. Team Cat: look at the shape of the dark case on the 4:00 PM veranda snapshot." }
+        setup: "Watch the 9:40 PM and 11:05 PM veranda clips, then check Exhibit 2 and Exhibit 3. Speak aloud to combine Team Dog's veranda rule with Team Cat's 4:00 PM Porch Cam snapshot.",
+        dogPrompt: "Tell Team Cat what rule keeps Mr. Guinness silent at night (Exhibit 2 & 3 cyan ink).",
+        catPrompt: "Tell Team Dog what the 4:00 PM Afternoon Porch Cam showed the visitor carrying (Exhibit 2 & 3 red ink).",
+        question: "Combine both halves: how did the thief get past Mr. Guinness without a bark?",
+        options: [
+          { id: "ok", text: "Fed him smoked beef while carrying a round dark case", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "Fed him smoked beef while carrying a square pine crate", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "Played quiet music while carrying a round dark case", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Tossed boat fish scraps while carrying a blue cooler", correct: false, dogOk: false, catOk: false }
         ],
-        resolved: "Both keys match! Mr. Guinness stays silent only for a friend who fed him smoked beef that day — and Team Cat's 4:00 PM Porch Cam Snapshot caught a visitor with a round dark case tossing strips on the veranda."
+        reactions: [
+          { who: "Mr. Guinness lets out a low sigh:", text: "Check Exhibit 3 under your own lens and tell each other aloud: Team Dog has my smoked-beef watch rule; Team Cat has the 4:00 PM Porch Cam case shape." },
+          { who: "Miles flicks his tail on the fence post:", text: "One half alone isn't enough! Put Team Dog's smoked-beef rule together with Team Cat's round dark case from 4:00 PM." }
+        ],
+        resolved: "Both halves match! Mr. Guinness stays silent only for someone who fed him smoked beef — and Team Cat's 4:00 PM Afternoon Porch Cam caught a visitor carrying a round dark case handing treats on the veranda."
       },
       2: {
-        eyebrow: "Beat 2 of 4 · Two-Key Lock",
+        eyebrow: "Beat 2 of 4 · Joint Synthesis Lock",
         shortLabel: "2",
-        title: "Who Was Cleared?",
-        setup: "Listen to the supper statements Miles overheard from the windowsill, then check Exhibit 1, Exhibit 2, Exhibit 6, and the dossiers. Supper claims alone prove nothing — verify both scent and light.",
-        dogKey: {
-          question: "Which scent check clears both Hana and Callum?",
-          options: [
-            { key: "A", text: "Hana uphill only; Callum ends at dock" },
-            { key: "B", text: "Hana at grove; Callum at Pig Barn" },
-            { key: "C", text: "Hana by veranda; Callum at West Gate" },
-            { key: "D", text: "Both trails end at the chicken coop" }
-          ],
-          answer: "A"
-        },
-        catKey: {
-          question: "Which light check clears both Hana and Callum?",
-          options: [
-            { key: "A", text: "Ridge headlamp & steady cove lantern" },
-            { key: "B", text: "Shed floodlight & bright porch bulb" },
-            { key: "C", text: "Barn heat lamp & flashing dock torch" },
-            { key: "D", text: "Two headlamps moving by the grove" }
-          ],
-          answer: "A"
-        },
-        reactions: [
-          { who: "Miles narrows his green eyes:", text: "Supper stories are easy to tell! Team Dog: check where Hana's and Callum's scents actually go. Team Cat: check which two lights stayed steady from 10:30 to 11:30 PM." },
-          { who: "Lexi tilts her head and paws the map:", text: "Look at Exhibit 1 and Exhibit 6 together: Hana went uphill with zero return tracks while her white beam moved on East Ridge; Callum's dock scent never passed the fence while his amber boat lantern stayed put." }
+        title: "Who Has a Verified Alibi?",
+        setup: "Watch the Dawn Porch Interviews (overheard by Miles from the windowsill), then cross-check Exhibit 1, Exhibit 6, and the dossiers. Stories alone prove nothing — verify BOTH scent boundaries and steady night lights together.",
+        dogPrompt: "Tell Team Cat where Hana's and Callum's scents actually go (Exhibit 1 & 6 cyan ink).",
+        catPrompt: "Tell Team Dog which two lights stayed steady from 10:30 to 11:30 PM (Exhibit 1 & 6 red ink).",
+        question: "Which pair is cleared by BOTH Team Dog's scent check AND Team Cat's light check?",
+        options: [
+          { id: "ok", text: "Hana & Callum · uphill scent + ridge beam; dock scent + cove lantern", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "Hana & Callum · uphill scent + shed flood; dock scent + porch lamp", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "Hana & Callum · grove scent + ridge beam; gate scent + cove lantern", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Martin & Sam · porch scent + window light; grove musk + ridge beam", correct: false, dogOk: false, catOk: false }
         ],
-        resolved: "Both alibis verified! Hana stayed on East Ridge (uphill scent with zero return + continuous white headlamp) and Callum stayed on his boat (dock-only scent + steady amber lantern). That leaves Martin and Sam."
+        reactions: [
+          { who: "Miles narrows his green eyes:", text: "Dawn stories are easy to tell! Check both halves aloud: Team Dog checks scent boundaries on Exhibit 1 & 6, while Team Cat checks continuous 10:30–11:30 PM lights." },
+          { who: "Lexi paws Exhibit 6:", text: "Hana's trail goes uphill with zero return while her white ridge beam moves steadily; Callum's dock scent never passes the fence while his cove lantern stays anchored." }
+        ],
+        resolved: "Both alibis verified! Hana stayed on East Ridge (uphill scent + continuous ridge beam) and Callum stayed aboard his boat (dock-only scent + steady cove lantern). That leaves Martin Keller and Sam the Stoat."
       },
       3: {
-        eyebrow: "Beat 3 of 4 · Two-Key Lock",
+        eyebrow: "Beat 3 of 4 · Joint Synthesis Lock",
         shortLabel: "3",
-        title: "What Carried the Egg?",
-        setup: "Inspect Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Cases A, B, and C), plus Sam's dossier. Combine Team Dog's scent check with Team Cat's shape check.",
-        dogKey: {
-          question: "What scent fills the curved mud press at the nest?",
-          options: [
-            { key: "A", text: "Smoked beef and warm wool oil" },
-            { key: "B", text: "Pine shavings and clean wash soap" },
-            { key: "C", text: "Blue cod, diesel, and sea kelp" },
-            { key: "D", text: "Sharp stoat musk and wet moss" }
-          ],
-          answer: "A"
-        },
-        catKey: {
-          question: "What mark did the thief leave at the nest?",
-          options: [
-            { key: "A", text: "Smooth curved ring, intact moss" },
-            { key: "B", text: "Square corners, crushed fern tips" },
-            { key: "C", text: "Deep claw tears, broken shells" },
-            { key: "D", text: "Flat cooler edge, scraped bark" }
-          ],
-          answer: "A"
-        },
-        reactions: [
-          { who: "Mr. Guinness sniffs the root mud:", text: "No stoat musk inside the hollow! Team Dog: read what the mud press smells of on Exhibit 4. Team Cat: read the shape and moss condition in red ink." },
-          { who: "Miles taps Exhibit 7 with one black paw:", text: "Sam's claws would tear the moss and crack shells. Compare the smooth curved ring + smoked-beef/wool-oil scent against Cases A, B, and C." }
+        title: "Whose Case Stood at the Nest?",
+        setup: "Inspect Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Gear Cases A, B, and C). Team Dog smells the case without knowing its owner; Team Cat knows the owners and burrow condition without smelling the scent.",
+        dogPrompt: "Tell Team Cat what the nest soil smells like and which Case letter (A, B, or C) matches it (Exhibit 4 & 7 cyan ink).",
+        catPrompt: "Tell Team Dog whether the burrow moss is intact and which visitor owns each Case letter (Exhibit 4 & 7 red ink).",
+        question: "Combine Exhibit 4 and Exhibit 7: what was found at the hollow tōtara nest, and whose case stood there?",
+        options: [
+          { id: "ok", text: "Intact moss & wool-oil scent — Case A (Martin Keller)", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "Torn moss & wool-oil scent — Case A (Callum's cooler)", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "Intact moss & pine-sap scent — Case B (Ranger Hana)", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Intact moss & blue-cod scent — Case C (Martin Keller)", correct: false, dogOk: false, catOk: false }
         ],
-        resolved: "Sam the Stoat is cleared! The nest holds a smooth curved ring in intact moss smelling of smoked beef and warm wool oil — an exact match for Case A."
+        reactions: [
+          { who: "Mr. Guinness sniffs the burrow soil:", text: "No stoat musk here! Team Dog: read which Case letter matches the smoked-beef & wool-oil scent. Team Cat: check the moss rim and tell Dog who owns that Case letter." },
+          { who: "Miles taps Exhibit 7 with one black paw:", text: "Team Dog sees Case A matches the wool-oil scent; Team Cat sees intact moss and that Case A belongs to Martin Keller." }
+        ],
+        resolved: "Sam the Stoat is cleared! The burrow moss is completely intact and the soil smells of smoked beef and warm wool oil — matching Case A, which belongs to wildlife photographer Martin Keller."
       },
       4: {
-        eyebrow: "Beat 4 of 4 · Two-Key Lock",
+        eyebrow: "Beat 4 of 4 · Joint Synthesis Lock",
         shortLabel: "4",
-        title: "Where Is the Egg Hidden?",
-        setup: "Check Exhibit 1, Exhibit 5, and Miles's Live View Optical Decoder above. Neither team can pinpoint the building alone — find where your two pairs intersect.",
-        dogKey: {
-          question: "Which two buildings sit on Lexi's wind-split trail?",
-          options: [
-            { key: "A", text: "Shearing Shed and Food Barn" },
-            { key: "B", text: "Shearing Shed and Pig Barn" },
-            { key: "C", text: "Food Barn and Chicken Coop" },
-            { key: "D", text: "Farmer's House and Pig Barn" }
-          ],
-          answer: "A"
-        },
-        catKey: {
-          question: "Which two buildings show a warm amber glow?",
-          options: [
-            { key: "A", text: "Shearing Shed and Pig Barn" },
-            { key: "B", text: "Shearing Shed and Food Barn" },
-            { key: "C", text: "Pig Barn and Farmer's House" },
-            { key: "D", text: "Food Barn and Boat Cabin" }
-          ],
-          answer: "A"
-        },
-        reactions: [
-          { who: "Lexi's trail forks in the night breeze:", text: "Team Dog: check which two buildings Lexi's West Gate fork points to. Team Cat: check which two buildings show an amber glow after the 10:50 PM breaker switch." },
-          { who: "Miles flicks his tail toward the southwest:", text: "Only ONE building appears on both teams' lists: Shearing Shed + Food Barn for Team Dog, Shearing Shed + Pig Barn for Team Cat!" }
+        title: "Which Building Hides the Egg?",
+        setup: "Check Exhibit 5 and Miles's Fence-Post Live View above. Each team can only narrow the farm down to TWO buildings — say your two buildings aloud to find the single overlap!",
+        dogPrompt: "Read your TWO wind-split scent fork buildings aloud to Team Cat (Live View / Exhibit 5 cyan ink).",
+        catPrompt: "Read your TWO warm amber glow buildings aloud to Team Dog (Live View / Exhibit 5 red ink).",
+        question: "Which single building appears in BOTH Team Dog's scent fork AND Team Cat's amber glows?",
+        options: [
+          { id: "ok", text: "Shearing Shed", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "Food Barn", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "Pig Barn", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Farmhouse", correct: false, dogOk: false, catOk: false }
         ],
-        resolved: "The two lists overlap at one building: the Shearing Shed! Push the shed door open together below."
+        reactions: [
+          { who: "Lexi's trail forks in the night breeze:", text: "Say both lists out loud! Team Dog has two buildings from the West Gate fork; Team Cat has two buildings glowing after the 10:50 PM power switch." },
+          { who: "Miles flicks his tail toward the southwest:", text: "Only one building appears on BOTH lists — compare Team Dog's two buildings against Team Cat's two glowing buildings!" }
+        ],
+        resolved: "You found the overlap: the Shearing Shed! Hold both paws together on the door below to unseat the loose rusted drop-latch."
       },
       5: {
-        eyebrow: "Finale · Two-Key Accusation",
-        shortLabel: "F",
-        title: "Name the Thief & Explain the Glow",
-        setup: "You're inside the Shearing Shed before dawn. Check the Porch Night Recorder (Veranda Mic-02) audio/transcript, Exhibit 7, and the dossiers to lock in both keys.",
-        dogKey: {
-          question: "Whose scent matches the nest, and what followed the 11:12 PM whistle on the Porch Night Recorder?",
-          options: [
-            { key: "A", text: "Martin Keller · latch click & bolt" },
-            { key: "B", text: "Ranger Hana · truck door & gate" },
-            { key: "C", text: "Callum · outboard & rope splash" },
-            { key: "D", text: "Sam the Stoat · claw & tin rattle" }
-          ],
-          answer: "A"
-        },
-        catKey: {
-          question: "Which container holds the egg, and what creates the faint glow inside?",
-          options: [
-            { key: "A", text: "Case A (round) · warmer's amber LED" },
-            { key: "B", text: "Case B (square) · DOC heater bulb" },
-            { key: "C", text: "Case C (cooler) · boat deck lantern" },
-            { key: "D", text: "Case A (round) · open shed ceiling" }
-          ],
-          answer: "A"
-        },
-        reactions: [
-          { who: "Mr. Guinness plants his paws firmly:", text: "Team Dog: listen to the Porch Night Recorder (Veranda Mic-02) at 11:12 PM and match the jacket scent. Team Cat: check Exhibit 7 and the dossiers for the round case and its tiny amber power-on LED." },
-          { who: "Miles leans in beside Case A:", text: "Remember: the shed mains power went off at 10:50 PM, so the glow comes from a battery warmer's tiny amber power-on LED inside Case A, and the 11:12 PM tape caught the kiwi whistle, metal latch click, and shed bolt scrape." }
+        eyebrow: "Finale · Inside the Shearing Shed",
+        shortLabel: "Final",
+        title: "Decode the Slip & Close the Case",
+        setup: "The loose drop-latch gave way and you're inside the Shearing Shed! Lexi is curled up beside Case A (lid cracked for air). Read the Alternating-Word Buyer Slip aloud together below, check the Porch Night Recorder, and explain the crime.",
+        dogPrompt: "Share the 11:18 PM Porch Night Recorder sound (Exhibit 3) and the odd words from the buyer slip ($30,000 / jetty).",
+        catPrompt: "Share what makes the faint glow inside Case A (Martin's dossier) and the even words from the buyer slip (5:30 boat / 35.5°C).",
+        question: "Combine the Porch Night Recorder, Case A's glow, and the Alternating-Word Buyer Slip: how did Martin hide the egg, and what was the handoff?",
+        options: [
+          { id: "ok", text: "11:18 PM drop-latch & $30,000 jetty deal · amber warmer LED keeping egg at 35.5°C for 5:30 boat", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "11:18 PM drop-latch & $30,000 jetty deal · shed ceiling bulb keeping egg at 20.0°C for 7:00 van", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "10:50 PM power switch & $5,000 road deal · amber warmer LED keeping egg at 35.5°C for 5:30 boat", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "9:40 PM possum noise & $1,000 mail deal · boat deck lantern keeping egg at 15.0°C for noon ferry", correct: false, dogOk: false, catOk: false }
         ],
-        resolved: "Case solved! Martin Keller took the egg in wool-lined Case A, left the lid cracked for air and to watch the battery warmer's tiny amber power-on LED, and tucked a secret buyer slip beneath the foam lining."
+        reactions: [
+          { who: "Mr. Guinness plants his paws firmly:", text: "Read the Alternating-Word Buyer Slip aloud one word each! Team Dog checks the 11:18 PM drop-latch & $30,000 jetty words; Team Cat checks the amber warmer LED, 35.5°C, and 5:30 boat." },
+          { who: "Miles leans in beside Case A:", text: "The farmer flipped the shed power switch off at 10:50 PM, so the glow comes from Martin's battery lens warmer LED keeping the egg at 35.5°C for the 5:30 AM boat." }
+        ],
+        resolved: "Case solved! Martin Keller took the egg at 11:12 PM, latched it inside the Shearing Shed at 11:18 PM with the lid cracked and his battery warmer's amber LED keeping it at 35.5°C for a $30,000 cash handoff at the 5:30 AM jetty boat."
       }
     };
 
-    function defaultState() {
+    function shuffleFour() {
+      var arr = [0, 1, 2, 3];
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function generateOptionOrders(prevOrders) {
+      var orders = {};
+      for (var attempt = 0; attempt < 12; attempt++) {
+        var allSameAsA = true;
+        var sameAsPrev = !!prevOrders;
+        for (var b = 1; b <= 5; b++) {
+          orders[b] = shuffleFour();
+          if (orders[b][0] !== 0) allSameAsA = false;
+          if (prevOrders && prevOrders[b] && prevOrders[b].join(",") !== orders[b].join(",")) {
+            sameAsPrev = false;
+          }
+        }
+        // Guarantee not all correct answers land at A, and differ from previous game
+        if (!allSameAsA && !sameAsPrev) return orders;
+      }
+      // Fallback: guarantee beat 1 is not A and differs from prev
+      orders[1] = [1, 0, 2, 3];
+      return orders;
+    }
+
+    function defaultState(prevOrders) {
       return {
-        version: 3,
+        version: 4,
         started: false,
         step: 0,
         maxStep: 0,
         doorOpened: false,
         verdicts: {},
         chickName: "",
+        optionOrder: generateOptionOrders(prevOrders),
         beats: {
-          1: { solved: false, paw: false, tries: 0, pick: { dog: null, cat: null }, reaction: null },
-          2: { solved: false, paw: false, tries: 0, pick: { dog: null, cat: null }, reaction: null },
-          3: { solved: false, paw: false, tries: 0, pick: { dog: null, cat: null }, reaction: null },
-          4: { solved: false, paw: false, tries: 0, pick: { dog: null, cat: null }, reaction: null },
-          5: { solved: false, paw: false, tries: 0, pick: { dog: null, cat: null }, reaction: null }
+          1: { solved: false, paw: false, wrongCount: 0, pick: null },
+          2: { solved: false, paw: false, wrongCount: 0, pick: null },
+          3: { solved: false, paw: false, wrongCount: 0, pick: null },
+          4: { solved: false, paw: false, wrongCount: 0, pick: null },
+          5: { solved: false, paw: false, wrongCount: 0, pick: null }
         }
       };
     }
@@ -1836,17 +1984,13 @@
         var raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
         var parsed = JSON.parse(raw);
-        if (!parsed || parsed.version !== 3 || !parsed.beats) return null;
+        if (!parsed || parsed.version !== 4 || !parsed.optionOrder) return null;
         return parsed;
       } catch (e) { return null; }
     }
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function clearState() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     }
 
     function countPaws(s) {
@@ -1872,9 +2016,8 @@
       return out;
     }
 
-    var state = loadState() || defaultState();
+    var state = loadState() || defaultState(null);
     var soundEnabled = true;
-    // D2 FIX: Captions ON by default unless explicitly turned off this session
     var ccEnabled = true;
     try {
       var savedCc = sessionStorage.getItem(CC_SESSION_KEY);
@@ -1893,6 +2036,7 @@
 
     var btnOpenMenu = document.getElementById("btn-open-menu");
     var btnOpenStatements = document.getElementById("btn-open-statements");
+    var btnReplayIntro = document.getElementById("btn-replay-intro");
     var btnToggleSound = document.getElementById("btn-toggle-sound");
     var stepRail = document.getElementById("beat-trail");
     var pawPill = document.getElementById("paw-counter");
@@ -1900,7 +2044,6 @@
 
     var liveCard = document.getElementById("live-card");
     var liveStage = document.getElementById("live-stage");
-    var liveVideo = document.getElementById("live-video");
     var liveBtns = Array.prototype.slice.call(document.querySelectorAll("[data-live-btn]"));
 
     var videoOverlay = document.getElementById("video-overlay");
@@ -1908,9 +2051,9 @@
     var voTitle = document.getElementById("vo-title");
     var voCc = document.getElementById("vo-cc");
     var voClose = document.getElementById("vo-close");
-    var voDiscuss = document.getElementById("vo-discuss");
     var overlayVideo = document.getElementById("overlay-video");
-    var overlayTrack = document.getElementById("overlay-track");
+    var voDiscuss = document.getElementById("vo-discuss");
+    var voVerdictStatus = document.getElementById("vo-verdict-status");
     var verdictBtns = Array.prototype.slice.call(document.querySelectorAll("[data-verdict]"));
 
     var statementsModal = document.getElementById("statements-modal");
@@ -1936,10 +2079,11 @@
     var activeReturnFocus = null;
     var activeSuspectId = null;
     var ambientWasPlaying = false;
+    var activeDoorCleanup = null;
 
     function startAmbient() {
       if (!soundEnabled || state.step === 6) return;
-      ambientAudio.volume = 0.55;
+      ambientAudio.volume = 0.22;
       var p = ambientAudio.play();
       if (p && p.catch) p.catch(function () {});
     }
@@ -1948,16 +2092,20 @@
     btnToggleSound.addEventListener("click", function () {
       soundEnabled = !soundEnabled;
       btnToggleSound.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-      btnToggleSound.textContent = soundEnabled ? "Sound On" : "Sound Off";
-      if (soundEnabled) startAmbient(); else pauseAmbient();
+      btnToggleSound.textContent = soundEnabled ? "Sound On" : "Muted";
+      if (soundEnabled && videoOverlay.hidden && state.step !== 6) startAmbient();
+      else pauseAmbient();
+    });
+
+    btnReplayIntro.addEventListener("click", function () {
+      openVideoOverlay(MEDIA.intro);
     });
 
     function renderStartScreen() {
       var saved = loadState();
-      confirmBox.hidden = true;
       if (saved && saved.started) {
         var paws = countPaws(saved);
-        savedBanner.textContent = "Saved game: " + stepName(saved.maxStep) + " · " + paws + (paws === 1 ? " paw" : " paws");
+        savedBanner.textContent = "Saved game · " + stepName(saved.step) + " · " + paws + " of 5 paws earned";
         savedBanner.hidden = false;
         btnResume.hidden = false;
         btnNewGame.classList.remove("btn-primary");
@@ -1966,35 +2114,34 @@
         btnResume.hidden = true;
         btnNewGame.classList.add("btn-primary");
       }
+      confirmBox.hidden = true;
+      startScreen.hidden = false;
+      hubView.hidden = true;
+      pauseAmbient();
     }
 
     function showStartScreen() {
-      pauseAmbient();
-      nightRec.pause();
-      hubView.hidden = true;
-      startScreen.hidden = false;
+      if (activeDoorCleanup) { activeDoorCleanup(); activeDoorCleanup = null; }
       renderStartScreen();
     }
 
     function enterHub() {
       startScreen.hidden = true;
       hubView.hidden = false;
-      if (liveVideo && liveVideo.paused) {
-        var lp = liveVideo.play();
-        if (lp && lp.catch) lp.catch(function () {});
-      }
       renderHub();
       startAmbient();
     }
 
     function beginFreshGame() {
-      clearState();
-      state = defaultState();
+      var prevOrders = state && state.optionOrder ? state.optionOrder : null;
+      state = defaultState(prevOrders);
       state.started = true;
+      state.step = 0;
+      state.maxStep = 1;
       saveState();
       enterHub();
       openVideoOverlay(MEDIA.intro, {
-        closeLabel: "Start the Investigation",
+        closeLabel: "Start Beat 1",
         onClose: function () {
           state.step = 1;
           state.maxStep = Math.max(state.maxStep, 1);
@@ -2038,7 +2185,20 @@
       });
     });
 
-    // Video Overlay + Captions Default ON (D2) + Statement Verdict Buttons (D13)
+    // M6 FIX: Completely purge old <track> elements & cues on every video close/open
+    function clearVideoTracks() {
+      var existing = Array.prototype.slice.call(overlayVideo.querySelectorAll("track"));
+      existing.forEach(function (tr) {
+        try { if (tr.track) tr.track.mode = "disabled"; } catch (e) {}
+        tr.remove();
+      });
+      if (overlayVideo.textTracks) {
+        for (var i = 0; i < overlayVideo.textTracks.length; i++) {
+          try { overlayVideo.textTracks[i].mode = "disabled"; } catch (e) {}
+        }
+      }
+    }
+
     function applyCcState() {
       voCc.setAttribute("aria-pressed", ccEnabled ? "true" : "false");
       var tracks = overlayVideo.textTracks;
@@ -2055,11 +2215,25 @@
       applyCcState();
     });
 
-    function syncVerdictUI() {
+    function verdictLabel(v) {
+      if (v === "holds") return "Alibi Holds";
+      if (v === "contradicts") return "Contradicts";
+      if (v === "unsure") return "Unsure";
+      return "";
+    }
+
+    function syncVerdictUI(showConfirm) {
       var current = activeSuspectId ? (state.verdicts && state.verdicts[activeSuspectId]) : null;
       verdictBtns.forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-verdict") === current ? "true" : "false");
       });
+      if (voVerdictStatus) {
+        if (current) {
+          voVerdictStatus.textContent = (showConfirm ? "Saved: " : "Current note: ") + verdictLabel(current) + " — recorded on this suspect's card.";
+        } else {
+          voVerdictStatus.textContent = "Tap a verdict to log your table's call on this statement.";
+        }
+      }
     }
 
     verdictBtns.forEach(function (btn) {
@@ -2068,7 +2242,7 @@
         if (!state.verdicts) state.verdicts = {};
         state.verdicts[activeSuspectId] = btn.getAttribute("data-verdict");
         saveState();
-        syncVerdictUI();
+        syncVerdictUI(true);
         renderStatementsGrid();
       });
     });
@@ -2086,12 +2260,23 @@
       voTitle.textContent = item.title || "";
       voClose.textContent = opts.closeLabel || "Close";
       voDiscuss.hidden = !item.isStatement;
-      if (item.isStatement) syncVerdictUI();
+      if (item.isStatement) syncVerdictUI(false);
 
       overlayVideo.pause();
+      clearVideoTracks();
       overlayVideo.removeAttribute("src");
+      overlayVideo.load();
+
       overlayVideo.poster = item.poster || "";
-      overlayTrack.src = item.vtt || "";
+      if (item.vtt) {
+        var tr = document.createElement("track");
+        tr.kind = "captions";
+        tr.srclang = "en";
+        tr.label = "English";
+        tr.default = true;
+        tr.src = item.vtt;
+        overlayVideo.appendChild(tr);
+      }
       overlayVideo.src = item.src;
       overlayVideo.load();
 
@@ -2110,6 +2295,9 @@
     function closeVideoOverlay() {
       if (videoOverlay.hidden) return;
       overlayVideo.pause();
+      clearVideoTracks();
+      overlayVideo.removeAttribute("src");
+      overlayVideo.load();
       videoOverlay.style.pointerEvents = "none";
       videoOverlay.hidden = true;
       activeSuspectId = null;
@@ -2140,8 +2328,7 @@
     function verdictBadgeHtml(id) {
       var v = state.verdicts && state.verdicts[id];
       if (!v) return "";
-      var label = v === "holds" ? "Alibi Holds" : v === "contradicts" ? "Contradicts" : "Unsure";
-      return '<span class="verdict-pill v-' + v + '">' + label + '</span>';
+      return '<span class="verdict-pill v-' + v + '">' + verdictLabel(v) + '</span>';
     }
 
     function renderStatementsGrid() {
@@ -2151,6 +2338,7 @@
         var card = document.createElement("button");
         card.type = "button";
         card.className = "suspect-card";
+        card.setAttribute("data-suspect-card", id);
         card.innerHTML =
           '<img src="' + s.poster + '" alt="' + s.name + '">' +
           '<div class="suspect-info">' +
@@ -2161,7 +2349,7 @@
         card.addEventListener("click", function () {
           closeModal(statementsModal);
           openVideoOverlay({
-            kicker: "Overheard at Supper by Miles · Statement",
+            kicker: "Dawn Porch Interview · Overheard by Miles",
             title: s.name + " · " + s.role,
             src: s.src,
             vtt: s.vtt,
@@ -2263,58 +2451,48 @@
       { step: 6, label: "Closed" }
     ];
 
-    function renderStepRail() {
+    function renderRail() {
       stepRail.innerHTML = "";
-      RAIL_STEPS.forEach(function (item) {
+      RAIL_STEPS.forEach(function (rs) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "step-chip";
-        btn.textContent = item.label;
-        var locked = item.step > state.maxStep;
-        if (item.step === state.step) btn.classList.add("is-current");
-        else if (item.step < state.step || (item.step >= 1 && item.step <= 5 && state.beats[item.step].solved)) {
-          btn.classList.add("is-done");
-        }
-        btn.disabled = locked;
+        btn.textContent = rs.label;
+        var done = (rs.step >= 1 && rs.step <= 5 && state.beats[rs.step] && state.beats[rs.step].solved) || (rs.step === 0 && state.maxStep >= 1);
+        if (done) btn.classList.add("is-done");
+        if (state.step === rs.step) btn.classList.add("is-current");
+        btn.disabled = rs.step > state.maxStep;
         btn.addEventListener("click", function () {
-          if (locked) return;
-          state.step = item.step;
+          state.step = rs.step;
           saveState();
           renderHub();
         });
         stepRail.appendChild(btn);
       });
-      var paws = countPaws(state);
-      pawPill.innerHTML = pawDotsHtml(paws) + "<span>" + paws + " / 5 paws</span>";
     }
 
     function renderHub() {
-      renderStepRail();
-      if (state.step === 0) renderBriefing();
-      else if (state.step >= 1 && state.step <= 5) renderTwoKeyBeat(state.step);
-      else renderEnding();
+      if (activeDoorCleanup) { activeDoorCleanup(); activeDoorCleanup = null; }
+      var paws = countPaws(state);
+      pawPill.innerHTML = pawDotsHtml(paws);
+      pawPill.setAttribute("aria-label", paws + " of 5 paws earned");
+      renderRail();
+
+      if (state.step === 0) renderBriefingStep();
+      else if (state.step >= 1 && state.step <= 5) renderJointBeat(state.step);
+      else renderCaseClosed();
     }
 
-    function renderBriefing() {
+    function renderBriefingStep() {
       beatPanel.innerHTML =
-        '<p class="eyebrow">Night Shift Briefing</p>' +
+        '<p class="beat-eyebrow">Opening Briefing · Night Shift</p>' +
         '<h2>Case 1: The Silent Night</h2>' +
-        '<p class="beat-setup">You are the farm\'s <strong>night shift</strong>. The four suspect statements are <strong>what each visitor told the farmer at supper</strong>, overheard by Miles from the windowsill. Every step ahead uses a <strong>Two-Key Lock</strong>: Team Dog (Red Lens · cyan ink) and Team Cat (Cyan Lens · red ink) must both enter their key to move on.</p>' +
+        '<p>Watch the opening briefing together, hand out the Red Lens (Team Dog) and Cyan Lens (Team Cat) glasses, and start Beat 1.</p>' +
         '<div class="media-row">' +
-          '<button id="btn-play-intro" class="btn btn-primary" type="button">▶ Play Opening Briefing</button>' +
-          '<button id="btn-go-beat1" class="btn" type="button">Go to Beat 1 →</button>' +
+          '<button id="btn-play-intro-step" class="btn btn-primary" type="button">▶ Watch Opening Briefing</button>' +
+          '<button id="btn-go-beat1" class="btn" type="button">Begin Beat 1 →</button>' +
         '</div>';
-      document.getElementById("btn-play-intro").addEventListener("click", function () {
-        openVideoOverlay(MEDIA.intro, {
-          closeLabel: "Start Beat 1",
-          onClose: function () {
-            state.step = 1;
-            state.maxStep = Math.max(state.maxStep, 1);
-            saveState();
-            renderHub();
-          }
-        });
-      });
+      document.getElementById("btn-play-intro-step").addEventListener("click", function () { openVideoOverlay(MEDIA.intro); });
       document.getElementById("btn-go-beat1").addEventListener("click", function () {
         state.step = 1;
         state.maxStep = Math.max(state.maxStep, 1);
@@ -2323,7 +2501,28 @@
       });
     }
 
+    // B3 FIX: Colored Alternating-Word Buyer Slip (cyan odd words + red even words under top camo mesh)
+    var SLIP_WORDS = [
+      { w: "Meet", team: "dog" },
+      { w: "5:30", team: "cat" },
+      { w: "jetty", team: "dog" },
+      { w: "boat.", team: "cat" },
+      { w: "Keep", team: "dog" },
+      { w: "egg", team: "cat" },
+      { w: "at", team: "dog" },
+      { w: "35.5°C.", team: "cat" },
+      { w: "$30,000", team: "dog" },
+      { w: "cash", team: "cat" },
+      { w: "paid", team: "dog" },
+      { w: "on", team: "cat" },
+      { w: "delivery.", team: "dog" },
+      { w: "—Buyer", team: "cat" }
+    ];
+
     function renderBuyerSlipHtml(idPrefix) {
+      var wordsHtml = SLIP_WORDS.map(function (item, idx) {
+        return '<span class="slip-w-' + item.team + '" data-word-idx="' + idx + '">' + item.w + '</span>';
+      }).join("");
       return (
         '<div id="' + idPrefix + '-slip" class="slip-box" data-slip-mode="both">' +
           '<div class="live-decoder-head">' +
@@ -2335,18 +2534,18 @@
             '<button class="slip-btn" type="button" data-slip-btn="dog" aria-pressed="false">Team Dog · Red Lens</button>' +
             '<button class="slip-btn" type="button" data-slip-btn="cat" aria-pressed="false">Team Cat · Cyan Lens</button>' +
           '</div>' +
-          '<svg class="live-decoder-svg" viewBox="0 0 720 132" role="img" aria-label="Alternating-word buyer slip">' +
-            '<g class="layer-shared"><rect x="6" y="6" width="708" height="120" rx="6" fill="#ebe3d1" stroke="#8a7553" stroke-width="1.2"/></g>' +
-            '<g class="live-camo" aria-hidden="true"><rect x="10" y="10" width="700" height="112" rx="5" fill="url(#live-camo-mesh)"/></g>' +
-            '<g class="ld-dog">' +
-              '<text class="ld-dog-text" x="26" y="52" font-size="19">Meet   ____   jetty  ____   Keep   ___</text>' +
-              '<text class="ld-dog-text" x="26" y="96" font-size="19">at   ______   $30,000  ____   paid  __  delivery.</text>' +
-            '</g>' +
-            '<g class="ld-cat">' +
-              '<text class="ld-cat-text" x="26" y="52" font-size="19">____   5:30   _____  boat.  ____   egg</text>' +
-              '<text class="ld-cat-text" x="26" y="96" font-size="19">__   35.5°C.  _______  cash   ____  on  —Buyer   </text>' +
-            '</g>' +
-          '</svg>' +
+          '<div class="slip-optic">' +
+            '<div class="slip-words">' + wordsHtml + '</div>' +
+            '<svg class="slip-camo" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 80">' +
+              '<defs><pattern id="slip-mesh-' + idPrefix + '" width="26" height="20" patternUnits="userSpaceOnUse">' +
+                '<path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.9" opacity="0.76"/>' +
+                '<path d="M0 10 Q6.5 15 13 10 T26 10 M0 20 Q6.5 15 13 20 T26 20" fill="none" stroke="#26c9d9" stroke-width="1.9" opacity="0.78"/>' +
+                '<path d="M2 0 L16 20 M16 0 L2 20" stroke="#ff5e5e" stroke-width="1.2" opacity="0.6"/>' +
+                '<path d="M10 0 L24 20 M24 0 L10 20" stroke="#26c9d9" stroke-width="1.2" opacity="0.62"/>' +
+              '</pattern></defs>' +
+              '<rect x="0" y="0" width="400" height="80" fill="url(#slip-mesh-' + idPrefix + ')"/>' +
+            '</svg>' +
+          '</div>' +
         '</div>'
       );
     }
@@ -2364,11 +2563,12 @@
       });
     }
 
-    // ---------- Unified Two-Key Lock Renderer for Beats 1–4 & Finale (Step 5) ----------
-    function renderTwoKeyBeat(num) {
+    // ---------- Unified Joint Synthesis Beat Renderer (Beats 1–4 & Finale) ----------
+    function renderJointBeat(num) {
       var def = BEATS[num];
       var bState = state.beats[num];
-      if (!bState.pick) bState.pick = { dog: null, cat: null };
+      var order = (state.optionOrder && state.optionOrder[num]) || [0, 1, 2, 3];
+      var letters = ["A", "B", "C", "D"];
 
       var mediaHtml = "";
       if (num === 1) {
@@ -2380,249 +2580,268 @@
       } else if (num === 2) {
         mediaHtml =
           '<div class="media-row">' +
-            '<button id="btn-beat-statements" class="btn btn-sm" type="button">▶ Hear Supper Statements (Overheard by Miles)</button>' +
+            '<button id="btn-beat-statements" class="btn btn-sm" type="button">▶ Watch Dawn Porch Interviews (Overheard by Miles)</button>' +
           '</div>';
       } else if (num === 3 || num === 5) {
         mediaHtml =
           '<div class="audio-card">' +
             '<div class="audio-row">' +
-              '<button id="beat-audio-play" class="audio-play-btn" type="button" aria-label="Play Porch Night Recorder">▶</button>' +
+              '<button id="beat-audio-play" class="audio-play-btn" type="button" aria-label="Play night recording">▶</button>' +
               '<div class="audio-track">' +
-                '<div class="audio-title">Exhibit 3 · Porch Night Recorder (Veranda Mic-02)</div>' +
+                '<strong>Porch Night Recorder (Veranda Mic-02)</strong>' +
                 '<input id="beat-audio-seek" type="range" min="0" max="100" value="0" aria-label="Recording position">' +
                 '<div class="audio-times"><span id="beat-audio-cur">0:00</span><span id="beat-audio-dur">0:33</span></div>' +
               '</div>' +
             '</div>' +
-            '<details style="margin-top:8px;font-size:13px;color:var(--ink-soft);"><summary style="cursor:pointer;font-weight:700;">Transcript (for muted / caption play)</summary><p style="margin:6px 0 0;">9:30 PM: Mozart from Pig Barn · 9:40 PM: 4 barks at possum · 10:50 PM: Shearing Shed breaker thump · 11:05 PM: Slow boots, 0 barks, 1 sigh · <strong>11:12 PM: Kiwi alarm whistle, sharp metal latch click, and heavy shed bolt scrape.</strong></p></details>' +
+            '<details class="transcript-details"><summary>Audio transcript (for muted / caption play)</summary>' +
+              '<p><strong>9:40 PM:</strong> Possum on rail, Guinness barks. <strong>10:50 PM:</strong> Farmer flips shed power switch off. <strong>11:12 PM:</strong> Kiwi distress whistle from the tōtara grove. <strong>11:18 PM:</strong> Six minutes later, heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>' +
+            '</details>' +
           '</div>';
-        if (num === 3) {
-          mediaHtml += '<div class="media-row"><button id="btn-beat-nestegg" class="btn btn-sm" type="button">View Exhibit 7 · Kiwi Egg Scale</button></div>';
+      }
+
+      var slipHtml = num === 5 ? renderBuyerSlipHtml("finale") : "";
+
+      var optsHtml = order.map(function (optIdx, slotIdx) {
+        var opt = def.options[optIdx];
+        var pressed = bState.pick === opt.id ? "true" : "false";
+        return (
+          '<button class="synth-opt" type="button" data-opt-id="' + opt.id + '" data-slot="' + letters[slotIdx] + '" aria-pressed="' + pressed + '">' +
+            '<span class="synth-letter">' + letters[slotIdx] + '</span>' +
+            '<span>' + opt.text + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      var solvedHtml = "";
+      if (bState.solved) {
+        solvedHtml = '<div class="reaction-box" style="border-color:#6ee7b7;background:rgba(45,138,94,0.22);"><span class="reaction-who">Solved!</span> ' + def.resolved + '</div>';
+        if (num === 4 && !state.doorOpened) {
+          solvedHtml +=
+            '<div class="two-paw-panel" id="two-paw-door">' +
+              '<h3>Push Open the Shearing Shed Door Together</h3>' +
+              '<p>The heavy rusted drop-latch caught only halfway. <strong>Hold BOTH paws at the exact same time for 1.4 seconds</strong> to unseat the latch (on a single-mouse computer, hold the <strong>D + C</strong> keys together).</p>' +
+              '<div class="paw-pads">' +
+                '<button id="paw-dog-btn" class="paw-pad paw-dog" type="button"><span class="paw-icon">🐾</span>Hold Team Dog Paw (D)</button>' +
+                '<button id="paw-cat-btn" class="paw-pad paw-cat" type="button"><span class="paw-icon">🐾</span>Hold Team Cat Paw (C)</button>' +
+              '</div>' +
+              '<div class="paw-hold-track"><div id="paw-hold-fill" class="paw-hold-fill"></div></div>' +
+              '<p id="paw-status" class="paw-status">Press and hold BOTH paws simultaneously…</p>' +
+            '</div>';
+        } else if (num < 5) {
+          solvedHtml += '<div class="lock-submit-row"><button id="btn-next-step" class="btn btn-primary" type="button">Continue to ' + (num === 4 ? "Finale (Inside Shearing Shed)" : "Beat " + (num + 1)) + ' →</button></div>';
+        } else {
+          solvedHtml += '<div class="lock-submit-row"><button id="btn-finish-case" class="btn btn-primary" type="button">Watch Dawn Ending &amp; Epilogue →</button></div>';
         }
       }
 
-      function renderKeyColumn(team, keyDef) {
-        var isDog = team === "dog";
-        var picked = bState.pick[team];
-        var optsHtml = keyDef.options.map(function (o) {
-          var cls = "key-opt";
-          if (bState.solved) {
-            if (o.key === keyDef.answer) cls += " is-right";
-          } else if (picked === o.key) {
-            cls += " is-selected";
-          }
-          return (
-            '<button class="' + cls + '" type="button" data-key-team="' + team + '" data-key-val="' + o.key + '"' + (bState.solved ? ' disabled' : '') + '>' +
-              '<span class="key-opt-letter">' + o.key + '</span>' +
-              '<span>' + o.text + '</span>' +
-            '</button>'
-          );
-        }).join("");
-        return (
-          '<div class="key-card ' + (isDog ? 'key-dog' : 'key-cat') + '">' +
-            '<span class="key-badge">' + (isDog ? 'Key 1 · Team Dog (Red Lens · Cyan Ink)' : 'Key 2 · Team Cat (Cyan Lens · Red Ink)') + '</span>' +
-            '<p class="key-question">' + keyDef.question + '</p>' +
-            '<div class="key-options">' + optsHtml + '</div>' +
-          '</div>'
+      beatPanel.innerHTML =
+        '<p class="beat-eyebrow">' + def.eyebrow + '</p>' +
+        '<h2>' + def.title + '</h2>' +
+        '<p>' + def.setup + '</p>' +
+        mediaHtml +
+        slipHtml +
+        '<div class="exchange-grid">' +
+          '<div class="exchange-card exchange-dog"><span class="exchange-tag">Team Dog · Red Lens · Speak Aloud</span>' + def.dogPrompt + '</div>' +
+          '<div class="exchange-card exchange-cat"><span class="exchange-tag">Team Cat · Cyan Lens · Speak Aloud</span>' + def.catPrompt + '</div>' +
+        '</div>' +
+        '<div class="synth-box">' +
+          '<p class="synth-q">' + def.question + '</p>' +
+          '<div class="synth-options">' + optsHtml + '</div>' +
+          (bState.solved ? "" : '<div class="lock-submit-row"><button id="btn-check-lock" class="btn btn-primary" type="button">Lock In Joint Answer</button></div>') +
+          '<div id="lock-feedback"></div>' +
+        '</div>' +
+        solvedHtml;
+
+      if (num === 1) {
+        document.getElementById("btn-cam-940").addEventListener("click", function () { openVideoOverlay(MEDIA.cam940); });
+        document.getElementById("btn-cam-1105").addEventListener("click", function () { openVideoOverlay(MEDIA.cam1105); });
+      } else if (num === 2) {
+        document.getElementById("btn-beat-statements").addEventListener("click", function () {
+          renderStatementsGrid();
+          openModal(statementsModal);
+        });
+      } else if (num === 3 || num === 5) {
+        wireAudioControls(
+          document.getElementById("beat-audio-play"),
+          document.getElementById("beat-audio-seek"),
+          document.getElementById("beat-audio-cur"),
+          document.getElementById("beat-audio-dur")
         );
       }
+      if (num === 5) wireSlipControls("finale");
 
-      var reactionHtml = "";
-      if (!bState.solved && bState.reaction) {
-        reactionHtml = '<div class="reaction-box"><span class="reaction-who">' + bState.reaction.who + '</span> ' + bState.reaction.text + '</div>';
-      }
-
-      var resolvedHtml = "";
-      if (bState.solved) {
-        if (num === 4 && !state.doorOpened) {
-          // E3: Two-Paw Door interactive unlock!
-          resolvedHtml =
-            '<div class="resolution-card">' +
-              '<p><strong>' + (bState.paw ? 'Paw earned! ' : '') + '</strong>' + def.resolved + '</p>' +
-              '<div class="two-paw-panel">' +
-                '<p class="eyebrow">Two-Paw Door · Shearing Shed</p>' +
-                '<h3 style="margin:4px 0 6px;">Push the Shed Door Open Together</h3>' +
-                '<p style="margin:0;font-size:13.5px;color:var(--ink-soft);">One player from Team Dog and one from Team Cat: press both paw pads together (or click both pads) to open the Shearing Shed.</p>' +
-                '<div class="paw-pads">' +
-                  '<button id="paw-dog" class="paw-pad paw-dog" type="button" aria-pressed="false"><span class="paw-icon">🐾</span>Team Dog · Red Paw</button>' +
-                  '<button id="paw-cat" class="paw-pad paw-cat" type="button" aria-pressed="false"><span class="paw-icon">🐾</span>Team Cat · Cyan Paw</button>' +
-                '</div>' +
-                '<p id="paw-status" style="margin:6px 0 0;font-size:13px;color:#f0cf88;font-weight:700;">Waiting for both paws…</p>' +
-              '</div>' +
-            '</div>';
-        } else if (num === 5) {
-          resolvedHtml =
-            '<div class="resolution-card">' +
-              '<p><strong>' + (bState.paw ? 'Paw earned! ' : '') + '</strong>' + def.resolved + '</p>' +
-              renderBuyerSlipHtml("finale") +
-              '<div class="resolution-actions">' +
-                '<button id="btn-next-beat" class="btn btn-primary" type="button">Watch Dawn Ending &amp; Case Closed →</button>' +
-              '</div>' +
-            '</div>';
-        } else {
-          resolvedHtml =
-            '<div class="resolution-card">' +
-              '<p><strong>' + (bState.paw ? 'Paw earned! ' : '') + '</strong>' + def.resolved + '</p>' +
-              '<div class="resolution-actions">' +
-                '<button id="btn-next-beat" class="btn btn-primary" type="button">' + (num === 4 ? 'Enter Shearing Shed (Finale) →' : 'Continue to Beat ' + (num + 1) + ' →') + '</button>' +
-              '</div>' +
-            '</div>';
-        }
-      }
-
-      var submitDisabled = (!bState.pick.dog || !bState.pick.cat) ? " disabled" : "";
-      beatPanel.innerHTML =
-        '<p class="eyebrow">' + def.eyebrow + '</p>' +
-        '<h2>' + def.title + '</h2>' +
-        '<p class="beat-setup">' + def.setup + '</p>' +
-        mediaHtml +
-        '<div class="two-key-grid">' +
-          renderKeyColumn("dog", def.dogKey) +
-          renderKeyColumn("cat", def.catKey) +
-        '</div>' +
-        (!bState.solved ? '<div class="two-key-actions"><button id="btn-unlock-keys" class="btn btn-primary" type="button"' + submitDisabled + '>Unlock Both Keys Together</button></div>' : '') +
-        reactionHtml +
-        resolvedHtml;
-
-      // Wire media buttons
-      var cam940 = document.getElementById("btn-cam-940");
-      if (cam940) cam940.addEventListener("click", function () { openVideoOverlay(MEDIA.cam940); });
-      var cam1105 = document.getElementById("btn-cam-1105");
-      if (cam1105) cam1105.addEventListener("click", function () { openVideoOverlay(MEDIA.cam1105); });
-      var stBtn = document.getElementById("btn-beat-statements");
-      if (stBtn) stBtn.addEventListener("click", function () { renderStatementsGrid(); openModal(statementsModal); });
-      var neBtn = document.getElementById("btn-beat-nestegg");
-      if (neBtn) neBtn.addEventListener("click", function () { openModal(nestEggModal); });
-      var bPlay = document.getElementById("beat-audio-play");
-      if (bPlay) {
-        wireAudioControls(bPlay, document.getElementById("beat-audio-seek"), document.getElementById("beat-audio-cur"), document.getElementById("beat-audio-dur"));
-      }
-
-      // Wire key selections
       if (!bState.solved) {
-        beatPanel.querySelectorAll("[data-key-team]").forEach(function (btn) {
+        var optBtns = Array.prototype.slice.call(beatPanel.querySelectorAll(".synth-opt"));
+        optBtns.forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var team = btn.getAttribute("data-key-team");
-            var val = btn.getAttribute("data-key-val");
-            bState.pick[team] = val;
+            bState.pick = btn.getAttribute("data-opt-id");
+            optBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
             saveState();
-            renderHub();
           });
         });
 
-        var unlockBtn = document.getElementById("btn-unlock-keys");
-        if (unlockBtn) {
-          unlockBtn.addEventListener("click", function () {
-            var dogOk = bState.pick.dog === def.dogKey.answer;
-            var catOk = bState.pick.cat === def.catKey.answer;
-            if (dogOk && catOk) {
-              bState.solved = true;
-              bState.paw = bState.tries === 0;
-              bState.reaction = null;
-              if (num < 5) state.maxStep = Math.max(state.maxStep, num === 4 && !state.doorOpened ? 4 : num + 1);
-              else state.maxStep = 6;
-            } else {
-              bState.tries = (bState.tries || 0) + 1;
-              var rx = def.reactions[Math.min(bState.tries - 1, def.reactions.length - 1)];
-              var detail = dogOk
-                ? "Team Dog's key is locked in! Team Cat needs another look. " + rx.text
-                : catOk
-                  ? "Team Cat's key is locked in! Team Dog needs another look. " + rx.text
-                  : rx.text;
-              bState.reaction = { who: rx.who, text: detail };
-              if (!dogOk) bState.pick.dog = null;
-              if (!catOk) bState.pick.cat = null;
-              if (bState.tries >= 3) {
-                bState.solved = true;
-                bState.paw = false;
-                bState.reaction = null;
-                bState.pick.dog = def.dogKey.answer;
-                bState.pick.cat = def.catKey.answer;
-                if (num < 5) state.maxStep = Math.max(state.maxStep, num === 4 && !state.doorOpened ? 4 : num + 1);
-                else state.maxStep = 6;
-              }
-            }
+        document.getElementById("btn-check-lock").addEventListener("click", function () {
+          var fb = document.getElementById("lock-feedback");
+          if (!bState.pick) {
+            fb.innerHTML = '<div class="reaction-box"><span class="reaction-who">Miles tilts his head:</span> Talk it over and select one joint answer before locking in!</div>';
+            return;
+          }
+          var chosen = def.options.filter(function (o) { return o.id === bState.pick; })[0];
+          if (chosen && chosen.correct) {
+            bState.solved = true;
+            if (bState.wrongCount === 0) bState.paw = true;
+            if (num < 4) state.maxStep = Math.max(state.maxStep, num + 1);
+            if (num === 4 && state.doorOpened) state.maxStep = Math.max(state.maxStep, 5);
+            if (num === 5) state.maxStep = Math.max(state.maxStep, 6);
             saveState();
             renderHub();
-          });
-        }
-      }
-
-      // Wire Two-Paw Door (E3)
-      var pawDog = document.getElementById("paw-dog");
-      var pawCat = document.getElementById("paw-cat");
-      if (pawDog && pawCat) {
-        var dogPressed = false;
-        var catPressed = false;
-        function checkBothPaws() {
-          pawDog.classList.toggle("is-active", dogPressed);
-          pawCat.classList.toggle("is-active", catPressed);
-          pawDog.setAttribute("aria-pressed", dogPressed ? "true" : "false");
-          pawCat.setAttribute("aria-pressed", catPressed ? "true" : "false");
-          var st = document.getElementById("paw-status");
-          if (dogPressed && catPressed) {
-            if (st) st.textContent = "The Shearing Shed door swings open!";
-            state.doorOpened = true;
-            state.step = 5;
-            state.maxStep = Math.max(state.maxStep, 5);
-            saveState();
-            setTimeout(renderHub, 350);
-          } else if (dogPressed) {
-            if (st) st.textContent = "Team Dog is pushing — now press Team Cat's Cyan Paw!";
-          } else if (catPressed) {
-            if (st) st.textContent = "Team Cat is pushing — now press Team Dog's Red Paw!";
-          }
-        }
-        pawDog.addEventListener("click", function () { dogPressed = !dogPressed; checkBothPaws(); });
-        pawCat.addEventListener("click", function () { catPressed = !catPressed; checkBothPaws(); });
-      }
-
-      if (num === 5 && bState.solved) wireSlipControls("finale");
-
-      var nextBtn = document.getElementById("btn-next-beat");
-      if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-          if (num === 5) {
-            state.step = 6;
-            state.maxStep = 6;
-            saveState();
-            openVideoOverlay(MEDIA.ending, {
-              closeLabel: "Continue to Case Closed",
-              onClose: function () { renderHub(); }
-            });
           } else {
+            bState.wrongCount = (bState.wrongCount || 0) + 1;
+            saveState();
+            var partial = "";
+            if (chosen && chosen.dogOk && !chosen.catOk) partial = "<strong>Team Dog's half matches</strong>, but Team Cat's half doesn't! ";
+            else if (chosen && !chosen.dogOk && chosen.catOk) partial = "<strong>Team Cat's half matches</strong>, but Team Dog's half doesn't! ";
+            var rx = def.reactions[Math.min(bState.wrongCount - 1, def.reactions.length - 1)];
+            fb.innerHTML = '<div class="reaction-box"><span class="reaction-who">' + rx.who + '</span> ' + partial + rx.text + '</div>';
+          }
+        });
+      } else {
+        if (num === 4 && !state.doorOpened) {
+          wireSimultaneousDoor();
+        }
+        var nextBtn = document.getElementById("btn-next-step");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
             state.step = num + 1;
             state.maxStep = Math.max(state.maxStep, num + 1);
             saveState();
             renderHub();
-          }
-        });
+          });
+        }
+        var finishBtn = document.getElementById("btn-finish-case");
+        if (finishBtn) {
+          finishBtn.addEventListener("click", function () {
+            openVideoOverlay(MEDIA.ending, {
+              closeLabel: "Read Case Closed Epilogue",
+              onClose: function () {
+                state.step = 6;
+                state.maxStep = 6;
+                saveState();
+                renderHub();
+              }
+            });
+          });
+        }
       }
     }
 
-    // ---------- Case Closed + E12 Epilogue Card ----------
-    function renderEnding() {
+    // P1 FIX: Two-Paw Door requires TRUE simultaneous hold (multi-touch pointers OR D+C keys together)
+    function wireSimultaneousDoor() {
+      var dogBtn = document.getElementById("paw-dog-btn");
+      var catBtn = document.getElementById("paw-cat-btn");
+      var fillEl = document.getElementById("paw-hold-fill");
+      var statusEl = document.getElementById("paw-status");
+      if (!dogBtn || !catBtn) return;
+
+      var dogHeld = false;
+      var catHeld = false;
+      var holdStart = 0;
+      var rafId = 0;
+      var HOLD_MS = 1400;
+
+      function updateVisual() {
+        dogBtn.classList.toggle("is-holding", dogHeld);
+        catBtn.classList.toggle("is-holding", catHeld);
+        if (dogHeld && catHeld) {
+          if (!holdStart) {
+            holdStart = performance.now();
+            statusEl.textContent = "Keep holding BOTH paws together… unseating the rusted drop-latch!";
+            tick();
+          }
+        } else {
+          holdStart = 0;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          if (fillEl) fillEl.style.width = "0%";
+          if (dogHeld || catHeld) {
+            statusEl.textContent = "One paw is holding — the OTHER team must hold at the same time!";
+          } else {
+            statusEl.textContent = "Press and hold BOTH paws simultaneously…";
+          }
+        }
+      }
+
+      function tick() {
+        if (!dogHeld || !catHeld || !holdStart) return;
+        var pct = Math.min(100, ((performance.now() - holdStart) / HOLD_MS) * 100);
+        if (fillEl) fillEl.style.width = pct.toFixed(1) + "%";
+        if (pct >= 100) {
+          cleanup();
+          state.doorOpened = true;
+          state.step = 5;
+          state.maxStep = Math.max(state.maxStep, 5);
+          saveState();
+          renderHub();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function onDogDown(e) { e.preventDefault(); dogHeld = true; updateVisual(); }
+      function onDogUp() { dogHeld = false; updateVisual(); }
+      function onCatDown(e) { e.preventDefault(); catHeld = true; updateVisual(); }
+      function onCatUp() { catHeld = false; updateVisual(); }
+
+      function onKeyDown(e) {
+        var k = (e.key || "").toLowerCase();
+        if (k === "d" && !dogHeld) { dogHeld = true; updateVisual(); }
+        if (k === "c" && !catHeld) { catHeld = true; updateVisual(); }
+      }
+      function onKeyUp(e) {
+        var k = (e.key || "").toLowerCase();
+        if (k === "d") { dogHeld = false; updateVisual(); }
+        if (k === "c") { catHeld = false; updateVisual(); }
+      }
+
+      dogBtn.addEventListener("pointerdown", onDogDown);
+      dogBtn.addEventListener("pointerup", onDogUp);
+      dogBtn.addEventListener("pointercancel", onDogUp);
+      dogBtn.addEventListener("pointerleave", onDogUp);
+      catBtn.addEventListener("pointerdown", onCatDown);
+      catBtn.addEventListener("pointerup", onCatUp);
+      catBtn.addEventListener("pointercancel", onCatUp);
+      catBtn.addEventListener("pointerleave", onCatUp);
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+
+      function cleanup() {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keyup", onKeyUp);
+      }
+      activeDoorCleanup = cleanup;
+    }
+
+    function renderCaseClosed() {
       pauseAmbient();
       var paws = countPaws(state);
-      var savedChick = state.chickName || "";
       beatPanel.innerHTML =
-        '<p class="eyebrow">Case Closed · Happy Ending</p>' +
-        '<h2>Lexi and the Kiwi Egg Are Safe!</h2>' +
-        '<p class="beat-setup">Score: <strong>' + paws + ' of 5 paws</strong> earned without hints. Team Dog and Team Cat pushed open the Shearing Shed together and found little Lexi curled safely beside the kiwi egg inside Martin Keller\'s cracked-open wool-lined <strong>Case A</strong>.</p>' +
-        '<div class="resolution-card">' +
-          '<p><strong>Why the shed?</strong> Martin dared not carry a kiwi egg past Mr. Guinness on the farmhouse veranda, and the Shearing Shed sits right on the dark path to the 5:30 AM jetty. He cracked the lid for air and to watch the battery lens warmer\'s tiny amber power-on LED after the farmer cut the shed breaker at 10:50 PM.</p>' +
-          '<p><strong>How the humans stopped him:</strong> At dawn, Lexi grabbed Martin\'s dropped 58 mm camera lens cap from the shed threshold and dropped it at <strong>DOC Ranger Hana</strong>\'s boots while <strong>Mr. Guinness</strong> stood squarely across the jetty path. <strong>Callum</strong> — the unwitting 5:30 AM water-taxi courier who thought he was carrying camera gear — immediately blocked the boat and helped Hana arrest Martin.</p>' +
-        '</div>' +
+        '<p class="beat-eyebrow">Case Closed · ' + paws + ' of 5 Paws Earned</p>' +
+        '<h2>The Kiwi Egg Is Safe!</h2>' +
+        '<p>Before dawn, Lexi carried Martin Keller’s dropped camera lens cap straight to <strong>DOC (Department of Conservation) Ranger Hana</strong>’s boots while <strong>Mr. Guinness</strong> stood squarely across the jetty path. <strong>Callum</strong> — the unwitting 5:30 AM water-taxi skipper who thought he was hauling fragile camera gear — blocked the boat and helped Hana stop Martin.</p>' +
         renderBuyerSlipHtml("ending") +
         '<div class="epilogue-card">' +
-          '<p class="eyebrow">Epilogue · Six Weeks Later</p>' +
-          '<h3 style="margin:4px 0 6px;">The Kiwi Chick Hatches!</h3>' +
-          '<p style="margin:0 0 8px;font-size:14px;">Safe back beneath the ancient tōtara, the father kiwi\'s egg hatches into a healthy, feathered chick. Give your table\'s kiwi chick a name:</p>' +
+          '<h3>Three Weeks Later · A New South Island Kiwi Chick</h3>' +
+          '<p>Back in the Hollow Tōtara burrow, the egg hatched healthy and strong! Name the new kiwi chick for your table:</p>' +
           '<div class="chick-form">' +
-            '<input id="chick-name-input" class="chick-input" type="text" maxlength="40" placeholder="Type a name for the kiwi chick…" value="' + savedChick.replace(/"/g, "&quot;") + '">' +
+            '<input id="chick-name-input" class="chick-input" type="text" maxlength="40" placeholder="Enter a name for the kiwi chick…" value="' + (state.chickName || "").replace(/"/g, "&quot;") + '">' +
             '<button id="btn-save-chick" class="btn btn-primary btn-sm" type="button">Name the Chick</button>' +
           '</div>' +
-          '<p id="chick-saved-msg" class="chick-saved"' + (savedChick ? '' : ' hidden') + '>' + (savedChick ? 'Welcome to the South Island, ' + savedChick + ' the kiwi!' : '') + '</p>' +
-          '<p style="margin:12px 0 0;font-size:13.5px;">Real kiwi chicks face stoats every night in Aotearoa New Zealand. Learn how Operation Nest Egg protects them at <a href="https://savethekiwi.nz/" target="_blank" rel="noopener noreferrer" style="color:#8ff0be;font-weight:800;">Save the Kiwi (savethekiwi.nz) ↗</a>.</p>' +
+          '<p id="chick-saved-msg" class="chick-saved"' + (state.chickName ? "" : " hidden") + '>' + (state.chickName ? "Welcome to the South Island, " + state.chickName + " the kiwi!" : "") + '</p>' +
+          '<p style="margin-top:10px;font-size:13.5px;">Real brown kiwi need real heroes too. Learn about Operation Nest Egg at <a href="https://savethekiwi.nz/" target="_blank" rel="noopener noreferrer" style="color:#8ff0be;font-weight:800;">Save the Kiwi (savethekiwi.nz)</a>.</p>' +
+        '</div>' +
+        '<div class="science-epilogue">' +
+          '<h4>The Real Science Behind Your Glasses</h4>' +
+          '<p>Red and cyan filters split one page into two hidden worlds using <strong>light wavelengths</strong> — red glass passes long red waves and blocks cyan, while cyan glass does the opposite. In real life, dogs have up to <strong>300 million scent receptors</strong> and smell in stereo (one nostril per direction), while cats have a shiny mirror layer called the <strong>tapetum lucidum</strong> behind their retinas that boosts night vision 6–8×. <em>Next up in Case 2:</em> follow the mysterious <strong>—Buyer</strong> and discover how dogs (~45 kHz) and cats (~64 kHz) hear sound frequencies humans never notice!</p>' +
         '</div>' +
         '<div class="media-row" style="margin-top:14px;">' +
           '<button id="btn-rewatch-ending" class="btn btn-sm" type="button">▶ Replay Dawn Ending</button>' +
@@ -2643,7 +2862,6 @@
       });
     }
 
-    // ---------- Deep-link support (?audio=night, ?exhibit=7, ?suspect=...) ----------
     function handleDeepLinks() {
       var q = new URLSearchParams(location.search);
       if (q.get("audio") === "night") {
@@ -2661,7 +2879,7 @@
         enterHub();
         var s = SUSPECTS[sus];
         openVideoOverlay({
-          kicker: "Overheard at Supper by Miles · Statement",
+          kicker: "Dawn Porch Interview · Overheard by Miles",
           title: s.name + " · " + s.role,
           src: s.src,
           vtt: s.vtt,
