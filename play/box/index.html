@@ -475,7 +475,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   .lens-bar-brand, .lens-hint { display: none !important; }
   .lens-bar-inner.box-bar-inner { gap: 0.25rem; justify-content: center; }
   .lens-controls { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
-  .lens-btn { justify-content: center; padding: 0.36rem 0.25rem; font-size: 0.75rem; gap: 0.22rem; white-space: nowrap; }
+  .lens-btn { justify-content: center; min-height: 44px; padding: 0.5rem 0.28rem; font-size: 0.78rem; gap: 0.22rem; white-space: nowrap; }
   .lens-glasses-svg { width: 16px; height: 8px; }
   .dossier-head { grid-template-columns: 78px 1fr; }
   .dossier-portrait { width: 78px; height: 78px; }
@@ -486,7 +486,9 @@ body.lens-cat .box-tray button[aria-current="true"] {
 .next-step { margin-top: 1rem; padding: 0.85rem 0.95rem; border: 2px solid #8a6a2e; border-radius: 10px; background: rgba(214, 170, 84, 0.16); }
 .next-step p { margin: 0 0 0.6rem; font-size: 0.95rem; }
 .next-step-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.next-step-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1rem; border-radius: 8px; border: 1.5px solid #3b2c14; background: #3b2c14; color: #f8efd9; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.next-step-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0.65rem 1.15rem; border-radius: 10px; border: 1.5px solid #3b2c14; background: #3b2c14; color: #f8efd9; font: inherit; font-size: 0.98rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+.lens-btn, .piece-tab, .card-glasses, .btn-subtle, .nav-toggle, .pt-player-bar button { min-height: 44px !important; }
+.case-card .card-glasses { min-height: 44px !important; height: auto !important; padding: 0.45rem 0.75rem !important; }
 .next-step-btn.secondary { background: transparent; color: #3b2c14; }
 </style>
 </head>
@@ -595,7 +597,13 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <div class="card-stamp">Case 1 · South Island, New Zealand</div>
   <h2>The Silent Night</h2>
   <p><strong>Night shift briefing:</strong> Around 1:00 AM, Ranger Hana checked the Hollow Tōtara burrow on her way back down from East Ridge and found the rare South Island brown kiwi egg missing. She briefly woke the farmer to question everyone on the porch, then both humans went back inside to sleep until daylight — while little <strong>Lexi</strong>, the youngest dog in Mr. Guinness's troupe, dashed off into the dark after the trail and has not come back.</p>
-  <p>Four suspects were on or near the sheep farm tonight, each with an alibi to check: wildlife photographer <strong>Martin Keller</strong> (claims he stayed inside his guest room), <strong>DOC (Department of Conservation) Ranger Hana</strong> (claims she was checking stoat traps on East Ridge), water-taxi skipper <strong>Callum</strong> (claims he stayed aboard his boat in the cove), and bush-edge prowler <strong>Sam the Stoat</strong> (claims he stayed by the chicken coop).</p>
+  <p><strong>Why everyone wants this egg:</strong> Four suspects were on or near the sheep farm tonight, each with a real stake in the ~450 g kiwi egg and an alibi to check:</p>
+  <ul>
+    <li><strong>Martin Keller</strong> (wildlife photographer) — Private offshore collectors pay tens of thousands for a live South Island brown kiwi egg. Claims he stayed inside his guest room.</li>
+    <li><strong>DOC Ranger Hana</strong> (conservation ranger) — Operation Nest Egg legitimately lifts wild kiwi eggs into hatcheries to protect chicks from stoats, and she argued all afternoon to pull this egg tonight. Claims she checked traps on East Ridge.</li>
+    <li><strong>Callum</strong> (water-taxi skipper) — Paid cash-only for a pre-dawn 5:30 AM "fragile cargo, no questions asked" run off the cove. Claims he stayed aboard his boat cabin all night.</li>
+    <li><strong>Sam the Stoat</strong> (bush-edge prowler) — Hungry introduced predator patrolling the farm fences every night; wild kiwi eggs and chicks are his prime food source. Claims he stayed by the chicken coop.</li>
+  </ul>
   <p><strong>How the two teams work together:</strong> Dogs and cats perceive the world differently, so Team Dog and Team Cat see different things when they look at each clue.</p>
   <ul>
     <li><strong>Team Dog</strong> — Mr. Guinness's nose, scent trails, and veranda watch rules.</li>
@@ -674,9 +682,10 @@ body.lens-cat .box-tray button[aria-current="true"] {
       <g class="layer-dog">
         <path class="dog-stroke" d="M88 96 Q128 148 155 196 M155 196 L94 218 M155 196 L210 268" stroke-width="3.5" stroke-dasharray="7 5"/>
         <path class="dog-stroke" d="M368 122 Q418 86 472 68" stroke-width="3.2" stroke-dasharray="6 4"/>
-        <text class="dog-text" x="348" y="114" font-size="22">Hana: uphill only</text>
+        <text class="dog-text" x="328" y="114" font-size="22">Hana: ridge 10:30+</text>
         <text class="dog-text" x="24" y="346" font-size="22">West Gate: Shed / Food</text>
-        <text class="dog-text" x="312" y="336" font-size="22">Callum: dock only</text>
+        <path class="dog-stroke" d="M430 330 Q300 260 112 248" stroke-width="3" stroke-dasharray="6 5"/>
+        <text class="dog-text" x="278" y="336" font-size="22">Callum: 11:45 shed trail</text>
       </g>
       <!-- Team Cat view (night lights, large >=22px SVG font so >=12px at 390px) -->
       <g class="layer-cat">
@@ -686,7 +695,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
         <circle class="cat-fill" cx="454" cy="336" r="9" opacity="0.7"/>
         <text class="cat-text" x="348" y="114" font-size="22">Ridge beam 10:30-11:30</text>
         <text class="cat-text" x="24" y="346" font-size="22">2 glows: Shed &amp; Pig</text>
-        <text class="cat-text" x="312" y="336" font-size="22">Cove lantern steady</text>
+        <text class="cat-text" x="288" y="336" font-size="22">Cove light 10:30-11:30</text>
       </g>
       <!-- Dense Camouflage Mesh ON TOP OF BOTH INK LAYERS -->
       <g class="camo-layer" aria-hidden="true">
@@ -732,8 +741,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Night Timeline</span>
   </div>
   <div class="optic-stack" data-optic-id="ex2">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Veranda watch rule: Mr. Guinness stays silent for anyone who fed smoked beef.</p><p>Scent check 10:30–11:30 PM: Hana uphill only; Callum stops at the cove dock.</p><p>At 11:12 PM: Kiwi distress whistle from the Tōtara Burrow; warm wool-oil scent.</p><p>At 11:18 PM: Heavy rusted drop-latch clicks halfway shut at Shearing Shed.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>4:00 PM Porch Cam: Visitor carrying a round dark case crosses the veranda.</p><p>Shed power off at 10:50 PM: Farmer flips wall switch off before going to bed.</p><p>Night lights 10:30–11:30: Steady East Ridge headlamp; steady cove lantern.</p><p>Fence view 11:20 PM: Two dark buildings still show a tiny warm amber glow.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Veranda watch rule: Mr. Guinness stays silent only for someone who fed smoked beef.</p><p>Scent timing: Hana uphill on East Ridge after 10:30 PM; Callum's blue-cod &amp; diesel trail passes the veranda at 11:45 PM (loud bark).</p><p>At 11:12 PM: Kiwi distress whistle from the Tōtara Burrow; warm lanolin wool-oil scent.</p><p>At 11:18 PM: Heavy rusted drop-latch clicks halfway shut at Shearing Shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>4:00 PM Porch Cam: Visitor carrying a round dark case crosses the veranda.</p><p>Shed power off at 10:50 PM: Farmer flips wall switch off before going to bed.</p><p>Night lights 10:30–11:30 PM: Steady East Ridge headlamp; steady cove boat lantern.</p><p>11:45 PM Porch Cam: Hooded figure in oilskins heads up from Cove Dock toward the shed path.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex2" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -760,6 +769,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <div class="timeline-row"><label class="timeline-time" for="tl-2305">11:05 PM</label><input id="tl-2305" class="timeline-input" type="text" data-timeline-slot="11:05 PM" placeholder="Quiet veranda clip…"/></div>
     <div class="timeline-row"><label class="timeline-time" for="tl-2312">11:12 PM</label><input id="tl-2312" class="timeline-input" type="text" data-timeline-slot="11:12 PM" placeholder="Tōtara Burrow sound…"/></div>
     <div class="timeline-row"><label class="timeline-time" for="tl-2318">11:18 PM</label><input id="tl-2318" class="timeline-input" type="text" data-timeline-slot="11:18 PM" placeholder="Shearing Shed sound…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2345">11:45 PM</label><input id="tl-2345" class="timeline-input" type="text" data-timeline-slot="11:45 PM" placeholder="Porch Cam &amp; veranda bark…"/></div>
     <div class="timeline-row"><span class="timeline-time">5:30 AM</span><p class="timeline-fixed">Water taxi scheduled to depart from the cove jetty.</p></div>
   </div>
   <div class="timeline-actions">
@@ -799,7 +809,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <h2>Porch Night Recorder &amp; Porch Cam</h2>
   <p>The farmhouse veranda carries two devices: the <strong>Porch Night Recorder (Veranda Mic-02)</strong> (recording from 9:30 PM onward) and the <strong>Afternoon Porch Cam</strong> snapshot from 4:00 PM.</p>
   <div class="audio-pill">
-    <span><strong>Porch Night Recorder (Veranda Mic-02)</strong> · 9:30 PM–11:25 PM highlights</span>
+    <span><strong>Porch Night Recorder (Veranda Mic-02)</strong> · 9:30 PM–11:50 PM highlights</span>
     <a href="../table/?audio=night">Open in Table Hub →</a>
     <audio class="audio-inline" controls="" preload="metadata" src="../../assets/audio/exhibit-3-night-recording.mp3">Your browser does not support audio playback.</audio>
   </div>
@@ -807,16 +817,17 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <summary>Audio transcript (for muted / caption play)</summary>
     <p><strong>9:40 PM:</strong> Possum scrambles on the veranda rail; Mr. Guinness barks fiercely.<br/>
     <strong>10:50 PM:</strong> Farmer flips the Shearing Shed power switch off.<br/>
-    <strong>11:12 PM:</strong> Sharp kiwi distress whistle carries from the hollow Tōtara Burrow.<br/>
-    <strong>11:18 PM:</strong> Six minutes later, a heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>
+    <strong>11:12 PM:</strong> Sharp kiwi distress whistle carries from the Tōtara Burrow; steady quiet breathing on the veranda.<br/>
+    <strong>11:18 PM:</strong> Six minutes later, a heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.<br/>
+    <strong>11:45 PM:</strong> Heavy boots cross past the veranda steps; Mr. Guinness erupts into a burst of loud barking.</p>
   </details>
   <div class="field-sketch">
   <div class="sketch-head">
     <span class="sketch-title">Veranda Watch Log</span>
   </div>
   <div class="optic-stack" data-optic-id="ex3">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Watch rule: Mr. Guinness stays silent only for someone who fed smoked beef.</p><p>Mic-02 at 11:12 PM: Kiwi distress whistle from the Tōtara Burrow (zero barking).</p><p>Mic-02 at 11:18 PM: Heavy rusted drop-latch clicks halfway shut at the shed.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>4:00 PM Porch Cam: Visitor carrying a round dark case pauses by the rail.</p><p>Power log 10:50 PM: Farmer switches off the Shearing Shed power before bed.</p><p>Sightline past 11:18: Shed stays dark except for one tiny warm amber dot.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Watch rule: Mr. Guinness stays silent only for someone who fed smoked beef.</p><p>Mic-02 at 11:12 PM: Kiwi distress whistle from the Tōtara Burrow; steady quiet breathing on the veranda.</p><p>Mic-02 at 11:18 PM: Heavy rusted drop-latch clicks halfway shut at the shed.</p><p>Mic-02 at 11:45 PM: Burst of loud veranda barking as fresh blue-cod &amp; diesel scent passes toward the shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>4:00 PM Porch Cam: Visitor carrying a round dark case pauses by the rail.</p><p>Power log 10:50 PM: Farmer switches off the Shearing Shed power before bed.</p><p>Sightline past 11:18 PM: Shed stays dark except for one tiny warm amber dot.</p><p>11:45 PM Porch Cam: Hooded figure in oilskins heads from the Cove Dock toward the shed path.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex3" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -877,8 +888,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Burrow Inspection</span>
   </div>
   <div class="optic-stack" data-optic-id="ex4">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Lexi's root-mud sniff: smoked-beef snacks and warm wool oil — NOT a stoat!</p><p>Zero stoat musk anywhere inside the hollow root or along entrance leaves.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Burrow rim check: moss around the entrance is intact with zero claw tears.</p><p>No broken eggshell fragments anywhere inside; the egg was lifted out whole.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Inside the hollow root: warm lanolin wool-oil, damp fern, and faint smoked-beef grease along the lower rim.</p><p>Sharp stoat musk runs along the lower compost fence.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Smooth, unbroken moss rim around the hollow entrance.</p><p>A single pale fern frond lies pressed flat on the sill.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex4" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -992,8 +1003,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Alibi Cross-Check</span>
   </div>
   <div class="optic-stack" data-optic-id="ex6">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Uphill scent check: Hana's boots climb East Ridge (no return before midnight).</p><p>Dock scent check: Callum's diesel & kelp stops at the jetty (never inland).</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>East Ridge sightline: white headlamp beam moved steadily 10:30–11:30 PM.</p><p>Cove sightline: warm amber boat cabin lantern stayed anchored all night.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Hana's boots: fresh pine sap by the paddock gate at 6:30 PM dusk; uphill boot scent climbs East Ridge after 10:30 PM.</p><p>Callum's boots: fresh blue-cod &amp; diesel trail passes the veranda toward the shed at 11:45 PM (loud bark on Mic-02).</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>East Ridge sightline: white headlamp beam moved steadily 10:30–11:30 PM.</p><p>Cove &amp; Porch Cam: warm amber boat lantern stayed steady 10:30–11:30 PM; hooded oilskin figure walked ashore at 11:45 PM.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex6" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1065,8 +1076,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Gear Case Comparison</span>
   </div>
   <div class="optic-stack" data-optic-id="ex7">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Nest-soil scent match: Case A smells of smoked beef and warm wool oil.</p><p>Other scent checks: Case B is clean pine sap; Case C is blue cod & salt.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Owner log — Martin Keller: Case A (round wool-lined wildlife camera case).</p><p>Owner log — Hana & Callum: Case B is Hana's DOC crate; Case C is Callum's.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Nest-soil scent match: Case A smells of smoked beef and warm lanolin wool-oil.</p><p>Other scent checks: Case B smells of fresh pine sap; Case C smells of blue cod &amp; boat diesel.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Owner log — Martin Keller: Case A (round wool-lined wildlife camera case).</p><p>Owner log — Hana &amp; Callum: Case B is Hana's square DOC crate; Case C is Callum's blue cooler.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex7" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1123,6 +1134,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     </div>
   </div>
   <ul class="dossier-facts">
+    <li><strong>Motive:</strong> Private offshore collectors pay tens of thousands for a live South Island brown kiwi egg. Booked on the 5:30 AM water taxi.</li>
     <li>Staying at the farmhouse on a magazine assignment to photograph a rare South Island kiwi.</li>
     <li>Told Ranger Hana and the farmer during the late-night porch check that he stayed inside all night.</li>
   </ul>
@@ -1189,7 +1201,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Field ranger assigned to protect South Island brown kiwi under Operation Nest Egg.</li>
+    <li><strong>Motive:</strong> Operation Nest Egg legitimately lifts wild kiwi eggs into hatcheries to protect chicks from stoats — and Hana argued all afternoon to pull this egg tonight.</li>
     <li>Told the farmer during the late-night porch check she was checking stoat traps on East Ridge past 11:00 PM.</li>
   </ul>
   <div class="field-sketch">
@@ -1197,8 +1209,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="hana">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Uphill boot scent climbs East Ridge with no return tracks until after midnight.</p><p>No smoked-beef or warm wool-oil scent anywhere on her ridge field pack.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Uses a square pine-lined DOC transport crate; headlamp on East Ridge 10:30–11:30.</p><p>Never spotted near the Tōtara Burrow or the Shearing Shed all night.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Fresh pine-sap scent lingers by the paddock gate from 6:30 PM dusk.</p><p>After 10:30 PM, uphill boot scent climbs steadily up East Ridge.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Uses a square pine-lined DOC transport crate.</p><p>White headlamp beam moves steadily along East Ridge from 10:30 to 11:30 PM.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-hana" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1255,7 +1267,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Hired to haul a passenger's "fragile camera gear" on the 5:30 AM water taxi from the cove jetty.</li>
+    <li><strong>Motive:</strong> Paid cash-only for a pre-dawn 5:30 AM "fragile cargo, no questions asked" run off the cove.</li>
     <li>Told Ranger Hana and the farmer during the late-night porch check that he stayed aboard his boat cabin all night.</li>
   </ul>
   <div class="field-sketch">
@@ -1263,8 +1275,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="callum">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Strong boat diesel and sea-kelp scent stops right at the cove jetty dock.</p><p>Skipper boot tracks never cross the lower pasture fence toward the farm.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Loaded a sealed chilly-bin (cooler) of blue cod; cabin lantern stayed steady.</p><p>No dinghy or figure came ashore from the cove between 10:30 PM and midnight.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Fresh blue-cod and boat-diesel scent trail runs from the cove jetty past the veranda toward the Shearing Shed path at 11:45 PM.</p><p>Passes the veranda steps right as Mic-02 records a loud burst of barking at 11:45 PM.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Warm amber boat cabin lantern stayed steady in the cove from 10:30 to 11:30 PM.</p><p>At 11:45 PM, Porch Cam caught a hooded figure in oilskins walking up from the Cove Dock toward the shed.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-callum" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1321,7 +1333,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
     </div>
   </div>
   <ul class="dossier-facts">
-    <li>Stoats tear moss with sharp claws and crack shells open on the spot — they cannot carry an intact ~450 g kiwi egg (about 20% of the mother's body weight).</li>
+    <li><strong>Motive:</strong> Hungry introduced predator patrolling the farm fences every night; wild kiwi eggs and chicks are his prime food source.</li>
     <li>Claims his paws are clean and he only raided scraps near the chicken coop.</li>
   </ul>
   <div class="field-sketch">
@@ -1329,8 +1341,8 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="sam">
-    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Sharp stoat musk circles the chicken coop and compost pile only.</p><p>Zero stoat scent near the hollow tōtara burrow or the Shearing Shed.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Quick darting shadow spotted near the chicken coop around 11:00 PM.</p><p>Too small to lift an intact kiwi egg or close a heavy rusted drop-latch.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Sharp stoat musk circles the chicken coop, compost pile, and lower compost fence.</p><p>Fresh damp paw prints lead along the compost-pile fence boards.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Quick darting shadow spotted beside the chicken coop and compost pile around 11:00 PM.</p><p>Small amber eye-shine flashed under the compost slats at 11:02 PM.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-sam" width="26" height="20" patternUnits="userSpaceOnUse">

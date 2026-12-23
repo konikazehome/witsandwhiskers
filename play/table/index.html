@@ -709,7 +709,7 @@
       }
     }
 
-    .opt-btn {
+    .opt-btn, .synth-opt {
       display: flex;
       align-items: flex-start;
       gap: 11px;
@@ -1678,6 +1678,184 @@
     @media (max-width: 520px) {
       .vo-suspect-switch .alibi-btn { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: 13px; }
     }
+
+    /* ===== CASE 1 v2: INTERACTIVE FARM MAP, PORCH CAM & TOUCH-FRIENDLY BUTTONS (>=44px) ===== */
+    .live-pins { pointer-events: auto; }
+    .live-pin {
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .live-pin:hover, .live-pin:focus-visible {
+      transform: translateY(-1px) scale(1.04);
+      border-color: #f3c96b;
+      background: rgba(14, 24, 20, 0.94);
+      outline: 2px solid #f3c96b;
+      outline-offset: 1px;
+      z-index: 6;
+    }
+    .live-pin.is-active {
+      border-color: #f3c96b;
+      background: #2b2110;
+      color: #fff3cf;
+      z-index: 6;
+    }
+    .live-pin-cam {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(148, 28, 24, 0.94);
+      border: 1.5px solid #ffb4a8;
+      color: #fff8f0;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      z-index: 7;
+    }
+    .live-pin-cam:hover, .live-pin-cam:focus-visible {
+      background: #b5241f;
+      border-color: #fff;
+    }
+    .cam-rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5a4e;
+      box-shadow: 0 0 6px #ff5a4e;
+      flex: 0 0 auto;
+      animation: camPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes camPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .cam-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #fff3cf;
+      color: #3a120c;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .map-landmark-drawer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #13231f;
+      border-top: 1px solid rgba(232, 189, 107, 0.35);
+      color: #f3ead8;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .map-landmark-drawer[hidden] { display: none; }
+    .map-landmark-text { flex: 1 1 240px; min-width: 0; }
+    .map-landmark-text strong { color: #f5cd79; display: block; margin-bottom: 2px; font-size: 15px; }
+    .map-landmark-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .porchcam-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #ff9c90;
+      background: #9c241d;
+      color: #fff8f2;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .porchcam-trigger:hover, .porchcam-trigger:focus-visible {
+      background: #b82c24;
+      border-color: #fff;
+    }
+    .porchcam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .porchcam-event {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 189, 107, 0.28);
+      background: rgba(11, 27, 23, 0.85);
+    }
+    .porchcam-event.is-alert {
+      border-color: rgba(255, 130, 110, 0.55);
+      background: rgba(58, 20, 16, 0.55);
+    }
+    .porchcam-event-info { flex: 1 1 240px; min-width: 0; }
+    .porchcam-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f5cd79;
+      margin-bottom: 4px;
+    }
+    .porchcam-event.is-alert .porchcam-time { color: #ffb3a6; }
+    .porchcam-event h4 { margin: 0 0 4px; font-size: 15px; color: #f7efe0; }
+    .porchcam-event p { margin: 0; font-size: 13.5px; color: #d6cbb5; line-height: 1.45; }
+
+    /* Touch-friendly >=44px button sizing & clear hierarchy across desktop + 390px mobile */
+    .btn, .btn-sm, .tool-btn, .alibi-btn, .live-toggle button, .cc-btn, .verdict-btn, .beat-pill, .beat-trail button, .pt-player-bar button, .audio-play-btn {
+      min-height: 44px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary {
+      min-height: 48px !important;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 11px 18px;
+    }
+    .opt-btn {
+      min-height: 52px !important;
+      padding: 13px 15px;
+      font-size: 15px;
+    }
+    .alibi-btn {
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .live-toggle button {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+      .topbar-tools { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+      .tool-btn { min-height: 44px !important; padding: 8px 10px !important; font-size: 12.5px !important; }
+      .live-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+      .live-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .live-toggle button { min-height: 44px !important; padding: 8px 4px !important; font-size: 12px !important; line-height: 1.2; white-space: normal; }
+      .porchcam-trigger { width: 100%; min-height: 44px !important; font-size: 13px !important; }
+      .alibi-bar { gap: 6px; }
+      .alibi-btn { min-height: 44px !important; font-size: 13px !important; padding: 8px 10px !important; }
+      .live-pin { font-size: 10px; padding: 2px 5px; }
+    }
 </style>
 </head>
 <body>
@@ -1754,8 +1932,8 @@
       <section id="live-card" class="live-card" data-live-mode="both" aria-label="Miles's Live View from the South Fence Posts">
         <div id="live-stage" class="live-scene-wrap" data-live-mode="both">
           <div class="live-decoder-head">
-            <span>Miles's Fence-Post Live View · South Island Sheep Farm</span>
-            <span class="live-decoder-sub">Dark scene: Red light = Dog · Cyan light = Cat · Pale band: Subtractive ink</span>
+            <span>Interactive Sheep Farm Map · South Island, New Zealand</span>
+            <span class="live-decoder-sub">Tap any landmark or the Veranda Security Camera</span>
           </div>
           <div class="live-painting-box">
             <img class="live-painting-img" src="../../assets/img/live-farm-night.webp" alt="Moonlit watercolor illustration of the South Island sheep farm viewed from the south fence posts" width="1120" height="630">
@@ -1786,27 +1964,30 @@
                 <rect x="0" y="0" width="1120" height="630" fill="url(#live-camo-mesh)"/>
               </g>
             </svg>
-            <div class="live-pins" aria-hidden="true">
-              <span class="live-pin" style="left:2%;top:4%;">Tōtara Burrow</span>
-              <span class="live-pin" style="left:41%;top:12%;">Farmhouse</span>
-              <span class="live-pin" style="right:2%;top:22%;">East Ridge</span>
-              <span class="live-pin" style="left:8%;top:53%;">Shearing Shed</span>
-              <span class="live-pin" style="left:33%;top:72%;">Food Barn</span>
-              <span class="live-pin" style="left:60%;top:56%;">Pig Barn</span>
-              <span class="live-pin" style="right:2%;bottom:4%;">Cove &amp; Jetty</span>
+            <div class="live-pins" role="group" aria-label="Interactive farm landmarks">
+              <span class="live-pin" role="button" tabindex="0" data-landmark="totara" style="left:2%;top:4%;">Tōtara Burrow</span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="farmhouse" style="left:41%;top:6%;">Farmhouse</span>
+              <span class="live-pin live-pin-cam" role="button" tabindex="0" data-landmark="porchcam" id="map-porchcam-pin" style="left:39%;top:22%;" aria-label="Open Veranda Porch Cam Motion Log (4 motion events)"><span class="cam-rec-dot" aria-hidden="true"></span>Porch Cam <span class="cam-badge">4</span></span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="eastridge" style="right:2%;top:18%;">East Ridge</span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="shed" style="left:6%;top:53%;">Shearing Shed</span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="foodbarn" style="left:32%;top:72%;">Food Barn</span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="pigbarn" style="left:58%;top:54%;">Pig Barn</span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="compost" style="left:47%;top:80%;">Compost &amp; Coop</span>
+              <span class="live-pin" role="button" tabindex="0" data-landmark="cove" style="right:2%;bottom:4%;">Cove &amp; Jetty</span>
             </div>
           </div>
+          <div id="map-landmark-drawer" class="map-landmark-drawer" hidden aria-live="polite"></div>
           <!-- Stacked Camouflaged Dual-Lens Optical Readout (>=12.5px at 390px, zero clipping, zero collisions) -->
           <div class="live-optic-strip" aria-label="Farm findings">
             <div class="live-optic-layer live-optic-dog" aria-label="Team Dog view">
               <p>West Gate scent fork splits evenly: Shearing Shed OR Food Barn.</p>
-              <p>Uphill scent check: Hana's boots go uphill on East Ridge only.</p>
-              <p>Dock scent check: Callum's diesel &amp; kelp stops at the cove jetty.</p>
+              <p>Hana: dusk pine-sap by paddock gate; uphill boot scent on East Ridge after 10:30 PM.</p>
+              <p>Callum: fresh blue-cod &amp; diesel trail past veranda toward shed at 11:45 PM (loud bark).</p>
             </div>
             <div class="live-optic-layer live-optic-cat" aria-label="Team Cat view">
               <p>After 10:50 PM power-off, two warm glows: Shearing Shed OR Pig Barn.</p>
-              <p>East Ridge sightline: white headlamp beam steady 10:30–11:30 PM.</p>
-              <p>Cove sightline: warm amber boat lantern stayed anchored all night.</p>
+              <p>10:30–11:30 PM steady lights: East Ridge headlamp &amp; Cove boat lantern.</p>
+              <p>11:45 PM Porch Cam: hooded figure in oilskins walking up from Cove Dock.</p>
             </div>
             <svg class="live-strip-camo" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 90">
               <defs>
@@ -1823,11 +2004,11 @@
         </div>
         <div class="live-bar">
           <div class="live-toggle" role="group" aria-label="Live View Optical Preview">
-            <button type="button" data-live-btn="both" aria-pressed="true">Physical Glasses (Camo)</button>
-            <button type="button" data-live-btn="dog" aria-pressed="false">Team Dog · Red Lens</button>
-            <button type="button" data-live-btn="cat" aria-pressed="false">Team Cat · Cyan Lens</button>
+            <button type="button" data-live-btn="both" aria-pressed="true">Physical Glasses</button>
+            <button type="button" data-live-btn="dog" aria-pressed="false">Team Dog View</button>
+            <button type="button" data-live-btn="cat" aria-pressed="false">Team Cat View</button>
           </div>
-          <span class="live-decoder-sub" style="color:#d7c19a;">Spot the trail &amp; glows right on the farm</span>
+          <button id="btn-open-porchcam" class="porchcam-trigger" type="button"><span class="cam-rec-dot" aria-hidden="true"></span>Porch Cam · 4 Motion Events</button>
         </div>
       </section>
 
@@ -1893,6 +2074,54 @@
     </div>
   </div>
 
+
+  <!-- PORCH CAM MOTION EVENTS MODAL -->
+  <div id="porchcam-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pc-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Veranda Security Camera · CAM-02 Motion Log</p>
+          <h3 id="pc-modal-title">Porch Cam Motion Events (4 Recorded)</h3>
+        </div>
+        <button id="pc-modal-close" class="btn btn-sm" type="button">Close</button>
+      </div>
+      <p class="beat-setup" style="margin-bottom: 10px;">Mounted above Mr. Guinness's veranda watch post. Review all four motion triggers from this afternoon through midnight:</p>
+      <div class="porchcam-list">
+        <div class="porchcam-event">
+          <div class="porchcam-event-info">
+            <div class="porchcam-time">4:00 PM · SNAPSHOT #1</div>
+            <h4>Afternoon Visitor by the Veranda Rail</h4>
+            <p>Motion triggered as a visitor pauses beside Mr. Guinness's watch mat. Check Exhibit 2 &amp; Exhibit 3 for what Team Cat saw them carrying and Team Dog's veranda rule.</p>
+          </div>
+        </div>
+        <div class="porchcam-event">
+          <div class="porchcam-event-info">
+            <div class="porchcam-time">9:40 PM · VIDEO CLIP #2</div>
+            <h4>Possum on the Veranda Rail</h4>
+            <p>A brushtail possum scrambles across the wooden rail; Mr. Guinness erupts into fierce barking.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-pc-play="cam940">Play 9:40 PM Clip</button>
+        </div>
+        <div class="porchcam-event">
+          <div class="porchcam-event-info">
+            <div class="porchcam-time">11:05 PM · VIDEO CLIP #3</div>
+            <h4>Quiet Veranda</h4>
+            <p>A dark figure slips past the veranda steps minutes before the 11:12 PM kiwi distress whistle. Mr. Guinness stays quiet on his mat.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-pc-play="cam1105">Play 11:05 PM Clip</button>
+        </div>
+        <div class="porchcam-event is-alert">
+          <div class="porchcam-event-info">
+            <div class="porchcam-time">11:45 PM · MOTION + MIC-02 BARK ALERT #4</div>
+            <h4>Hooded Figure in Oilskins Heading Up from Cove Dock</h4>
+            <p>Twenty-seven minutes after the 11:18 PM Shearing Shed latch click, a figure in oilskins creeps past the veranda toward the shed path — waking Mr. Guinness into a burst of loud barking!</p>
+          </div>
+          <button class="btn btn-sm" type="button" data-pc-audio="1">Open Mic-02 Audio Log</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- NIGHT RECORDING MODAL (for ?audio=night deep link from Box) -->
   <div id="audio-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="au-modal-title">
     <div class="modal-card">
@@ -1903,7 +2132,7 @@
         </div>
         <button id="au-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
-      <p class="beat-setup" style="margin-bottom: 12px;">The farmhouse Porch Night Recorder (Veranda Mic-02) runs from 9:30 PM. Listen together for the 11:12 PM kiwi distress whistle from the Tōtara Burrow and the 11:18 PM heavy rusted drop-latch clicking halfway shut at the Shearing Shed.</p>
+      <p class="beat-setup" style="margin-bottom: 12px;">The farmhouse Porch Night Recorder (Veranda Mic-02) runs from 9:30 PM. Listen together for the 11:12 PM kiwi distress whistle from the Tōtara Burrow (steady quiet breathing on the veranda), the 11:18 PM Shearing Shed drop-latch click, and the 11:45 PM burst of loud barking as heavy boots pass the veranda steps.</p>
       <div class="audio-card" style="margin: 0 0 16px;">
         <div class="audio-row">
           <button id="modal-audio-play" class="audio-play-btn" type="button" aria-label="Play night recording">▶</button>
@@ -2038,8 +2267,8 @@
         options: [
           { id: "ok", text: "Fed him smoked beef while carrying a round dark case", correct: true, dogOk: true, catOk: true },
           { id: "d1", text: "Fed him smoked beef while carrying a square pine crate", correct: false, dogOk: true, catOk: false },
-          { id: "d2", text: "Played quiet music while carrying a round dark case", correct: false, dogOk: false, catOk: true },
-          { id: "d3", text: "Tossed boat fish scraps while carrying a blue cooler", correct: false, dogOk: false, catOk: false }
+          { id: "d2", text: "Tossed fresh blue cod while carrying a round dark case", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Snuck past in oilskins while carrying a blue cooler", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
           { who: "Mr. Guinness lets out a low sigh:", text: "Check Exhibit 2 and Exhibit 3 under your own lens and speak aloud: Team Dog should share my veranda watch rule, and Team Cat should share what the 4:00 PM Porch Cam spotted." },
@@ -2050,42 +2279,42 @@
       2: {
         eyebrow: "Beat 2 of 4 · Joint Synthesis Lock",
         shortLabel: "2",
-        title: "Who Has a Verified Alibi?",
-        setup: "Watch the Late-Night Porch Interviews (overheard by Miles from the windowsill), then cross-check Exhibit 1, Exhibit 6, and the dossiers. Stories alone prove nothing — verify BOTH scent boundaries and steady night lights together.",
-        dogPrompt: "Tell Team Cat where Hana's and Callum's scents actually go (Exhibit 1 & 6).",
-        catPrompt: "Tell Team Dog which two lights stayed steady from 10:30 to 11:30 PM (Exhibit 1 & 6).",
-        question: "Which pair is cleared by BOTH Team Dog's scent check AND Team Cat's light check?",
+        title: "Who Was Away During the 11:12–11:18 PM Theft?",
+        setup: "Watch the Late-Night Porch Interviews and open Porch Cam on the map above. Both Hana (6:30 PM dusk pine-sap by the paddock gate) and Callum (11:45 PM oilskins & blue-cod trail past the veranda) have secrets — combine Team Dog's scent/bark timing with Team Cat's 10:30–11:30 PM lights to see who was away during the 11:12–11:18 PM theft!",
+        dogPrompt: "Tell Team Cat when Hana's uphill ridge scent and Callum's blue-cod trail + loud veranda bark occurred (Exhibit 1, 3 & 6).",
+        catPrompt: "Tell Team Dog which two lights stayed steady from 10:30 to 11:30 PM and when Porch Cam caught the oilskin figure (Exhibit 1, 6 & Porch Cam).",
+        question: "Which pair is cleared for the 11:12–11:18 PM theft window by BOTH scent/bark timing AND 10:30–11:30 PM lights?",
         options: [
-          { id: "ok", text: "Hana & Callum · uphill scent + ridge beam; dock scent + cove lantern", correct: true, dogOk: true, catOk: true },
-          { id: "d1", text: "Hana & Callum · uphill scent + shed flood; dock scent + porch lamp", correct: false, dogOk: true, catOk: false },
-          { id: "d2", text: "Hana & Callum · grove scent + ridge beam; gate scent + cove lantern", correct: false, dogOk: false, catOk: true },
-          { id: "d3", text: "Martin & Sam · porch scent + window light; grove musk + ridge beam", correct: false, dogOk: false, catOk: false }
+          { id: "ok", text: "Hana & Callum · uphill scent + 11:45 PM bark; steady ridge beam & cove lantern 10:30–11:30", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "Hana & Callum · uphill scent + 11:45 PM bark; shed floodlight & porch lamp 10:30–11:30", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "Hana & Callum · burrow scent + 11:05 PM silence; steady ridge beam & cove lantern 10:30–11:30", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Martin & Sam · porch scent + 11:05 PM bark; guest-room lamp & coop beam 10:30–11:30", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
-          { who: "Miles narrows his green eyes:", text: "Porch stories are easy to tell! Check both halves aloud: Team Dog checks scent boundaries on Exhibit 1 & 6, while Team Cat checks continuous 10:30–11:30 PM lights." },
-          { who: "Lexi paws Exhibit 6:", text: "Check Exhibit 1 and Exhibit 6 together: Team Dog checks who had no return from East Ridge before midnight and dock-only cove scents; Team Cat checks which two lights stayed steady 10:30–11:30 PM." }
+          { who: "Miles narrows his green eyes:", text: "Don't let Callum's creepy 11:45 PM prowl fool you! Compare WHEN the egg was stolen (11:12–11:18 PM) against Team Dog's scent/bark times and Team Cat's 10:30–11:30 PM steady lights." },
+          { who: "Lexi paws Exhibit 6:", text: "Check both halves together: Hana climbed East Ridge after 10:30 PM and Callum's veranda bark happened at 11:45 PM — match that with Team Cat's steady 10:30–11:30 PM lights on East Ridge and the Cove." }
         ],
-        resolved: "Both alibis verified! Hana stayed on East Ridge (uphill scent + continuous ridge beam) and Callum stayed aboard his boat (dock-only scent + steady cove lantern). That leaves Martin Keller and Sam the Stoat."
+        resolved: "Both Hana and Callum had minor secrets — Hana checked the paddock gate at 6:30 PM dusk, and Callum crept past the veranda at 11:45 PM (waking Mr. Guinness!) to check on his 5:30 AM cargo — but during the 11:12–11:18 PM theft window, Hana's ridge beam and Callum's cove lantern both stayed steady!"
       },
       3: {
         eyebrow: "Beat 3 of 4 · Joint Synthesis Lock",
         shortLabel: "3",
         title: "Whose Case Stood at the Nest?",
-        setup: "Inspect Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Gear Cases A, B, and C). Team Dog smells the case without knowing its owner; Team Cat knows the owners and burrow condition without smelling the scent.",
-        dogPrompt: "Tell Team Cat what the nest soil smells like and which Case letter (A, B, or C) matches it (Exhibit 4 & 7).",
-        catPrompt: "Tell Team Dog whether the burrow moss is intact and which visitor owns each Case letter (Exhibit 4 & 7).",
-        question: "Combine Exhibit 4 and Exhibit 7: what was found at the hollow tōtara nest, and whose case stood there?",
+        setup: "Inspect Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Gear Cases A, B, and C). Team Dog smells the nest soil and cases without knowing the owners; Team Cat sees the burrow entrance and case owners without smelling the scents.",
+        dogPrompt: "Tell Team Cat what smells are inside the hollow root and which Case letter (A, B, or C) matches them (Exhibit 4 & 7).",
+        catPrompt: "Tell Team Dog what the hollow moss rim looks like and which visitor owns each Case letter (Exhibit 4 & 7).",
+        question: "Combine Exhibit 4 and Exhibit 7: what was observed at the Tōtara Burrow, and whose case stood there?",
         options: [
-          { id: "ok", text: "Intact moss & wool-oil scent — Case A (Martin Keller)", correct: true, dogOk: true, catOk: true },
-          { id: "d1", text: "Torn moss & wool-oil scent — Case A (Ranger Hana)", correct: false, dogOk: true, catOk: false },
-          { id: "d2", text: "Intact moss & pine-sap scent — Case B (Ranger Hana)", correct: false, dogOk: false, catOk: true },
-          { id: "d3", text: "Intact moss & blue-cod scent — Case C (Martin Keller)", correct: false, dogOk: false, catOk: false }
+          { id: "ok", text: "Smooth moss rim & warm wool-oil scent — Case A (Martin Keller)", correct: true, dogOk: true, catOk: true },
+          { id: "d1", text: "Clawed moss rim & warm wool-oil scent — Case A (Ranger Hana)", correct: false, dogOk: true, catOk: false },
+          { id: "d2", text: "Smooth moss rim & pine-sap scent — Case B (Ranger Hana)", correct: false, dogOk: false, catOk: true },
+          { id: "d3", text: "Smooth moss rim & blue-cod scent — Case C (Callum)", correct: false, dogOk: false, catOk: false }
         ],
         reactions: [
-          { who: "Mr. Guinness sniffs the burrow soil:", text: "Check Exhibit 4 and Exhibit 7 together: Team Dog should share which Case letter matches the burrow scent, and Team Cat should share the burrow rim condition and who owns that Case letter." },
+          { who: "Mr. Guinness sniffs the burrow soil:", text: "Check Exhibit 4 and Exhibit 7 together: Team Dog should share which Case letter matches the hollow root scent, and Team Cat should share the moss rim observation and who owns that Case letter." },
           { who: "Miles taps Exhibit 7 with one black paw:", text: "Don't guess the owner from smell alone or the scent from sight alone — match Team Dog's Case letter on Exhibit 7 with Team Cat's Case owner list." }
         ],
-        resolved: "Sam the Stoat is cleared! The burrow moss is completely intact and the soil smells of smoked beef and warm wool oil — matching Case A, which belongs to wildlife photographer Martin Keller."
+        resolved: "Everything aligns: the smooth moss rim and warm lanolin wool-oil & smoked-beef scent inside the Tōtara Burrow match Case A — wildlife photographer Martin Keller's round wool-lined camera case."
       },
       4: {
         eyebrow: "Beat 4 of 4 · Joint Synthesis Lock",
@@ -2641,6 +2870,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (!videoOverlay.hidden) closeVideoOverlay();
+        else if (porchCamModal && !porchCamModal.hidden) closeModal(porchCamModal);
         else if (!statementsModal.hidden) closeModal(statementsModal);
         else if (!audioModal.hidden) closeAudioModal();
         else if (!nestEggModal.hidden) closeModal(nestEggModal);
@@ -2648,6 +2878,116 @@
     });
 
     function openModal(el) { el.style.pointerEvents = "auto"; el.hidden = false; }
+
+    // ===== CASE 1 v2: INTERACTIVE FARM MAP LANDMARKS & PORCH CAM MODAL =====
+    var porchCamModal = document.getElementById("porchcam-modal");
+    var pcModalClose = document.getElementById("pc-modal-close");
+    var btnOpenPorchCam = document.getElementById("btn-open-porchcam");
+    var landmarkDrawer = document.getElementById("map-landmark-drawer");
+
+    var LANDMARKS = {
+      totara: {
+        title: "Tōtara Burrow (Kiwi Nest)",
+        desc: "Ancient hollow tōtara root where the male brown kiwi incubated his ~450 g egg. Mic-02 recorded a sharp kiwi distress whistle here at 11:12 PM; Ranger Hana discovered it empty around 1:00 AM. Inspect Exhibit 4 for both teams' burrow observations."
+      },
+      farmhouse: {
+        title: "Farmhouse & Veranda (Mr. Guinness's Watch Post)",
+        desc: "Martin Keller's guest room is inside. Mr. Guinness keeps watch on the front veranda right beneath Porch Cam (CAM-02) and Veranda Mic-02.",
+        hasPorchCam: true
+      },
+      eastridge: {
+        title: "East Ridge (DOC Stoat-Trap Line)",
+        desc: "High ridgeline overlooking the farm where DOC Ranger Hana says she checked stoat traps past 11:00 PM. Compare Team Dog's scent check and Team Cat's 10:30–11:30 PM sightlines."
+      },
+      shed: {
+        title: "Shearing Shed",
+        desc: "Sits along the dark path toward the cove jetty. The farmer flipped its wall power switch OFF at 10:50 PM, and Mic-02 picked up its heavy rusted drop-latch clicking halfway shut at 11:18 PM."
+      },
+      foodbarn: {
+        title: "Food Barn",
+        desc: "Feed and hay storage south of the West Gate fork. Check both teams' layers on Exhibit 5 and the Live View above to see whether it stays on both lists."
+      },
+      pigbarn: {
+        title: "Pig Barn",
+        desc: "Outbuilding east of the Food Barn with a night heat lamp. Compare Team Dog's scent fork and Team Cat's warm glows on Exhibit 5."
+      },
+      compost: {
+        title: "Compost & Chicken Coop",
+        desc: "Along the lower farm fence — Sam the Stoat claims he stayed strictly around the coop and compost scraps tonight."
+      },
+      cove: {
+        title: "Cove & Jetty (5:30 AM Water Taxi)",
+        desc: "Callum's water taxi is anchored here for the 5:30 AM departure. Compare his 10:30–11:30 PM cove lantern against the 11:45 PM Porch Cam motion alert."
+      }
+    };
+
+    function openPorchCamModal() {
+      if (!porchCamModal) return;
+      openModal(porchCamModal);
+      if (pcModalClose) pcModalClose.focus({ preventScroll: true });
+    }
+
+    function openLandmark(key) {
+      if (key === "porchcam") {
+        openPorchCamModal();
+        return;
+      }
+      var info = LANDMARKS[key];
+      if (!info || !landmarkDrawer) return;
+      Array.prototype.forEach.call(document.querySelectorAll(".live-pin"), function (el) {
+        el.classList.toggle("is-active", el.getAttribute("data-landmark") === key);
+      });
+      landmarkDrawer.innerHTML =
+        '<div class="map-landmark-text"><strong>' + info.title + '</strong><span>' + info.desc + '</span></div>' +
+        '<div class="map-landmark-actions">' +
+          (info.hasPorchCam ? '<button type="button" class="porchcam-trigger" data-drawer-porchcam="1">Open Porch Cam (4)</button>' : '') +
+          '<button type="button" class="btn btn-sm" data-drawer-close="1">Close</button>' +
+        '</div>';
+      landmarkDrawer.hidden = false;
+      var pcBtn = landmarkDrawer.querySelector("[data-drawer-porchcam]");
+      if (pcBtn) pcBtn.addEventListener("click", openPorchCamModal);
+      var clBtn = landmarkDrawer.querySelector("[data-drawer-close]");
+      if (clBtn) clBtn.addEventListener("click", function () {
+        landmarkDrawer.hidden = true;
+        Array.prototype.forEach.call(document.querySelectorAll(".live-pin"), function (el) {
+          el.classList.remove("is-active");
+        });
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".live-pin[data-landmark]"), function (pin) {
+      pin.addEventListener("click", function () {
+        openLandmark(pin.getAttribute("data-landmark"));
+      });
+      pin.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLandmark(pin.getAttribute("data-landmark"));
+        }
+      });
+    });
+
+    if (btnOpenPorchCam) btnOpenPorchCam.addEventListener("click", openPorchCamModal);
+    if (pcModalClose) pcModalClose.addEventListener("click", function () { closeModal(porchCamModal); });
+    if (porchCamModal) {
+      porchCamModal.addEventListener("click", function (e) {
+        if (e.target === porchCamModal) closeModal(porchCamModal);
+      });
+      Array.prototype.forEach.call(porchCamModal.querySelectorAll("[data-pc-play]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var k = btn.getAttribute("data-pc-play");
+          closeModal(porchCamModal);
+          if (MEDIA[k]) openVideoOverlay(MEDIA[k]);
+        });
+      });
+      Array.prototype.forEach.call(porchCamModal.querySelectorAll("[data-pc-audio]"), function (btn) {
+        btn.addEventListener("click", function () {
+          closeModal(porchCamModal);
+          openModal(audioModal);
+        });
+      });
+    }
+
     function closeModal(el) { el.style.pointerEvents = "none"; el.hidden = true; }
 
     function verdictBadgeHtml(id) {
@@ -2922,7 +3262,7 @@
               '</div>' +
             '</div>' +
             '<details class="transcript-details"><summary>Audio transcript (for muted / caption play)</summary>' +
-              '<p><strong>9:40 PM:</strong> Possum on rail, Guinness barks. <strong>10:50 PM:</strong> Farmer flips shed power switch off. <strong>11:12 PM:</strong> Kiwi distress whistle from the Tōtara Burrow. <strong>11:18 PM:</strong> Six minutes later, heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>' +
+              '<p><strong>9:40 PM:</strong> Possum on rail, Guinness barks. <strong>10:50 PM:</strong> Farmer flips shed power switch off. <strong>11:12 PM:</strong> Kiwi distress whistle from the Tōtara Burrow. <strong>11:18 PM:</strong> Six minutes later, heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed. <strong>11:45 PM:</strong> Heavy boots pass the veranda steps; Mr. Guinness erupts into loud barking.</p>' +
             '</details>' +
           '</div>';
       }
@@ -2969,8 +3309,8 @@
         mediaHtml +
         slipHtml +
         '<div class="exchange-grid">' +
-          '<div class="exchange-card exchange-dog"><span class="exchange-tag">Team Dog · Red Lens · Speak Aloud</span>' + def.dogPrompt + '</div>' +
-          '<div class="exchange-card exchange-cat"><span class="exchange-tag">Team Cat · Cyan Lens · Speak Aloud</span>' + def.catPrompt + '</div>' +
+          '<div class="exchange-card exchange-dog"><span class="exchange-tag">Team Dog · Speak Aloud</span>' + def.dogPrompt + '</div>' +
+          '<div class="exchange-card exchange-cat"><span class="exchange-tag">Team Cat · Speak Aloud</span>' + def.catPrompt + '</div>' +
         '</div>' +
         '<div class="synth-box">' +
           '<p class="synth-q">' + def.question + '</p>' +

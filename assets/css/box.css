@@ -611,7 +611,7 @@ body.box-page.glasses-on.team-cat .ink-cat {
   right: 0.9rem;
   z-index: 7;
   width: 46px;
-  height: 40px;
+  min-height: 44px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -681,7 +681,7 @@ body.box-page [data-piece="exhibit-1"] .flip-back > .linen-back {
     top: 0.7rem;
     right: 0.7rem;
     width: 44px;
-    height: 38px;
+    min-height: 44px;
   }
 }
 
