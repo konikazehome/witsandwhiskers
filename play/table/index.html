@@ -1653,6 +1653,31 @@
       border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .pt-switch-btn:hover { background: rgba(228, 201, 138, 0.14); }
+
+    /* Persistent suspect alibi switcher on the Hub */
+    .alibi-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: 0 0 12px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: rgba(18, 25, 34, 0.72);
+    }
+    .alibi-bar-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); margin-right: 4px; }
+    .alibi-btn {
+      flex: 1 1 0; min-width: 72px; min-height: 44px; padding: 8px 10px;
+      border-radius: 8px; border: 1.5px solid var(--line-strong);
+      background: rgba(30, 40, 52, 0.9); color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .alibi-btn:hover, .alibi-btn:focus-visible { border-color: var(--amber); }
+    .vo-suspect-switch {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 10px; background: rgba(4, 6, 8, 0.88); border-bottom: 1px solid var(--line); flex-shrink: 0;
+    }
+    .vo-suspect-switch[hidden] { display: none; }
+    .vo-suspect-switch .alibi-btn { flex: 0 1 150px; }
+    .vo-suspect-switch .alibi-btn[aria-current="true"] { background: var(--amber); border-color: var(--amber-strong); color: #110d06; }
+    @media (max-width: 520px) {
+      .vo-suspect-switch .alibi-btn { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: 13px; }
+    }
 </style>
 </head>
 <body>
@@ -1743,13 +1768,13 @@
                   <path d="M12 0 L26 22 M26 0 L12 22" stroke="#26c9d9" stroke-width="1.1" opacity="0.5"/>
                 </pattern>
               </defs>
-              <!-- TEAM DOG CYAN INK: Wind-split scent fork (Shearing Shed + Food Barn), Hana uphill, Callum dock -->
+              <!-- TEAM DOG VIEW: Wind-split scent fork (Shearing Shed + Food Barn), Hana uphill, Callum dock -->
               <g class="ld-dog">
                 <path class="ld-dog-stroke" d="M180 212 Q255 270 355 348 M355 348 L315 316 M355 348 L452 406" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>
                 <path class="ld-dog-stroke" d="M775 278 Q840 245 925 232" stroke-width="5.5" stroke-dasharray="12 8" stroke-linecap="round"/>
                 <circle class="ld-dog-stroke" cx="805" cy="472" r="24" stroke-width="5" stroke-dasharray="8 6"/>
               </g>
-              <!-- TEAM CAT RED INK: Two warm amber glows (Shearing Shed + Pig Barn), East Ridge headlamp, Cove lantern -->
+              <!-- TEAM CAT VIEW: Two warm amber glows (Shearing Shed + Pig Barn), East Ridge headlamp, Cove lantern -->
               <g class="ld-cat">
                 <circle class="ld-cat-fill" cx="315" cy="318" r="22" opacity="0.82"/>
                 <circle class="ld-cat-fill" cx="752" cy="322" r="20" opacity="0.82"/>
@@ -1762,7 +1787,7 @@
               </g>
             </svg>
             <div class="live-pins" aria-hidden="true">
-              <span class="live-pin" style="left:2%;top:4%;">Tōtara Grove</span>
+              <span class="live-pin" style="left:2%;top:4%;">Tōtara Burrow</span>
               <span class="live-pin" style="left:41%;top:12%;">Farmhouse</span>
               <span class="live-pin" style="right:2%;top:22%;">East Ridge</span>
               <span class="live-pin" style="left:8%;top:53%;">Shearing Shed</span>
@@ -1772,13 +1797,13 @@
             </div>
           </div>
           <!-- Stacked Camouflaged Dual-Lens Optical Readout (>=12.5px at 390px, zero clipping, zero collisions) -->
-          <div class="live-optic-strip" aria-label="Dual-lens farm findings">
-            <div class="live-optic-layer live-optic-dog" aria-label="Team Dog cyan ink layer">
+          <div class="live-optic-strip" aria-label="Farm findings">
+            <div class="live-optic-layer live-optic-dog" aria-label="Team Dog view">
               <p>West Gate scent fork splits evenly: Shearing Shed OR Food Barn.</p>
               <p>Uphill scent check: Hana's boots go uphill on East Ridge only.</p>
               <p>Dock scent check: Callum's diesel &amp; kelp stops at the cove jetty.</p>
             </div>
-            <div class="live-optic-layer live-optic-cat" aria-label="Team Cat red ink layer">
+            <div class="live-optic-layer live-optic-cat" aria-label="Team Cat view">
               <p>After 10:50 PM power-off, two warm glows: Shearing Shed OR Pig Barn.</p>
               <p>East Ridge sightline: white headlamp beam steady 10:30–11:30 PM.</p>
               <p>Cove sightline: warm amber boat lantern stayed anchored all night.</p>
@@ -1808,6 +1833,14 @@
 
       <nav id="beat-trail" class="beat-trail" aria-label="Case progress"></nav>
 
+      <nav id="alibi-bar" class="alibi-bar" aria-label="Suspect alibis">
+        <span class="alibi-bar-label">Suspect alibis</span>
+        <button class="alibi-btn" type="button" data-alibi="hana">Hana</button>
+        <button class="alibi-btn" type="button" data-alibi="martin">Martin</button>
+        <button class="alibi-btn" type="button" data-alibi="callum">Callum</button>
+        <button class="alibi-btn" type="button" data-alibi="sam">Sam</button>
+      </nav>
+
       <!-- ACTIVE BEAT PANEL -->
       <section id="beat-panel" class="beat-panel" aria-live="polite"></section>
     </main>
@@ -1824,6 +1857,12 @@
         <button id="vo-cc" class="cc-btn" type="button" aria-pressed="true" aria-label="Toggle captions">CC</button>
         <button id="vo-close" class="btn btn-sm" type="button">Close</button>
       </div>
+    </div>
+    <div id="vo-suspect-switch" class="vo-suspect-switch" role="group" aria-label="Switch suspect alibi" hidden>
+      <button class="alibi-btn" type="button" data-alibi-switch="hana">Hana</button>
+      <button class="alibi-btn" type="button" data-alibi-switch="martin">Martin</button>
+      <button class="alibi-btn" type="button" data-alibi-switch="callum">Callum</button>
+      <button class="alibi-btn" type="button" data-alibi-switch="sam">Sam</button>
     </div>
     <div class="video-overlay-stage">
       <video id="overlay-video" controls playsinline preload="metadata">
@@ -1864,7 +1903,7 @@
         </div>
         <button id="au-modal-close" class="btn btn-sm" type="button">Close</button>
       </div>
-      <p class="beat-setup" style="margin-bottom: 12px;">The farmhouse Porch Night Recorder (Veranda Mic-02) runs from 9:30 PM. Listen together for the 11:12 PM kiwi distress whistle from the grove and the 11:18 PM heavy rusted drop-latch clicking halfway shut at the Shearing Shed.</p>
+      <p class="beat-setup" style="margin-bottom: 12px;">The farmhouse Porch Night Recorder (Veranda Mic-02) runs from 9:30 PM. Listen together for the 11:12 PM kiwi distress whistle from the Tōtara Burrow and the 11:18 PM heavy rusted drop-latch clicking halfway shut at the Shearing Shed.</p>
       <div class="audio-card" style="margin: 0 0 16px;">
         <div class="audio-row">
           <button id="modal-audio-play" class="audio-play-btn" type="button" aria-label="Play night recording">▶</button>
@@ -1992,9 +2031,9 @@
         eyebrow: "Beat 1 of 4 · Joint Synthesis Lock",
         shortLabel: "1",
         title: "The Quiet Veranda",
-        setup: "Watch the 9:40 PM and 11:05 PM veranda clips, then check Exhibit 2 and Exhibit 3. Speak aloud to combine Team Dog's veranda rule with Team Cat's 4:00 PM Porch Cam snapshot.",
-        dogPrompt: "Tell Team Cat what rule keeps Mr. Guinness silent at night (Exhibit 2 & 3 cyan ink).",
-        catPrompt: "Tell Team Dog what the 4:00 PM Afternoon Porch Cam showed the visitor carrying (Exhibit 2 & 3 red ink).",
+        setup: "First compare what Team Dog and Team Cat each spot on the Briefing Letter and Farm Map. Then open Exhibit 2 (Night Timeline) and Exhibit 3 (Veranda Watch Log), and watch the 9:40 PM and 11:05 PM veranda clips. Speak aloud to combine Team Dog's veranda rule with Team Cat's 4:00 PM Porch Cam snapshot.",
+        dogPrompt: "Tell Team Cat what rule keeps Mr. Guinness silent at night (Exhibit 2 & 3).",
+        catPrompt: "Tell Team Dog what the 4:00 PM Afternoon Porch Cam showed the visitor carrying (Exhibit 2 & 3).",
         question: "Combine both halves: how did the thief get past Mr. Guinness without a bark?",
         options: [
           { id: "ok", text: "Fed him smoked beef while carrying a round dark case", correct: true, dogOk: true, catOk: true },
@@ -2013,8 +2052,8 @@
         shortLabel: "2",
         title: "Who Has a Verified Alibi?",
         setup: "Watch the Late-Night Porch Interviews (overheard by Miles from the windowsill), then cross-check Exhibit 1, Exhibit 6, and the dossiers. Stories alone prove nothing — verify BOTH scent boundaries and steady night lights together.",
-        dogPrompt: "Tell Team Cat where Hana's and Callum's scents actually go (Exhibit 1 & 6 cyan ink).",
-        catPrompt: "Tell Team Dog which two lights stayed steady from 10:30 to 11:30 PM (Exhibit 1 & 6 red ink).",
+        dogPrompt: "Tell Team Cat where Hana's and Callum's scents actually go (Exhibit 1 & 6).",
+        catPrompt: "Tell Team Dog which two lights stayed steady from 10:30 to 11:30 PM (Exhibit 1 & 6).",
         question: "Which pair is cleared by BOTH Team Dog's scent check AND Team Cat's light check?",
         options: [
           { id: "ok", text: "Hana & Callum · uphill scent + ridge beam; dock scent + cove lantern", correct: true, dogOk: true, catOk: true },
@@ -2033,8 +2072,8 @@
         shortLabel: "3",
         title: "Whose Case Stood at the Nest?",
         setup: "Inspect Exhibit 4 (Hollow Tōtara Nest) and Exhibit 7 (Gear Cases A, B, and C). Team Dog smells the case without knowing its owner; Team Cat knows the owners and burrow condition without smelling the scent.",
-        dogPrompt: "Tell Team Cat what the nest soil smells like and which Case letter (A, B, or C) matches it (Exhibit 4 & 7 cyan ink).",
-        catPrompt: "Tell Team Dog whether the burrow moss is intact and which visitor owns each Case letter (Exhibit 4 & 7 red ink).",
+        dogPrompt: "Tell Team Cat what the nest soil smells like and which Case letter (A, B, or C) matches it (Exhibit 4 & 7).",
+        catPrompt: "Tell Team Dog whether the burrow moss is intact and which visitor owns each Case letter (Exhibit 4 & 7).",
         question: "Combine Exhibit 4 and Exhibit 7: what was found at the hollow tōtara nest, and whose case stood there?",
         options: [
           { id: "ok", text: "Intact moss & wool-oil scent — Case A (Martin Keller)", correct: true, dogOk: true, catOk: true },
@@ -2053,8 +2092,8 @@
         shortLabel: "4",
         title: "Which Building Hides the Egg?",
         setup: "Check Exhibit 5 and Miles's Fence-Post Live View above. Each team can only narrow the farm down to TWO buildings — say your two buildings aloud to find the single overlap!",
-        dogPrompt: "Read your TWO wind-split scent fork buildings aloud to Team Cat (Live View / Exhibit 5 cyan ink).",
-        catPrompt: "Read your TWO warm amber glow buildings aloud to Team Dog (Live View / Exhibit 5 red ink).",
+        dogPrompt: "Read your TWO wind-split scent fork buildings aloud to Team Cat (Live View / Exhibit 5).",
+        catPrompt: "Read your TWO warm amber glow buildings aloud to Team Dog (Live View / Exhibit 5).",
         question: "Which single building appears in BOTH Team Dog's scent fork AND Team Cat's amber glows?",
         options: [
           { id: "ok", text: "Shearing Shed", correct: true, dogOk: true, catOk: true },
@@ -2390,7 +2429,7 @@
       saveState();
       enterHub();
       openVideoOverlay(MEDIA.intro, {
-        closeLabel: "Start Beat 1",
+        closeLabel: "Continue →",
         onClose: function () {
           state.step = 1;
           state.maxStep = Math.max(state.maxStep, 1);
@@ -2510,6 +2549,7 @@
       voTitle.textContent = item.title || "";
       voClose.textContent = opts.closeLabel || "Close";
       voDiscuss.hidden = !item.isStatement;
+      syncSuspectSwitch();
       if (item.isStatement) syncVerdictUI(false);
 
       overlayVideo.pause();
@@ -2542,6 +2582,40 @@
       voClose.focus({ preventScroll: true });
     }
 
+
+    var voSuspectSwitch = document.getElementById("vo-suspect-switch");
+    function openSuspectAlibi(id) {
+      var s = SUSPECTS[id];
+      if (!s) return;
+      openVideoOverlay({
+        kicker: "Late-Night Porch Interview · Overheard by Miles",
+        title: s.name + " · " + s.role,
+        src: s.src,
+        vtt: s.vtt,
+        poster: s.poster,
+        isStatement: true,
+        suspectId: id
+      });
+    }
+    function syncSuspectSwitch() {
+      if (!voSuspectSwitch) return;
+      voSuspectSwitch.hidden = !activeSuspectId;
+      Array.prototype.forEach.call(voSuspectSwitch.querySelectorAll("[data-alibi-switch]"), function (b) {
+        b.setAttribute("aria-current", b.getAttribute("data-alibi-switch") === activeSuspectId ? "true" : "false");
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-alibi]"), function (b) {
+      b.addEventListener("click", function () { openSuspectAlibi(b.getAttribute("data-alibi")); });
+    });
+    if (voSuspectSwitch) {
+      Array.prototype.forEach.call(voSuspectSwitch.querySelectorAll("[data-alibi-switch]"), function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-alibi-switch");
+          if (id !== activeSuspectId) openSuspectAlibi(id);
+        });
+      });
+    }
+
     function closeVideoOverlay() {
       if (videoOverlay.hidden) return;
       overlayVideo.pause();
@@ -2551,6 +2625,7 @@
       videoOverlay.style.pointerEvents = "none";
       videoOverlay.hidden = true;
       activeSuspectId = null;
+      syncSuspectSwitch();
 
       var cb = activeOverlayCallback;
       activeOverlayCallback = null;
@@ -2738,8 +2813,10 @@
         '<p class="beat-eyebrow">Opening Briefing · Night Shift</p>' +
         '<h2>Case 1: The Silent Night</h2>' +
         '<p>Watch the opening briefing together, hand out the Red Lens (Team Dog) and Cyan Lens (Team Cat) glasses, and start Beat 1.</p>' +
+        '<p><strong>Next:</strong> Open the <a href="../box/?piece=briefing">Briefing Letter</a> and the <a href="../box/?piece=exhibit-1">Farm Map</a>. Compare what Team Dog and Team Cat each spot, then continue to Exhibit 2 (Night Timeline) and Exhibit 3 (Veranda Watch Log) and watch the veranda clips.</p>' +
         '<div class="media-row">' +
           '<button id="btn-play-intro-step" class="btn btn-primary" type="button">▶ Watch Opening Briefing</button>' +
+          '<a class="btn" href="../box/?piece=briefing">Open Briefing Letter →</a>' +
           '<button id="btn-go-beat1" class="btn" type="button">Begin Beat 1 →</button>' +
         '</div>';
       document.getElementById("btn-play-intro-step").addEventListener("click", function () { openVideoOverlay(MEDIA.intro); });
@@ -2786,8 +2863,8 @@
             '<button class="slip-btn" type="button" data-slip-btn="cat" aria-pressed="false">Team Cat · Cyan Lens</button>' +
           '</div>' +
           '<div class="slip-optic">' +
-            '<div class="slip-layer slip-layer-dog" aria-label="Team Dog cyan ink layer">' + dogHtml + '</div>' +
-            '<div class="slip-layer slip-layer-cat" aria-label="Team Cat red ink layer">' + catHtml + '</div>' +
+            '<div class="slip-layer slip-layer-dog" aria-label="Team Dog view">' + dogHtml + '</div>' +
+            '<div class="slip-layer slip-layer-cat" aria-label="Team Cat view">' + catHtml + '</div>' +
             '<svg class="slip-camo" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 80">' +
               '<defs><pattern id="' + idPrefix + '-slip-pat" width="26" height="20" patternUnits="userSpaceOnUse">' +
                 '<path d="M0 5 Q6.5 0 13 5 T26 5 M0 15 Q6.5 10 13 15 T26 15" fill="none" stroke="#ff5e5e" stroke-width="1.8" opacity="0.72"/>' +
@@ -2845,7 +2922,7 @@
               '</div>' +
             '</div>' +
             '<details class="transcript-details"><summary>Audio transcript (for muted / caption play)</summary>' +
-              '<p><strong>9:40 PM:</strong> Possum on rail, Guinness barks. <strong>10:50 PM:</strong> Farmer flips shed power switch off. <strong>11:12 PM:</strong> Kiwi distress whistle from the tōtara grove. <strong>11:18 PM:</strong> Six minutes later, heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>' +
+              '<p><strong>9:40 PM:</strong> Possum on rail, Guinness barks. <strong>10:50 PM:</strong> Farmer flips shed power switch off. <strong>11:12 PM:</strong> Kiwi distress whistle from the Tōtara Burrow. <strong>11:18 PM:</strong> Six minutes later, heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>' +
             '</details>' +
           '</div>';
       }
@@ -3171,7 +3248,7 @@
         '</div>' +
         '<div class="science-epilogue">' +
           '<h4>The Real Science Behind Your Glasses</h4>' +
-          '<p>Red and cyan filters split one page into two hidden worlds using <strong>light wavelengths</strong> — red glass passes long red waves and blocks cyan, while cyan glass does the opposite. In real life, dogs have up to <strong>300 million scent receptors</strong> and smell in stereo (one nostril per direction), while cats have a shiny mirror layer called the <strong>tapetum lucidum</strong> behind their retinas that boosts night vision 6–8×. <em>Next up in Case 2:</em> follow the mysterious <strong>—Buyer</strong> and discover how dogs (~45 kHz) and cats (~64 kHz) hear sound frequencies humans never notice!</p>' +
+          '<p>Dogs and cats perceive the world differently, so Team Dog and Team Cat see different things when they look at each clue. In real life, dogs have up to <strong>300 million scent receptors</strong> and smell in stereo (one nostril per direction), while cats have a shiny mirror layer called the <strong>tapetum lucidum</strong> behind their retinas that boosts night vision 6–8×. <em>Next up in Case 2:</em> follow the mysterious <strong>—Buyer</strong> and discover how dogs (~45 kHz) and cats (~64 kHz) hear sound frequencies humans never notice!</p>' +
         '</div>' +
         '<div class="media-row" style="margin-top:14px;">' +
           '<button id="btn-rewatch-ending" class="btn btn-sm" type="button">▶ Replay Dawn Ending</button>' +
@@ -3195,6 +3272,15 @@
 
     function handleDeepLinks() {
       var q = new URLSearchParams(location.search);
+      if (q.get("beat") === "1") {
+        enterHub();
+        state.started = true;
+        state.step = 1;
+        state.maxStep = Math.max(state.maxStep, 1);
+        saveState();
+        renderHub();
+        return true;
+      }
       if (q.get("audio") === "night") {
         enterHub();
         openModal(audioModal);

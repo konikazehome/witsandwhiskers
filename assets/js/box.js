@@ -24,14 +24,14 @@
     teamBadge.setAttribute("data-team", teamLens);
     var name = teamLens === "dog" ? "Team Dog · Red Lens" : "Team Cat · Cyan Lens";
     var sees = teamLens === "dog"
-      ? "cyan ink: scents, tracks, and Mr. Guinness's veranda rule"
-      : "red ink: moonlight, lights, and observations";
+      ? "scents, tracks, and Mr. Guinness's veranda rule"
+      : "moonlight, lights, and observations";
     var status = currentLens === teamLens
       ? "Your lens preview is active. Tap the glasses icon on any card to toggle that card independently."
       : (currentLens === "none"
         ? "Naked Eye is active (camouflage hides both ink layers). Tap any card's glasses icon or the preview bar to decode."
         : "You are previewing the other team's lens. Switch back to " + name + " when done.");
-    teamBadge.innerHTML = "<strong>Viewing as " + name + "</strong><span>You read the " + sees + ". " + status + "</span>";
+    teamBadge.innerHTML = "<strong>Viewing as " + name + "</strong><span>Your team looks for " + sees + ". " + status + "</span>";
     document.body.setAttribute("data-team", teamLens);
   }
 

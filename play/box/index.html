@@ -272,7 +272,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   -webkit-user-select: none;
 }
 
-/* Per-Card Red Lens (Team Dog): red ink & camo VANISH INSTANTLY, cyan ink snaps to crisp dark ink */
+/* Per-Card Red Lens (Team Dog): Team Cat layer & camo VANISH INSTANTLY, Team Dog layer snaps to crisp dark ink */
 .box-piece.card-lens-dog .field-sketch,
 .box-piece.card-lens-dog .map-sketch,
 .box-piece[data-effective-lens="dog"] .field-sketch,
@@ -304,7 +304,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 .box-piece.card-lens-dog .dog-text,
 .box-piece[data-effective-lens="dog"] .dog-text { fill: #14100b !important; opacity: 1 !important; }
 
-/* Per-Card Cyan Lens (Team Cat): cyan ink & camo VANISH INSTANTLY, red ink snaps to crisp dark ink */
+/* Per-Card Cyan Lens (Team Cat): Team Dog layer & camo VANISH INSTANTLY, Team Cat layer snaps to crisp dark ink */
 .box-piece.card-lens-cat .field-sketch,
 .box-piece.card-lens-cat .map-sketch,
 .box-piece[data-effective-lens="cat"] .field-sketch,
@@ -482,6 +482,12 @@ body.lens-cat .box-tray button[aria-current="true"] {
   .timeline-row { grid-template-columns: 4.9rem 1fr; }
   .case-card h2 { padding-right: 0; margin-top: 2.3rem; }
 }
+
+.next-step { margin-top: 1rem; padding: 0.85rem 0.95rem; border: 2px solid #8a6a2e; border-radius: 10px; background: rgba(214, 170, 84, 0.16); }
+.next-step p { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.next-step-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.next-step-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1rem; border-radius: 8px; border: 1.5px solid #3b2c14; background: #3b2c14; color: #f8efd9; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.next-step-btn.secondary { background: transparent; color: #3b2c14; }
 </style>
 </head>
 <body class="box-page lens-none" data-lens="none">
@@ -553,7 +559,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <h1 class="visually-hidden">Case 1: The Silent Night — Box &amp; Cards</h1>
 <div class="team-banner" data-team-badge="" hidden=""></div>
 <div id="pt-player-bar" class="pt-player-bar" hidden=""><span>Playing as <strong id="pt-player-email"></strong></span><button type="button" id="pt-switch-player" class="pt-switch-btn">Switch player</button></div>
-<p class="play-rule">Every physical card for <strong>Case 1: The Silent Night</strong> sits in this box. Under Naked Eye, red and cyan ink are camouflaged together. Put on your physical viewer glasses—or tap the <strong>glasses icon</strong> on any card—to decode your team's layer.</p>
+<p class="play-rule">Every physical card for <strong>Case 1: The Silent Night</strong> sits in this box. Dogs and cats perceive the world differently, so Team Dog and Team Cat see different things when they look at each clue. Put on your physical viewer glasses—or tap the <strong>glasses icon</strong> on any card—to see what your team notices.</p>
 
 <div class="box-layout">
 <aside aria-label="Box inventory" class="box-tray">
@@ -561,7 +567,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <h2>Physical pieces</h2>
 <button aria-current="true" data-piece-target="briefing" type="button"><strong>Briefing Letter</strong><span>Shared · Start here</span></button>
 <button data-piece-target="exhibit-1" type="button"><strong>Exhibit 1 · Sheep Farm Map</strong><span>Fold-out map</span></button>
-<button data-piece-target="exhibit-2" type="button"><strong>Exhibit 2 · Shared Night Timeline</strong><span>Dual-lens + notes</span></button>
+<button data-piece-target="exhibit-2" type="button"><strong>Exhibit 2 · Shared Night Timeline</strong><span>Timeline + notes</span></button>
 <button data-piece-target="exhibit-3" type="button"><strong>Exhibit 3 · Porch Night Recorder</strong><span>Veranda Mic-02</span></button>
 <button data-piece-target="exhibit-4" type="button"><strong>Exhibit 4 · Hollow Tōtara Nest</strong><span>Evidence card</span></button>
 <button data-piece-target="exhibit-5" type="button"><strong>Exhibit 5 · Moonlight Fence View</strong><span>Miles's fence posts</span></button>
@@ -590,12 +596,17 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <h2>The Silent Night</h2>
   <p><strong>Night shift briefing:</strong> Around 1:00 AM, Ranger Hana checked the Hollow Tōtara burrow on her way back down from East Ridge and found the rare South Island brown kiwi egg missing. She briefly woke the farmer to question everyone on the porch, then both humans went back inside to sleep until daylight — while little <strong>Lexi</strong>, the youngest dog in Mr. Guinness's troupe, dashed off into the dark after the trail and has not come back.</p>
   <p>Four suspects were on or near the sheep farm tonight, each with an alibi to check: wildlife photographer <strong>Martin Keller</strong> (claims he stayed inside his guest room), <strong>DOC (Department of Conservation) Ranger Hana</strong> (claims she was checking stoat traps on East Ridge), water-taxi skipper <strong>Callum</strong> (claims he stayed aboard his boat in the cove), and bush-edge prowler <strong>Sam the Stoat</strong> (claims he stayed by the chicken coop).</p>
-  <p><strong>How the two teams work together:</strong></p>
+  <p><strong>How the two teams work together:</strong> Dogs and cats perceive the world differently, so Team Dog and Team Cat see different things when they look at each clue.</p>
   <ul>
-    <li><strong>Team Dog · Red Lens</strong> reads the <em>cyan ink</em> — Mr. Guinness's nose, scent trails, and veranda watch rules.</li>
-    <li><strong>Team Cat · Cyan Lens</strong> reads the <em>red ink</em> — Miles's night vision, lights, sightlines, and late-night observations.</li>
+    <li><strong>Team Dog</strong> — Mr. Guinness's nose, scent trails, and veranda watch rules.</li>
+    <li><strong>Team Cat</strong> — Miles's night vision, lights, sightlines, and late-night observations.</li>
   </ul>
-  <p>Neither team has the whole truth on its own. Talk aloud, compare what each lens reveals, and solve the case before the 5:30 AM water taxi leaves the jetty.</p>
+  <p>Neither team has the whole truth on its own. Talk aloud, compare what each team sees, and solve the case before the 5:30 AM water taxi leaves the jetty.</p>
+
+<div class="next-step">
+  <p><strong>Next:</strong> Compare what Team Dog and Team Cat each spot on this Briefing Letter and the Farm Map.</p>
+  <div class="next-step-actions"><button class="next-step-btn" data-piece-target="exhibit-1" type="button">Continue to the Farm Map →</button></div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -626,8 +637,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <p>The South Island coastal sheep farm from the veranda to the cove jetty. Put on your glasses to reveal scent boundaries (Team Dog) or night lights (Team Cat).</p>
   <div class="map-sketch">
     <div class="sketch-head">
-      <span class="sketch-title">Farm Map · Camouflaged Dual-Lens Overlay</span>
-      <span class="sketch-key">Red Lens = Scents · Cyan Lens = Night Lights</span>
+      <span class="sketch-title">Farm Map</span>
     </div>
     <svg class="farm-map-svg" viewBox="0 0 560 400" role="img" aria-label="South Island sheep farm map with camouflaged Team Dog scent trails and Team Cat night lights">
       <defs>
@@ -654,13 +664,13 @@ body.lens-cat .box-tray button[aria-current="true"] {
         <text x="346" y="274" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Pig Barn</text>
         <!-- Landmarks -->
         <circle cx="88" cy="76" r="24" fill="#d4dbc9" stroke="#241c13" stroke-width="1.6"/>
-        <text x="88" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Tōtara Grove</text>
+        <text x="88" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Tōtara Burrow</text>
         <text x="458" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">East Ridge</text>
         <text x="458" y="366" text-anchor="middle" font-size="16" font-weight="800" fill="#241c13">Cove &amp; Jetty</text>
         <line x1="112" y1="92" x2="155" y2="195" stroke="#6d5a38" stroke-width="1.4" stroke-dasharray="5 4"/>
         <text x="155" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#5c4a2e">West Gate</text>
       </g>
-      <!-- Team Dog cyan ink (scents & tracks, large >=22px SVG font so >=12px at 390px) -->
+      <!-- Team Dog view (scents & tracks, large >=22px SVG font so >=12px at 390px) -->
       <g class="layer-dog">
         <path class="dog-stroke" d="M88 96 Q128 148 155 196 M155 196 L94 218 M155 196 L210 268" stroke-width="3.5" stroke-dasharray="7 5"/>
         <path class="dog-stroke" d="M368 122 Q418 86 472 68" stroke-width="3.2" stroke-dasharray="6 4"/>
@@ -668,7 +678,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
         <text class="dog-text" x="24" y="346" font-size="22">West Gate: Shed / Food</text>
         <text class="dog-text" x="312" y="336" font-size="22">Callum: dock only</text>
       </g>
-      <!-- Team Cat red ink (night lights, large >=22px SVG font so >=12px at 390px) -->
+      <!-- Team Cat view (night lights, large >=22px SVG font so >=12px at 390px) -->
       <g class="layer-cat">
         <circle class="cat-fill" cx="84" cy="239" r="12" opacity="0.55"/>
         <circle class="cat-fill" cx="346" cy="269" r="12" opacity="0.55"/>
@@ -684,6 +694,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
       </g>
     </svg>
   </div>
+
+<div class="next-step">
+  <p><strong>Next:</strong> Compare what Team Dog and Team Cat each spot on the Briefing Letter and Farm Map. Then open Exhibit 2 (Night Timeline) and Exhibit 3 (Veranda Watch Log) and watch the 9:40 PM and 11:05 PM veranda clips.</p>
+  <div class="next-step-actions"><button class="next-step-btn" data-piece-target="exhibit-2" type="button">Continue to Exhibit 2 · Night Timeline →</button></div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -709,17 +724,16 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-face flip-front">
 <section class="case-card">
   <button aria-pressed="false" class="card-glasses" data-card-lens-toggle="" data-active-lens="none" type="button" title="Tap to put decoder glasses on this card" aria-label="Tap to put decoder glasses on this card"><svg aria-hidden="true" class="card-glasses-svg" viewBox="0 0 44 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="4" fill="#c93b2b" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><rect x="26" y="4" width="16" height="12" rx="4" fill="#179eb0" fill-opacity="0.88" stroke="currentColor" stroke-width="1.8"/><path d="M18 9c1.5-2 6.5-2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2 8L0 6M42 8l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-card-lens-label="">Glasses Off</span></button>
-  <div class="card-stamp">Exhibit 2 · Dual-lens timeline</div>
+  <div class="card-stamp">Exhibit 2 · Shared timeline</div>
   <h2>Shared Night Timeline</h2>
   <p>Put on your glasses (or tap the glasses icon above) to read your team's half of the night timeline, then combine notes in the shared table below.</p>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Overprinted Night Timeline · Camouflaged Dual-Lens Band</span>
-    <span class="sketch-key">Team Dog (Red Lens) = Cyan · Team Cat (Cyan Lens) = Red</span>
+    <span class="sketch-title">Night Timeline</span>
   </div>
   <div class="optic-stack" data-optic-id="ex2">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Veranda watch rule: Mr. Guinness stays silent for anyone who fed smoked beef.</p><p>Scent check 10:30–11:30 PM: Hana uphill only; Callum stops at the cove dock.</p><p>At 11:12 PM: Kiwi distress whistle from tōtara grove; warm wool-oil scent.</p><p>At 11:18 PM: Heavy rusted drop-latch clicks halfway shut at Shearing Shed.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>4:00 PM Porch Cam: Visitor carrying a round dark case crosses the veranda.</p><p>Shed power off at 10:50 PM: Farmer flips wall switch off before going to bed.</p><p>Night lights 10:30–11:30: Steady East Ridge headlamp; steady cove lantern.</p><p>Fence view 11:20 PM: Two dark buildings still show a tiny warm amber glow.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Veranda watch rule: Mr. Guinness stays silent for anyone who fed smoked beef.</p><p>Scent check 10:30–11:30 PM: Hana uphill only; Callum stops at the cove dock.</p><p>At 11:12 PM: Kiwi distress whistle from the Tōtara Burrow; warm wool-oil scent.</p><p>At 11:18 PM: Heavy rusted drop-latch clicks halfway shut at Shearing Shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>4:00 PM Porch Cam: Visitor carrying a round dark case crosses the veranda.</p><p>Shed power off at 10:50 PM: Farmer flips wall switch off before going to bed.</p><p>Night lights 10:30–11:30: Steady East Ridge headlamp; steady cove lantern.</p><p>Fence view 11:20 PM: Two dark buildings still show a tiny warm amber glow.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex2" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -744,13 +758,18 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <div class="timeline-row"><label class="timeline-time" for="tl-2140">9:40 PM</label><input id="tl-2140" class="timeline-input" type="text" data-timeline-slot="9:40 PM" placeholder="Veranda camera clip…"/></div>
     <div class="timeline-row"><label class="timeline-time" for="tl-2250">10:50 PM</label><input id="tl-2250" class="timeline-input" type="text" data-timeline-slot="10:50 PM" placeholder="Shed power switch…"/></div>
     <div class="timeline-row"><label class="timeline-time" for="tl-2305">11:05 PM</label><input id="tl-2305" class="timeline-input" type="text" data-timeline-slot="11:05 PM" placeholder="Quiet veranda clip…"/></div>
-    <div class="timeline-row"><label class="timeline-time" for="tl-2312">11:12 PM</label><input id="tl-2312" class="timeline-input" type="text" data-timeline-slot="11:12 PM" placeholder="Tōtara grove sound…"/></div>
+    <div class="timeline-row"><label class="timeline-time" for="tl-2312">11:12 PM</label><input id="tl-2312" class="timeline-input" type="text" data-timeline-slot="11:12 PM" placeholder="Tōtara Burrow sound…"/></div>
     <div class="timeline-row"><label class="timeline-time" for="tl-2318">11:18 PM</label><input id="tl-2318" class="timeline-input" type="text" data-timeline-slot="11:18 PM" placeholder="Shearing Shed sound…"/></div>
     <div class="timeline-row"><span class="timeline-time">5:30 AM</span><p class="timeline-fixed">Water taxi scheduled to depart from the cove jetty.</p></div>
   </div>
   <div class="timeline-actions">
     <button class="btn-subtle" data-timeline-clear="" type="button">Clear timeline notes</button>
   </div>
+
+<div class="next-step">
+  <p><strong>Next:</strong> Open Exhibit 3 (Veranda Watch Log) and play the Porch Night Recorder, then go to the Table Hub for Beat 1.</p>
+  <div class="next-step-actions"><button class="next-step-btn" data-piece-target="exhibit-3" type="button">Continue to Exhibit 3 · Veranda Watch Log →</button><a class="next-step-btn secondary" href="../table/?beat=1">Go to Beat 1 on the Table Hub →</a></div>
+</div>
 </section>
 </div>
 <div aria-hidden="true" class="flip-face flip-back">
@@ -788,17 +807,16 @@ body.lens-cat .box-tray button[aria-current="true"] {
     <summary>Audio transcript (for muted / caption play)</summary>
     <p><strong>9:40 PM:</strong> Possum scrambles on the veranda rail; Mr. Guinness barks fiercely.<br/>
     <strong>10:50 PM:</strong> Farmer flips the Shearing Shed power switch off.<br/>
-    <strong>11:12 PM:</strong> Sharp kiwi distress whistle carries from the hollow tōtara grove.<br/>
+    <strong>11:12 PM:</strong> Sharp kiwi distress whistle carries from the hollow Tōtara Burrow.<br/>
     <strong>11:18 PM:</strong> Six minutes later, a heavy rusted metal drop-latch clicks halfway shut at the Shearing Shed.</p>
   </details>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Veranda Watch Log · Camouflaged Dual-Lens Notes</span>
-    <span class="sketch-key">Red Lens = Mr. Guinness's Rule & Audio · Cyan Lens = 4:00 PM Porch Cam</span>
+    <span class="sketch-title">Veranda Watch Log</span>
   </div>
   <div class="optic-stack" data-optic-id="ex3">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Watch rule: Mr. Guinness stays silent only for someone who fed smoked beef.</p><p>Mic-02 at 11:12 PM: Kiwi distress whistle from tōtara grove (zero barking).</p><p>Mic-02 at 11:18 PM: Heavy rusted drop-latch clicks halfway shut at the shed.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>4:00 PM Porch Cam: Visitor carrying a round dark case pauses by the rail.</p><p>Power log 10:50 PM: Farmer switches off the Shearing Shed power before bed.</p><p>Sightline past 11:18: Shed stays dark except for one tiny warm amber dot.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Watch rule: Mr. Guinness stays silent only for someone who fed smoked beef.</p><p>Mic-02 at 11:12 PM: Kiwi distress whistle from the Tōtara Burrow (zero barking).</p><p>Mic-02 at 11:18 PM: Heavy rusted drop-latch clicks halfway shut at the shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>4:00 PM Porch Cam: Visitor carrying a round dark case pauses by the rail.</p><p>Power log 10:50 PM: Farmer switches off the Shearing Shed power before bed.</p><p>Sightline past 11:18: Shed stays dark except for one tiny warm amber dot.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex3" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -816,6 +834,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
       <rect x="0" y="0" width="400" height="140" fill="url(#camo-ex3)"/>
     </svg>
   </div>
+</div>
+
+<div class="next-step">
+  <p><strong>Next:</strong> On the Table Hub, watch the 9:40 PM and 11:05 PM veranda clips, share what each team found in Exhibit 2 and Exhibit 3, and answer Beat 1: how did the thief get past Mr. Guinness without a bark?</p>
+  <div class="next-step-actions"><a class="next-step-btn" href="../table/?beat=1">Continue to Beat 1 on the Table Hub →</a></div>
 </div>
 </section>
 </div>
@@ -851,12 +874,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </figure>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Burrow Inspection · Camouflaged Dual-Lens Notes</span>
-    <span class="sketch-key">Red Lens = Scent Sample · Cyan Lens = Burrow Rim Check</span>
+    <span class="sketch-title">Burrow Inspection</span>
   </div>
   <div class="optic-stack" data-optic-id="ex4">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Lexi's root-mud sniff: smoked-beef snacks and warm wool oil — NOT a stoat!</p><p>Zero stoat musk anywhere inside the hollow root or along entrance leaves.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Burrow rim check: moss around the entrance is intact with zero claw tears.</p><p>No broken eggshell fragments anywhere inside; the egg was lifted out whole.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Lexi's root-mud sniff: smoked-beef snacks and warm wool oil — NOT a stoat!</p><p>Zero stoat musk anywhere inside the hollow root or along entrance leaves.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Burrow rim check: moss around the entrance is intact with zero claw tears.</p><p>No broken eggshell fragments anywhere inside; the egg was lifted out whole.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex4" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -905,12 +927,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   <p>Miles watched the farm from the ten south fence posts after the farmer flipped the Shearing Shed power switch off at 10:50 PM. Decode your team's layer — then talk aloud to the other team to narrow down the single hiding spot.</p>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">South Fence Observations · Camouflaged Dual-Lens Notes</span>
-    <span class="sketch-key">Red Lens = Wind-Split Scent Fork · Cyan Lens = Night Glows</span>
+    <span class="sketch-title">South Fence Observations</span>
   </div>
   <div class="optic-stack" data-optic-id="ex5">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Night breeze split Lexi's scent trail evenly at the West Gate fork.</p><p>Two scent-fork buildings to check: Shearing Shed OR Food Barn.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>After 10:50 PM power-off, two dark buildings still show a warm glow.</p><p>Amber-glow buildings spotted by Miles: Shearing Shed OR Pig Barn.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Night breeze split Lexi's scent trail evenly at the West Gate fork.</p><p>Two scent-fork buildings to check: Shearing Shed OR Food Barn.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>After 10:50 PM power-off, two dark buildings still show a warm glow.</p><p>Amber-glow buildings spotted by Miles: Shearing Shed OR Pig Barn.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex5" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -968,12 +989,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </table>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Alibi Cross-Check · Camouflaged Dual-Lens Verification</span>
-    <span class="sketch-key">Red Lens = Scent Boundaries · Cyan Lens = Continuous Lights</span>
+    <span class="sketch-title">Alibi Cross-Check</span>
   </div>
   <div class="optic-stack" data-optic-id="ex6">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Uphill scent check: Hana's boots climb East Ridge (no return before midnight).</p><p>Dock scent check: Callum's diesel & kelp stops at the jetty (never inland).</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>East Ridge sightline: white headlamp beam moved steadily 10:30–11:30 PM.</p><p>Cove sightline: warm amber boat cabin lantern stayed anchored all night.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Uphill scent check: Hana's boots climb East Ridge (no return before midnight).</p><p>Dock scent check: Callum's diesel & kelp stops at the jetty (never inland).</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>East Ridge sightline: white headlamp beam moved steadily 10:30–11:30 PM.</p><p>Cove sightline: warm amber boat cabin lantern stayed anchored all night.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex6" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1042,12 +1062,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </div>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Gear Case Comparison · Camouflaged Dual-Lens Notes</span>
-    <span class="sketch-key">Red Lens = Scent Match (No Names) · Cyan Lens = Owners (No Scents)</span>
+    <span class="sketch-title">Gear Case Comparison</span>
   </div>
   <div class="optic-stack" data-optic-id="ex7">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Nest-soil scent match: Case A smells of smoked beef and warm wool oil.</p><p>Other scent checks: Case B is clean pine sap; Case C is blue cod & salt.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Owner log — Martin Keller: Case A (round wool-lined wildlife camera case).</p><p>Owner log — Hana & Callum: Case B is Hana's DOC crate; Case C is Callum's.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Nest-soil scent match: Case A smells of smoked beef and warm wool oil.</p><p>Other scent checks: Case B is clean pine sap; Case C is blue cod & salt.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Owner log — Martin Keller: Case A (round wool-lined wildlife camera case).</p><p>Owner log — Hana & Callum: Case B is Hana's DOC crate; Case C is Callum's.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-ex7" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1109,12 +1128,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </ul>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
-    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+    <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="martin">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Guest-room doorway carries fresh outdoor mud scent — boots left the porch.</p><p>Muddy boot tread on the veranda steps matches the trail toward the grove.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Case A's battery lens warmer glows with a tiny amber power-on LED light.</p><p>Dropped a black camera lens cap right beside the Shearing Shed sill.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Guest-room doorway carries fresh outdoor mud scent — boots left the porch.</p><p>Muddy boot tread on the veranda steps matches the trail toward the Tōtara Burrow.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Case A's battery lens warmer glows with a tiny amber power-on LED light.</p><p>Dropped a black camera lens cap right beside the Shearing Shed sill.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-martin" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1176,12 +1194,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </ul>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
-    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+    <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="hana">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Uphill boot scent climbs East Ridge with no return tracks until after midnight.</p><p>No smoked-beef or warm wool-oil scent anywhere on her ridge field pack.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Uses a square pine-lined DOC transport crate; headlamp on East Ridge 10:30–11:30.</p><p>Never spotted near the hollow tōtara grove or the Shearing Shed all night.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Uphill boot scent climbs East Ridge with no return tracks until after midnight.</p><p>No smoked-beef or warm wool-oil scent anywhere on her ridge field pack.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Uses a square pine-lined DOC transport crate; headlamp on East Ridge 10:30–11:30.</p><p>Never spotted near the Tōtara Burrow or the Shearing Shed all night.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-hana" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1243,12 +1260,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </ul>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
-    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+    <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="callum">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Strong boat diesel and sea-kelp scent stops right at the cove jetty dock.</p><p>Skipper boot tracks never cross the lower pasture fence toward the farm.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Loaded a sealed chilly-bin (cooler) of blue cod; cabin lantern stayed steady.</p><p>No dinghy or figure came ashore from the cove between 10:30 PM and midnight.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Strong boat diesel and sea-kelp scent stops right at the cove jetty dock.</p><p>Skipper boot tracks never cross the lower pasture fence toward the farm.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Loaded a sealed chilly-bin (cooler) of blue cod; cabin lantern stayed steady.</p><p>No dinghy or figure came ashore from the cove between 10:30 PM and midnight.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-callum" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1310,12 +1326,11 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </ul>
   <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Field Notes · Camouflaged Dual-Lens Observations</span>
-    <span class="sketch-key">Red Lens = Scent Trail · Cyan Lens = Visual Sightings</span>
+    <span class="sketch-title">Field Notes</span>
   </div>
   <div class="optic-stack" data-optic-id="sam">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Sharp stoat musk circles the chicken coop and compost pile only.</p><p>Zero stoat scent near the hollow tōtara burrow or the Shearing Shed.</p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p>Quick darting shadow spotted near the chicken coop around 11:00 PM.</p><p>Too small to lift an intact kiwi egg or close a heavy rusted drop-latch.</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Sharp stoat musk circles the chicken coop and compost pile only.</p><p>Zero stoat scent near the hollow tōtara burrow or the Shearing Shed.</p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p>Quick darting shadow spotted near the chicken coop around 11:00 PM.</p><p>Too small to lift an intact kiwi egg or close a heavy rusted drop-latch.</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-sam" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1358,24 +1373,23 @@ body.lens-cat .box-tray button[aria-current="true"] {
 <div class="flip-stage" data-flip-surface="">
 <div class="flip-face flip-front">
 <section class="case-card">
-  <div class="card-stamp">Box Piece · Red &amp; Cyan Optics</div>
+  <div class="card-stamp">Box Piece · Viewer Glasses</div>
   <h2>Physical Viewer Glasses</h2>
-  <p>Both teams look at the exact same camouflaged card side by side. Each colored lens filters out its own color of light and turns the opposite ink crisp and dark.</p>
+  <p>Both teams look at the exact same card side by side. Dogs and cats perceive the world differently, so Team Dog and Team Cat see different things when they look at each clue.</p>
   <div class="glasses-grid">
     <div class="glasses-pair">
       <div class="glasses-swatch swatch-red" aria-hidden="true"></div>
       <h3>Team Dog · Red Lens</h3>
-      <p>Reads <strong>cyan ink</strong>: Mr. Guinness's veranda rule, scent trails, and audio clues.</p>
+      <p>Mr. Guinness's veranda rule, scent trails, and audio clues.</p>
     </div>
     <div class="glasses-pair">
       <div class="glasses-swatch swatch-cyan" aria-hidden="true"></div>
       <h3>Team Cat · Cyan Lens</h3>
-      <p>Reads <strong>red ink</strong>: Miles's moonlight sightlines, lamps, and late-night observations.</p>
+      <p>Miles's moonlight sightlines, lamps, and late-night observations.</p>
     </div>
   </div>
   <div class="science-box">
-    <h3>The Real Science: How Dogs &amp; Cats Actually See (and Why These Lenses Work)</h3>
-    <p>In this game, red and cyan lenses simulate two different animal worlds using <strong>light wavelengths</strong>: visible light travels in waves, and a red filter lets long red wavelengths pass straight through (making red ink vanish into the bright background) while blocking shorter cyan wavelengths (making cyan ink look dark black). A cyan filter does the exact opposite!</p>
+    <h3>The Real Science: How Dogs &amp; Cats Actually See</h3>
     <ul>
       <li><strong>How real dogs perceive the world:</strong> Dogs have two types of color cones (seeing blues and yellows rather than reds and greens), but their real superpower is their nose — up to <strong>300 million scent receptors</strong> (compared to ~5 million in humans), and they smell in <em>stereo</em>, using each nostril independently to tell which direction a trail turns!</li>
       <li><strong>How real cats see in the dark:</strong> Behind a cat's retina sits a shiny mirror-like layer called the <strong>tapetum lucidum</strong> (that's why cat eyes glow in headlights). It bounces dim moonlight through the eye a second time, giving Miles <strong>6 to 8 times</strong> better night vision than a human — turning a tiny amber LED into a clear beacon.</li>
@@ -1415,15 +1429,14 @@ body.lens-cat .box-tray button[aria-current="true"] {
   </div>
   <div class="envelope-open" data-envelope-open="" hidden="">
     <h3>Found Inside Case A: The Alternating-Word Buyer Slip</h3>
-    <p>Tucked under the foam lining of Martin's camera case inside the Shearing Shed. Neither team can read it alone — read it aloud together, <strong>alternating one word each</strong> (Red Lens reads odd words, Cyan Lens reads even words)!</p>
+    <p>Tucked under the foam lining of Martin's camera case inside the Shearing Shed. Neither team can read it alone — read it aloud together, <strong>alternating one word each</strong> (Team Dog reads the odd words, Team Cat reads the even words)!</p>
     <div class="field-sketch">
   <div class="sketch-head">
-    <span class="sketch-title">Alternating-Word Buyer Slip · Read Aloud Together</span>
-    <span class="sketch-key">Red Lens = Odd Words · Cyan Lens = Even Words</span>
+    <span class="sketch-title">Alternating-Word Buyer Slip</span>
   </div>
   <div class="optic-stack optic-slip" data-optic-id="slip">
-    <div class="optic-layer layer-dog" aria-label="Team Dog cyan ink layer"><p>Meet<span class="sl-g"></span> jetty<span class="sl-g"></span> Keep<span class="sl-g"></span> at<span class="sl-g"></span> $30,000<span class="sl-g"></span> paid<span class="sl-g"></span> delivery.<span class="sl-g"></span></p></div>
-    <div class="optic-layer layer-cat" aria-label="Team Cat red ink layer"><p><span class="sl-g"></span>5:30<span class="sl-g"></span> boat.<span class="sl-g"></span> egg<span class="sl-g"></span> 35.5°C.<span class="sl-g"></span> cash<span class="sl-g"></span> on<span class="sl-g"></span> —Buyer</p></div>
+    <div class="optic-layer layer-dog" aria-label="Team Dog view"><p>Meet<span class="sl-g"></span> jetty<span class="sl-g"></span> Keep<span class="sl-g"></span> at<span class="sl-g"></span> $30,000<span class="sl-g"></span> paid<span class="sl-g"></span> delivery.<span class="sl-g"></span></p></div>
+    <div class="optic-layer layer-cat" aria-label="Team Cat view"><p><span class="sl-g"></span>5:30<span class="sl-g"></span> boat.<span class="sl-g"></span> egg<span class="sl-g"></span> 35.5°C.<span class="sl-g"></span> cash<span class="sl-g"></span> on<span class="sl-g"></span> —Buyer</p></div>
     <svg class="camo-layer optic-camo-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 140">
       <defs>
         <pattern id="camo-slip" width="26" height="20" patternUnits="userSpaceOnUse">
@@ -1444,7 +1457,7 @@ body.lens-cat .box-tray button[aria-current="true"] {
 </div>
     <h3 style="margin-top:1rem;">Case Closed!</h3>
     <p>Before dawn, Team Dog and Team Cat hold both paws against the Shearing Shed door together to unseat the loose rusted drop-latch. Little <strong>Lexi</strong> (who squeezed under the warped sill) is curled up safe beside the kiwi egg inside Martin's cracked-open wool-lined <strong>Case A</strong>, keeping it warm beside the battery lens warmer's tiny amber power-on LED.</p>
-    <p><strong>Why the shed?</strong> Martin Keller dared not bring a kiwi egg into the Farmhouse where Mr. Guinness slept on the veranda — and the Shearing Shed sits right on the dark path down to the 5:30 AM jetty. At 11:12 PM the Porch Night Recorder caught the kiwi distress whistle from the tōtara grove; six minutes later at 11:18 PM it caught the shed's heavy rusted drop-latch clicking halfway shut. He cracked the lid slightly for air and to watch the warmer's amber LED after the farmer flipped the shed power switch off at 10:50 PM.</p>
+    <p><strong>Why the shed?</strong> Martin Keller dared not bring a kiwi egg into the Farmhouse where Mr. Guinness slept on the veranda — and the Shearing Shed sits right on the dark path down to the 5:30 AM jetty. At 11:12 PM the Porch Night Recorder caught the kiwi distress whistle from the Tōtara Burrow; six minutes later at 11:18 PM it caught the shed's heavy rusted drop-latch clicking halfway shut. He cracked the lid slightly for air and to watch the warmer's amber LED after the farmer flipped the shed power switch off at 10:50 PM.</p>
     <p><strong>How the humans found out:</strong> At dawn, Lexi carried Martin's dropped camera lens cap straight to <strong>DOC (Department of Conservation) Ranger Hana</strong>'s boots while <strong>Mr. Guinness</strong> stood squarely across the jetty path. <strong>Callum</strong> — the unwitting 5:30 AM water-taxi skipper who thought he was hauling fragile camera gear — immediately blocked the boat and helped Hana stop Martin. The kiwi egg went safely back to the Hollow Tōtara.</p>
     <button class="btn-subtle" data-reseal-envelope="" type="button">Reseal envelope</button>
   </div>
